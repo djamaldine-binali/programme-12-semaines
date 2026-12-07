@@ -54,6 +54,17 @@ describe('reminderDue', () => {
     expect(reminderDue(row({ ...halfway, last_reminder_at: minutesBefore(now, 85) }), now)).toBe(false)
   })
 
+  it('gives no slack after a glass, so never less than 45 minutes after one', () => {
+    const halfway = { water_day: '2027-01-04', water_ml: 1000, water_goal_ml: 2000 }
+    expect(reminderDue(row({ ...halfway, last_drink_at: minutesBefore(paris('15:00'), 89) }), paris('15:00'))).toBe(
+      false,
+    )
+    // 8 glasses left at 7 pm: the 45-minute floor.
+    const evening = paris('19:00')
+    expect(reminderDue(row({ last_drink_at: minutesBefore(evening, 44) }), evening)).toBe(false)
+    expect(reminderDue(row({ last_drink_at: minutesBefore(evening, 45) }), evening)).toBe(true)
+  })
+
   it('never reminds more often than every 45 minutes', () => {
     // 8 glasses left at 7 pm would mean one every 15 minutes.
     const now = paris('19:00')

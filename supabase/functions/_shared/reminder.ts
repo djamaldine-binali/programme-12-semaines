@@ -8,6 +8,7 @@ const DEFAULT_GOAL_ML = 2000
 const MIN_GAP = 45
 const MAX_GAP = 150
 // pg_cron calls every 15 minutes, a few seconds late: without this slack a reminder due at 12:00 would wait until 12:15.
+// Counted from the last reminder only, so that a reminder never comes sooner than 45 minutes after a glass.
 const SLACK = 2
 // A phone clock a few minutes ahead is common; further ahead, the time of a glass cannot be trusted.
 const CLOCK_AHEAD = 5
@@ -71,7 +72,7 @@ export function reminderDue(row: ReminderRow, now: Date): boolean {
   const gap =
     row.water_day === null ? MAX_GAP : Math.min(MAX_GAP, Math.max(MIN_GAP, (WINDOW_END - minutes) / glassesLeft))
   // Nothing before 9 am counts: the morning's first reminder comes one gap after the window opens.
+  const sinceGlass = Math.min(minutes - WINDOW_START, minutesSinceDrink(row.last_drink_at, now))
   const sinceReminder = row.last_reminder_at === null ? Infinity : minutesSince(row.last_reminder_at, now)
-  const elapsed = Math.min(minutes - WINDOW_START, minutesSinceDrink(row.last_drink_at, now), sinceReminder)
-  return elapsed >= gap - SLACK
+  return sinceGlass >= gap && sinceReminder >= gap - SLACK
 }
