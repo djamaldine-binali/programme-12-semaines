@@ -6,8 +6,6 @@ import { intakesOf, readGoalMl, saveFunctionsUrl } from './waterStore'
 export const FUNCTIONS_URL = import.meta.env.VITE_PUSH_FUNCTIONS_URL as string | undefined
 const VAPID_PUBLIC_KEY = import.meta.env.VITE_VAPID_PUBLIC_KEY as string | undefined
 
-export const REMINDER_HOURS = [10, 12, 14, 16, 18, 20]
-
 export type PushSupport = 'ready' | 'needs-install' | 'unsupported' | 'unconfigured'
 
 export function pushSupport(): PushSupport {
