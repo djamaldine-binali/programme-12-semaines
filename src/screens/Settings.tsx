@@ -4,6 +4,7 @@ import cocon from '../components/cocon.module.css'
 import { ConfirmDialog } from '../components/ConfirmDialog'
 import { ScreenHeader } from '../components/ScreenHeader'
 import { StartDateField } from '../components/StartDateField'
+import { saveCycleToken } from '../lib/cycleSync'
 import { navigate } from '../lib/router'
 import { isDayKey, mondayOf } from '../lib/schedule'
 import { playCue, unlockAudio } from '../lib/sound'
@@ -182,6 +183,7 @@ export function Settings() {
               <input type="file" accept="application/json,.json" onChange={readImport} className="visually-hidden" />
             </label>
           </div>
+          <p className={cocon.help}>Le fichier contient aussi tes bilans et les dates de règles notées à la main.</p>
           {importError && (
             <p className={cocon.error} role="alert">
               <CircleAlert size={16} aria-hidden="true" />
@@ -209,11 +211,12 @@ export function Settings() {
       <ConfirmDialog
         open={askingReset}
         title="Tout remettre à zéro ?"
-        message="La date de début, les séances faites, les dates de règles notées à la main et les réglages seront effacés. Exporte d'abord si tu veux les garder."
+        message="La date de début, les séances faites, les bilans, les dates de règles notées à la main, les réglages et le code du raccourci Santé seront effacés. Exporte d'abord si tu veux les garder (le code n'est pas dans le fichier)."
         confirmLabel="Effacer"
         cancelLabel="Annuler"
         onConfirm={() => {
           update(() => defaultState)
+          saveCycleToken(null)
           setAskingReset(false)
           navigate('/')
         }}
