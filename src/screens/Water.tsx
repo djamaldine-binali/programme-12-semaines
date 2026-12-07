@@ -2,13 +2,14 @@ import { BellOff, BellRing, CircleAlert } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import cocon from '../components/cocon.module.css'
 import { ScreenHeader } from '../components/ScreenHeader'
-import { currentSubscription, disableReminders, enableReminders, pushSupport, REMINDER_HOURS } from '../lib/push'
+import { currentSubscription, disableReminders, enableReminders, pushSupport } from '../lib/push'
+import type { DayKey } from '../lib/schedule'
 import { useToday } from '../lib/useToday'
 import { useWater } from '../lib/useWater'
 import { formatLitres, GOAL_OPTIONS_ML } from '../lib/water'
 import { ChoiceGroup } from './ChoiceGroup'
 
-function Reminders() {
+function Reminders({ day }: { day: DayKey }) {
   const support = pushSupport()
   const [subscribed, setSubscribed] = useState<boolean | null>(null)
   const [busy, setBusy] = useState(false)
@@ -23,7 +24,7 @@ function Reminders() {
     setError('')
     try {
       if (subscribed) await disableReminders()
-      else await enableReminders()
+      else await enableReminders(day)
       setSubscribed(!subscribed)
     } catch (caught) {
       setError(caught instanceof Error ? caught.message : 'Les rappels ne répondent pas, réessaie plus tard.')
@@ -32,14 +33,13 @@ function Reminders() {
     }
   }
 
-  const hours = REMINDER_HOURS.map((hour) => `${hour} h`).join(', ')
-
   return (
     <section aria-labelledby="reminders-title" className={`${cocon.section} ${cocon.stack}`}>
       <h2 id="reminders-title">Rappels</h2>
       <p className={cocon.soft}>
-        Une notification à {hours}. Elle te dit où tu en es et combien boire. Sur Android, tu peux répondre directement
-        dans la notification&nbsp;; sur iPhone, touche-la pour répondre dans l'app.
+        Rappels selon ce que tu bois, de 9&nbsp;h à 21&nbsp;h&nbsp;: plus rapprochés quand tu prends du retard, plus
+        aucun une fois l'objectif atteint. Chaque notification te dit où tu en es et combien boire. Sur Android, tu peux
+        répondre directement dans la notification&nbsp;; sur iPhone, touche-la pour répondre dans l'app.
       </p>
       {support === 'unconfigured' && <p className={cocon.soft}>Les rappels arrivent bientôt dans l'app.</p>}
       {support === 'unsupported' && <p className={cocon.soft}>Ce navigateur ne reçoit pas de notifications.</p>}
@@ -71,7 +71,8 @@ function Reminders() {
 }
 
 export function Water() {
-  const water = useWater(useToday())
+  const today = useToday()
+  const water = useWater(today)
 
   return (
     <>
@@ -94,7 +95,7 @@ export function Water() {
           </p>
         </section>
 
-        <Reminders />
+        <Reminders day={today} />
       </div>
     </>
   )

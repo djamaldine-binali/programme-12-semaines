@@ -6,7 +6,7 @@ import { CycleSettings } from '../components/CycleSettings'
 import { ScreenHeader } from '../components/ScreenHeader'
 import { program } from '../data/program'
 import { describeCompleteWeeks, startedWeeks } from '../lib/progress'
-import { currentSubscription, REMINDER_HOURS } from '../lib/push'
+import { currentSubscription } from '../lib/push'
 import { sessionContext } from '../lib/schedule'
 import { useToday } from '../lib/useToday'
 import { useWater } from '../lib/useWater'
@@ -30,7 +30,7 @@ export function Me() {
 
   let waterDetail: string | undefined
   if (water.ready) {
-    const reminders = remindersOn ? `, rappels de ${REMINDER_HOURS[0]} h à ${REMINDER_HOURS.at(-1)} h` : ''
+    const reminders = remindersOn ? ', rappels de 9\u00a0h à 21\u00a0h' : ''
     waterDetail = `${formatLitres(water.goalMl)} par jour${reminders}`
   }
   const links = [

@@ -17,8 +17,11 @@ Aucune nouvelle fonctionnalité : on réorganise et on restyle l'existant.
 
 ## Lot 2 : eau animée et rappels adaptatifs (`eau-adaptative`)
 
-1. Animation quand un verre se remplit.
-2. Rappels selon ce qui a été bu et quand : le téléphone envoie au serveur la quantité et l'heure de chaque verre, `send-reminders` calcule le prochain rappel pour tenir l'objectif avant 21 h.
+1. [x] Verres qui se touchent : toucher un verre vide note un verre de 25 cl (le suivant se remplit) ; un verre plein ne fait rien, on annule avec « Annuler le dernier ». Les boutons verre et gourde restent.
+2. [x] Animation à chaque ajout : l'eau monte dans le verre avec un léger rebond et « +25 cl » (ou « +50 cl ») s'élève puis s'efface. Sans animation si `prefers-reduced-motion`.
+3. [x] Le téléphone envoie au serveur, après chaque changement (ajout, annulation, objectif, y compris depuis une notification), la quantité bue du jour, le jour, l'objectif et l'heure du dernier verre, pour son abonnement aux rappels. Nouvelle fonction `water-status`, validation Zod, seulement pour un abonnement existant. Colonnes ajoutées à `push_subscriptions`, écrasées chaque jour.
+4. [x] `send-reminders` appelé toutes les 15 minutes. Pour chaque abonnement, dans son fuseau, entre 9 h et 21 h : rien si l'objectif du jour est atteint ; sinon, à l'instant du calcul, l'écart visé vaut le temps restant jusqu'à 21 h divisé par le nombre de verres de 25 cl restants, borné entre 45 min et 2 h 30 ; rappel si cet écart s'est écoulé depuis le dernier verre (ou depuis 9 h sans verre ce jour-là) et, à 2 min près, depuis le dernier rappel. Un téléphone qui n'a jamais envoyé son état est rappelé toutes les 2 h 30. Le texte reste rédigé par le téléphone.
+5. [x] Moi, ligne Eau, et l'écran Eau : « Rappels selon ce que tu bois, de 9 h à 21 h ». Fiche de décision des rappels mise à jour (le serveur connaît désormais la quantité du jour).
 
 ## Lot 3 : programme sur 7 jours sans élastique (`programme-7-jours`)
 

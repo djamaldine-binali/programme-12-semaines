@@ -1,5 +1,7 @@
 import { useCallback, useEffect, useState } from 'react'
+import { sendWaterStatus } from './push'
 import type { DayKey } from './schedule'
+import { useToday } from './useToday'
 import {
   addIntake,
   intakesOf,
@@ -48,11 +50,24 @@ export function useWater(day: DayKey): WaterDay {
     totalMl: intakes.reduce((total, intake) => total + intake.ml, 0),
     goalMl: goalMl ?? 0,
     ready: goalMl !== null,
-    drink: (ml) => void addIntake(day, ml),
+    drink: (ml) => void addIntake(day, ml).then(() => sendWaterStatus(day)),
     undoLast: () => {
       const last = intakes.at(-1)
-      if (last?.id !== undefined) void removeIntake(last.id)
+      if (last?.id !== undefined) void removeIntake(last.id).then(() => sendWaterStatus(day))
     },
-    setGoal: (ml) => void saveGoalMl(ml),
+    setGoal: (ml) => void saveGoalMl(ml).then(() => sendWaterStatus(day)),
   }
+}
+
+/** Sends the day's water when the app opens or comes back to the foreground, in case an earlier send was lost. */
+export function useWaterStatusSync(): void {
+  const today = useToday()
+  useEffect(() => {
+    const send = () => {
+      if (document.visibilityState === 'visible') void sendWaterStatus(today)
+    }
+    send()
+    document.addEventListener('visibilitychange', send)
+    return () => document.removeEventListener('visibilitychange', send)
+  }, [today])
 }
