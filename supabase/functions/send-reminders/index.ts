@@ -1,5 +1,6 @@
 import * as webpush from 'jsr:@negrel/webpush@0.5.0'
 import { db } from '../_shared/db.ts'
+import { sameSecret } from '../_shared/secret.ts'
 
 // Called every hour by pg_cron with a shared secret; the phone words the reminder itself.
 const vapidKeys = await webpush.importVapidKeys(JSON.parse(Deno.env.get('VAPID_KEYS')!))
@@ -7,16 +8,6 @@ const server = await webpush.ApplicationServer.new({
   contactInformation: Deno.env.get('VAPID_CONTACT')!,
   vapidKeys,
 })
-
-function sameSecret(given: string | null, expected: string | undefined): boolean {
-  if (!given || !expected) return false
-  const a = new TextEncoder().encode(given)
-  const b = new TextEncoder().encode(expected)
-  if (a.length !== b.length) return false
-  let difference = 0
-  for (let index = 0; index < a.length; index++) difference |= a[index] ^ b[index]
-  return difference === 0
-}
 
 // The push library has no timeout of its own: a stuck push service must not hold the whole run.
 function withTimeout<T>(promise: Promise<T>, ms: number): Promise<T> {
