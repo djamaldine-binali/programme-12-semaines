@@ -12,7 +12,7 @@ Aucune nouvelle fonctionnalité : on réorganise et on restyle l'existant.
 4. [x] Aujourd'hui : séance du jour (un seul bouton), eau, repas du jour, une ligne sur le cycle quand une phase est connue. Plus de liste de la semaine ni d'« autre séance ».
 5. [x] Séances : la semaine (toucher un jour ouvre sa séance), le chemin des 12 semaines, la bibliothèque d'exercices.
 6. [x] Écrans de séance (renfo, course, fractionné, marche, routines) au style Cocon : schéma en haut, feuille en bas avec l'action, repos en anneau.
-7. Cuisine : repas de la semaine, recettes, courses et placard actuels, au style Cocon.
+7. [x] Cuisine : repas de la semaine, recettes, courses et placard actuels, au style Cocon.
 8. Moi : cycle, bilan de la semaine, suivi des séances, rappels d'eau, réglages.
 
 ## Lot 2 : eau animée et rappels adaptatifs (`eau-adaptative`)

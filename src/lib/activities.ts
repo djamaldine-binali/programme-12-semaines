@@ -8,7 +8,6 @@ export type Tone = 'renfo' | 'course' | 'recup'
 export interface ActivityInfo {
   title: string
   summary: string
-  tone: Tone
   path: string
   kind: SessionKind
 }
@@ -46,7 +45,6 @@ export function activityInfo(activity: Activity, week: number, runShift: number)
       return {
         title: program.sessions[id].title,
         summary: sessionSummary(id),
-        tone: 'renfo',
         path: `/seance/${id}`,
         kind: activity,
       }
@@ -54,13 +52,12 @@ export function activityInfo(activity: Activity, week: number, runShift: number)
     case 'course': {
       const step = runStepFor(week, runShift)
       const summary = step === week ? describeRun(step) : `Étape de la semaine ${step} : ${describeRun(step)}`
-      return { title: 'Course', summary, tone: 'course', path: '/course', kind: 'course' }
+      return { title: 'Course', summary, path: '/course', kind: 'course' }
     }
     case 'fractionne':
       return {
         title: 'Fractionné',
         summary: describeIntervals(monthOfWeek(week)),
-        tone: 'course',
         path: '/fractionne',
         kind: 'fractionne',
       }
@@ -68,7 +65,6 @@ export function activityInfo(activity: Activity, week: number, runShift: number)
       return {
         title: `Marche de ${LONG_WALK_S / 60} min`,
         summary: 'Semaine allégée : la marche remplace le fractionné.',
-        tone: 'recup',
         path: '/marche',
         kind: 'marche_longue',
       }
@@ -76,7 +72,6 @@ export function activityInfo(activity: Activity, week: number, runShift: number)
       return {
         title: 'Marche et posture',
         summary: program.week_template.find((day) => day.activity === 'marche_posture')?.detail ?? '',
-        tone: 'recup',
         path: '/routine/posture',
         kind: 'posture',
       }
@@ -84,7 +79,6 @@ export function activityInfo(activity: Activity, week: number, runShift: number)
       return {
         title: 'Posture ou repos',
         summary: `Routine posture de ${program.posture_routine.duration_min} min, ou une vraie journée de repos.`,
-        tone: 'recup',
         path: '/routine/posture',
         kind: 'posture',
       }
