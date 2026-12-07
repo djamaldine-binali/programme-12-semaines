@@ -1,4 +1,4 @@
-import { ChevronRight, Plus } from 'lucide-react'
+import { Plus } from 'lucide-react'
 import { BOTTLE_ML, expectedMl, formatCentilitres, formatLitres, GLASS_ML, glasses, suggestedSipMl } from '../lib/water'
 import type { WaterDay } from '../lib/useWater'
 import cocon from './cocon.module.css'
@@ -48,17 +48,11 @@ export function WaterTracker({ water, now }: { water: WaterDay; now: Date }) {
           </span>
         </button>
       </div>
-      <div className={styles.links}>
-        {water.intakes.length > 0 && (
-          <button type="button" className={cocon.textButton} onClick={water.undoLast}>
-            Annuler le dernier ({formatCentilitres(water.intakes.at(-1)!.ml)})
-          </button>
-        )}
-        <a href="#/eau" className={`${cocon.textButton} ${styles.settings}`}>
-          Objectif et rappels
-          <ChevronRight size={18} aria-hidden="true" />
-        </a>
-      </div>
+      {water.intakes.length > 0 && (
+        <button type="button" className={cocon.textButton} onClick={water.undoLast}>
+          Annuler le dernier ({formatCentilitres(water.intakes.at(-1)!.ml)})
+        </button>
+      )}
     </div>
   )
 }
