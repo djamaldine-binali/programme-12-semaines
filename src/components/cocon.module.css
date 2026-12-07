@@ -1,11 +1,5 @@
 /* Shared Cocon bricks: tab screen header and sheet, lists, buttons, choices, fields. See docs/design.md. */
 
-@keyframes sheet-up {
-  from {
-    transform: translateY(48px);
-  }
-}
-
 /* Screen header, on the lilac background */
 
 .header {
@@ -78,7 +72,8 @@
 @media (prefers-reduced-motion: no-preference) {
   :global([data-enter='fade']) .sheet,
   :global([data-enter='sheet']) .sheet {
-    animation: sheet-up var(--duration-sheet) var(--ease-out);
+    /* global(): the keyframes live once in index.css, shared with the dialog. */
+    animation: global(sheet-up) var(--duration-sheet) var(--ease-out);
   }
 }
 

@@ -65,19 +65,19 @@ export function Program() {
 
       <div className={cocon.sheet}>
         {!state.startDate && (
-          <nav className={cocon.section} aria-label="Date de début">
+          <div className={cocon.section}>
             <a href="#/" className={cocon.rowLink}>
               <span className={`${cocon.rowText} ${cocon.rowTitle}`}>Choisir ma date de début</span>
               <ChevronRight size={18} aria-hidden="true" className={cocon.chevron} />
             </a>
-          </nav>
+          </div>
         )}
 
         {state.startDate && day?.phase === 'during' && (
           <WeekList startDate={state.startDate} week={day.week} today={today} />
         )}
 
-        <nav className={cocon.section} aria-labelledby="more-title">
+        <section className={cocon.section} aria-labelledby="more-title">
           <h2 id="more-title">En plus</h2>
           <ul className={cocon.list}>
             <li>
@@ -94,7 +94,7 @@ export function Program() {
               </a>
             </li>
           </ul>
-        </nav>
+        </section>
 
         <section className={cocon.section} aria-labelledby="month-title">
           <h2 id="month-title">Le programme</h2>

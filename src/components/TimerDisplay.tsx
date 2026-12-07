@@ -1,4 +1,4 @@
-import { formatClock } from '../lib/format'
+import { formatClock, secondsLeftLabel } from '../lib/format'
 import { displaySeconds } from '../lib/timer'
 import { useFocusOnMount } from '../lib/useFocusOnMount'
 import styles from './TimerDisplay.module.css'
@@ -19,7 +19,7 @@ export function TimerDisplay({ remainingMs, phase, detail, next, effort }: Timer
       <p ref={phaseRef} tabIndex={-1} className={styles.phase} aria-live="polite">
         {phase}
       </p>
-      <p className={styles.digits} role="timer" aria-label={`${displaySeconds(remainingMs)} secondes restantes`}>
+      <p className={styles.digits} role="timer" aria-label={secondsLeftLabel(displaySeconds(remainingMs))}>
         {formatClock(displaySeconds(remainingMs))}
       </p>
       {detail && <p className={styles.detail}>{detail}</p>}

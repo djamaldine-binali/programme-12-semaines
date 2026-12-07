@@ -57,7 +57,7 @@ export function Meals() {
         <section className={cocon.section} aria-labelledby="day-title">
           <h2 id="day-title" className={styles.dayTitle}>
             {mealDay.day}
-            {selectedIndex === todayIndex && <span className={styles.todayTag}>aujourd'hui</span>}
+            {selectedIndex === todayIndex && <span className={styles.todayTag}> aujourd'hui</span>}
           </h2>
           <p className={`${cocon.muted} ${styles.why}`}>{mealDay.why}</p>
           <ul className={cocon.list}>

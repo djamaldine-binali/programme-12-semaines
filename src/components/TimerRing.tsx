@@ -1,4 +1,4 @@
-import { formatClock } from '../lib/format'
+import { formatClock, secondsLeftLabel } from '../lib/format'
 import { displaySeconds, remainingShare } from '../lib/timer'
 import { useFocusOnMount } from '../lib/useFocusOnMount'
 import styles from './timerLayout.module.css'
@@ -35,7 +35,7 @@ export function TimerRing({ remainingMs, durationMs, label }: TimerRingProps) {
         <p ref={labelRef} tabIndex={-1} className={styles.label} aria-live="polite">
           {label}
         </p>
-        <p className={styles.digits} role="timer" aria-label={`${displaySeconds(remainingMs)} secondes restantes`}>
+        <p className={styles.digits} role="timer" aria-label={secondsLeftLabel(displaySeconds(remainingMs))}>
           {formatClock(displaySeconds(remainingMs))}
         </p>
       </div>

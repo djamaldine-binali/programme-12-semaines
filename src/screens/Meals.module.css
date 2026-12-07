@@ -31,7 +31,7 @@ button.day {
 }
 
 .todayTag {
-  margin-left: 10px;
+  margin-left: 6px;
   color: var(--mute);
   font-family: var(--font-text);
   font-size: 0.875rem;

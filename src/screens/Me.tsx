@@ -51,7 +51,7 @@ export function Me() {
 
         {state.startDate && <CheckInCard checkIns={state.checkIns} week={week} />}
 
-        <nav className={cocon.section} aria-label="Suivi, eau et réglages">
+        <div className={cocon.section}>
           <ul className={cocon.list}>
             {links.map((link) => (
               <li key={link.href}>
@@ -65,7 +65,7 @@ export function Me() {
               </li>
             ))}
           </ul>
-        </nav>
+        </div>
 
         <section className={cocon.section} aria-labelledby="daily-title">
           <h2 id="daily-title">Au quotidien</h2>

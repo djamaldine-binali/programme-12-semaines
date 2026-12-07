@@ -19,7 +19,7 @@ type DuringDay = Extract<ProgramDay, { phase: 'during' }>
 
 function greeting(hour: number): string {
   if (hour < 12) return 'Bonjour Amélia'
-  if (hour < 18) return 'Bon après-midi Amélia'
+  if (hour < 18) return 'Bon après\u2011midi Amélia'
   return 'Bonsoir Amélia'
 }
 
@@ -113,7 +113,7 @@ export function TodayPlan({ day, today }: TodayPlanProps) {
         </section>
 
         {checkInDue && (
-          <nav className={cocon.section} aria-label="Bilan de la semaine">
+          <div className={cocon.section}>
             <a href="#/bilan" className={cocon.rowLink}>
               <span className={cocon.rowText}>
                 <span className={cocon.rowTitle}>Bilan de la semaine {day.week}</span>
@@ -121,7 +121,7 @@ export function TodayPlan({ day, today }: TodayPlanProps) {
               </span>
               <ChevronRight size={18} aria-hidden="true" className={cocon.chevron} />
             </a>
-          </nav>
+          </div>
         )}
       </div>
     </>
