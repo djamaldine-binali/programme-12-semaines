@@ -31,8 +31,7 @@ export default defineConfig({
         ],
       },
       workbox: {
-        // Only the Latin font subsets are used; the others never load.
-        globPatterns: ['**/*.{js,css,html}', 'assets/*-latin-*.woff2'],
+        globPatterns: ['**/*.{js,css,html}'],
         // Push and notification click handlers for the water reminders.
         importScripts: ['push-sw.js'],
       },

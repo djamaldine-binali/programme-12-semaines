@@ -13,7 +13,7 @@ Retour de l'utilisatrice : « la police et les endroits où on clique sur du tex
 - Plus de police téléchargée : `@fontsource-variable/fraunces` et `@fontsource-variable/instrument-sans` sont retirées, avec leurs imports et leur précache. L'app prend SF Pro sur iPhone et Mac, Segoe UI sur Windows, Roboto sur Android.
 - `--font-text: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", sans-serif`.
 - `--font-title: var(--font-text)` : titres dans la même famille, graisse 700, `letter-spacing: -0.02em`.
-- `--font-numbers: ui-rounded, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif` avec `font-variant-numeric: tabular-nums` pour les gros chiffres : minuteur du guidage, anneau, quantité d'eau, résumé du suivi.
+- `--font-numbers: ui-rounded, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif` avec `font-variant-numeric: tabular-nums` pour les gros chiffres : minuteur du guidage, anneau, quantité d'eau d'Aujourd'hui, total des courses, pastilles des étapes de recette.
 - Échelle des titres, qui remplace la colonne Fraunces du tableau 1 :
 
 | Rôle                                     | Taille / interligne                               | Graisse |

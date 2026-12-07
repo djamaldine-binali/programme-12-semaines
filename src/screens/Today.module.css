@@ -33,8 +33,8 @@ header.header {
 
 .activityTitle {
   margin-top: 2px;
-  font-size: 1.875rem;
-  line-height: 1.1;
+  font-size: 1.75rem;
+  line-height: 1.15;
 }
 
 .done {
@@ -57,7 +57,9 @@ header.header {
 
 .waterAmount strong {
   color: var(--ink);
-  font-weight: 600;
+  font-family: var(--font-numbers);
+  font-size: 1.125rem;
+  font-weight: 700;
 }
 
 .slot {

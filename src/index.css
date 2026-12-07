@@ -33,8 +33,10 @@
   --muzzle: #cbb59e;
   --muzzle-dark: #a8876d;
 
-  --font-title: 'Fraunces Variable', Georgia, serif;
-  --font-text: 'Instrument Sans Variable', system-ui, sans-serif;
+  /* The platform font: SF Pro on iPhone, like the apps next to it. */
+  --font-text: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+  --font-title: var(--font-text);
+  --font-numbers: ui-rounded, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
 
   --space-1: 4px;
   --space-2: 8px;
@@ -102,24 +104,24 @@ h2,
 h3 {
   margin: 0;
   font-family: var(--font-title);
-  font-weight: 600;
+  font-weight: 700;
+  letter-spacing: -0.02em;
   text-wrap: balance;
 }
 
 h1 {
-  font-size: 2.25rem;
-  line-height: 1.05;
-  letter-spacing: -0.015em;
+  font-size: 2.125rem;
+  line-height: 1.1;
 }
 
 h2 {
-  font-size: 1.375rem;
-  line-height: 1.2;
+  font-size: 1.25rem;
+  line-height: 1.25;
 }
 
 h3 {
-  font-size: 1.125rem;
-  line-height: 1.25;
+  font-size: 1.0625rem;
+  line-height: 1.3;
 }
 
 h1:focus:not(:focus-visible) {
