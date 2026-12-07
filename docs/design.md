@@ -4,6 +4,49 @@ Maquette de référence pour restyler et réorganiser tous les écrans existants
 
 Principe : une app native, pas une page. Un fond lilas (30 %) porte le titre de l'écran en grand ; une feuille blanche (60 %) monte du bas et porte le contenu, en listes à filets bord à bord, sans cartes bordées empilées. La myrtille (10 %) n'habille qu'une chose par écran : l'action principale. Tout le reste est à l'encre.
 
+## Révision 1 (après la première livraison du lot 1)
+
+Retour de l'utilisatrice : « la police et les endroits où on clique sur du texte font cheap, ça doit ressembler à une vraie app ». Cette section remplace les règles concernées plus bas (polices, échelle des titres, bouton texte, lien d'en-tête de section, Précédent / Passer, pause du repos) ; en cas de conflit, elle fait foi.
+
+### R1. Police de la plateforme
+
+- Plus de police téléchargée : `@fontsource-variable/fraunces` et `@fontsource-variable/instrument-sans` sont retirées, avec leurs imports et leur précache. L'app prend SF Pro sur iPhone et Mac, Segoe UI sur Windows, Roboto sur Android.
+- `--font-text: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", sans-serif`.
+- `--font-title: var(--font-text)` : titres dans la même famille, graisse 700, `letter-spacing: -0.02em`.
+- `--font-numbers: ui-rounded, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif` avec `font-variant-numeric: tabular-nums` pour les gros chiffres : minuteur du guidage, anneau, quantité d'eau, résumé du suivi.
+- Échelle des titres, qui remplace la colonne Fraunces du tableau 1 :
+
+| Rôle                                     | Taille / interligne                               | Graisse |
+| ---------------------------------------- | ------------------------------------------------- | ------- |
+| Grand titre d'onglet (`h1`)              | 2.125rem (34 px) / 1.1                            | 700     |
+| Titre d'écran enfant et de séance (`h1`) | 1.75rem / 1.15                                    | 700     |
+| Titre de la séance du jour (`h2`)        | 1.75rem / 1.15                                    | 700     |
+| Titre de section (`h2`)                  | 1.25rem / 1.25                                    | 700     |
+| Sous-titre (`h3`)                        | 1.0625rem / 1.3                                   | 700     |
+| Chiffres du minuteur (panneau)           | `clamp(5.5rem, 30vw, 9rem)` / 1, `--font-numbers` | 700     |
+| Chiffres de l'anneau                     | 2.875rem / 1.1, `--font-numbers`                  | 700     |
+
+### R2. Plus aucun texte nu cliquable
+
+Le bouton texte (`.textButton`) et le lien texte d'en-tête de section disparaissent. Tout ce qui se touche a une forme :
+
+| Ce que fait l'élément        | Forme                                                                                                                               |
+| ---------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
+| Ouvre un autre écran         | Ligne de liste avec chevron (2.4)                                                                                                   |
+| Action secondaire            | Bouton tonal : fond `--fill`, texte `--ink`, sans contour ; en pleine largeur (52 px) ou en capsule de 36 px minimum avec une icône |
+| Action destructive           | Bouton tonal, texte `--danger` (« Oublier le code », « Tout remettre à zéro »)                                                      |
+| Pause du repos               | Bouton rond tonal de 52 px, icône `Pause` / `Play`, `aria-label` « Mettre en pause » / « Reprendre »                                |
+| Précédent / Passer (séances) | Deux capsules tonales côte à côte, icône `ChevronLeft` / `ChevronRight`                                                             |
+| Action d'en-tête de section  | Capsule tonale avec chevron (« Toute la semaine › »)                                                                                |
+
+- Capsule : `min-height: 36px; padding: 0 14px; gap: 4px; border-radius: var(--radius-pill)`, 0.9375rem 600, icône 18 px ; sa zone de toucher est portée à 44 px par une marge invisible quand elle est seule sur sa ligne. Sur le lilas, le fond tonal devient `--surface`.
+- Concernés : `StepLayout` (Précédent, Passer), `RestTimer` (pause), `WaterTracker` (« Annuler le dernier » en capsule avec `Undo2`), `WaterReminder` (« Plus tard » en bouton tonal pleine largeur), `VideoFacade` (« Voir sur YouTube » en capsule avec `ExternalLink`), `CycleSettings` (« Annuler : … » en tonal, « Oublier le code du raccourci » en tonal danger), `Settings` (« Tester le signal » en capsule avec `Volume2`), en-tête « Au menu » d'Aujourd'hui.
+- Les liens dans un paragraphe restent possibles mais l'app n'en a plus.
+
+### R3. Aujourd'hui sans « Objectif et rappels »
+
+Le lien vers `/eau` sous le compteur d'eau disparaît : il fait doublon avec la ligne Eau de Moi.
+
 ## 1. Tokens (`src/index.css`)
 
 Remplacent le bloc `:root` actuel. Les noms existants sont gardés quand le rôle est le même. Les anciens `--coral*`, `--sun*`, `--blue*`, `--violet`, `--sand`, `--water*` disparaissent : `--coral-strong` sur une action principale devient `--accent`, partout ailleurs `--ink` ; les aplats de couleur (`--coral-soft`, `--sand`, `--blue-soft`, `--sun-soft`) deviennent `--fill` ; `--water` (anneau de focus) devient `--focus`.
@@ -241,7 +284,7 @@ Pour tout choix exclusif court : portions, mois, thème, durée de repos, object
 - Piste : `display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); padding: 4px; border-radius: var(--radius-pill)` ; fond `--fill` sur une feuille, `--surface` sur le lilas.
 - Segment : hauteur 44, pilule, 0.9375rem 600, `--ink`, centré. Choisi : fond `--ink`, texte `--surface`. Le choix se voit par un aplat plein (16,5:1), pas par une ombre légère.
 - Sémantique : `ChoiceGroup` reste un `fieldset` de radios. Les `input` passent en `.visually-hidden`, le `label` devient le segment ; le focus se dessine sur le label avec `label:has(:focus-visible)`. La `legend` reste visible, en étiquette (0.9375rem 600 `--mute`, 8 px dessous). Les ressentis de fin de séance gardent leurs `button aria-pressed`, avec le même style.
-- Jours de la semaine (Cuisine) : même piste, 7 segments de hauteur 52 ; la piste déborde de la marge (`margin-inline: calc(var(--gutter) * -1 + 6px)`) pour que chaque jour fasse au moins 44 px de large dès 320 px. Le jour d'aujourd'hui porte un point de 5 px `currentColor` sous l'abréviation (le texte « aujourd'hui » reste en `visually-hidden`).
+- Jours de la semaine (Cuisine) : même piste, 7 segments de hauteur 52 ; la piste déborde de la marge (`margin-inline: calc(var(--gutter) * -1 + 2px)`) pour que chaque jour fasse au moins 44 px de large dès 320 px. Le jour d'aujourd'hui porte un point de 5 px `currentColor` sous l'abréviation (le texte « aujourd'hui » reste en `visually-hidden`).
 - Variante empilée (questions du bilan, réponses longues) : liste à filets de radios. Ligne `min-height: 52px`, cercle 22 px à gauche (`appearance: none; border: 2px solid var(--control); border-radius: 50%`), coché : bord `--ink` et point intérieur 10 px `--ink` ; libellé 1rem. Toute la ligne est le `label`.
 
 ### 2.7 Champs et interrupteurs
