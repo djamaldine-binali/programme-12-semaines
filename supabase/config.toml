@@ -428,7 +428,7 @@ enabled = true
 # and column/key alignment. Set to "null" to emit raw, unformatted SQL.
 # format_options = "{\"keywordCase\":\"upper\",\"indent\":2,\"maxWidth\":180,\"commaStyle\":\"trailing\"}"
 
-# Called by the app (no Supabase account) and by pg_cron with its own shared secret.
+# No Supabase account: called by the app, the iPhone shortcut (cycle secret) and pg_cron (cron secret).
 [functions.subscribe]
 verify_jwt = false
 
@@ -436,4 +436,10 @@ verify_jwt = false
 verify_jwt = false
 
 [functions.send-reminders]
+verify_jwt = false
+
+[functions.cycle-save]
+verify_jwt = false
+
+[functions.cycle-days]
 verify_jwt = false

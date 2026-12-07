@@ -36,6 +36,17 @@ export interface Settings {
   servings: Servings
 }
 
+export interface CycleData {
+  /** Period days read from Apple Health by the shortcut, as the server last sent them. */
+  healthDays: DayKey[]
+  /** Starts noted by hand with the button, for when Health has nothing yet. */
+  manualStarts: DayKey[]
+  /** When the app last fetched the Health days, as an ISO timestamp. */
+  syncedAt: string | null
+  /** When the shortcut last sent days to the server: tells a stopped shortcut apart from a quiet month. */
+  sentAt: string | null
+}
+
 export interface SavedState {
   version: 1
   startDate: DayKey | null
@@ -45,6 +56,7 @@ export interface SavedState {
   runShift: number
   /** Weekly check-ins: how she feels, never weight or calories. */
   checkIns: CheckIn[]
+  cycle: CycleData
 }
 
 const STORAGE_KEY = 'p12'
@@ -56,6 +68,7 @@ export const defaultState: SavedState = {
   log: [],
   runShift: 0,
   checkIns: [],
+  cycle: { healthDays: [], manualStarts: [], syncedAt: null, sentAt: null },
 }
 
 const sessionKinds: SessionKind[] = [
@@ -96,6 +109,24 @@ function isLogEntry(value: unknown): value is LogEntry {
   )
 }
 
+export function dayKeys(value: unknown): DayKey[] {
+  return Array.isArray(value) ? value.filter((day): day is DayKey => typeof day === 'string' && isDayKey(day)) : []
+}
+
+export function timestamp(value: unknown): string | null {
+  return typeof value === 'string' && !Number.isNaN(Date.parse(value)) ? value : null
+}
+
+function parseCycle(value: unknown): CycleData {
+  if (!isRecord(value)) return defaultState.cycle
+  return {
+    healthDays: dayKeys(value.healthDays),
+    manualStarts: dayKeys(value.manualStarts),
+    syncedAt: timestamp(value.syncedAt),
+    sentAt: timestamp(value.sentAt),
+  }
+}
+
 function parseSettings(value: unknown): Settings {
   const defaults = defaultState.settings
   if (!isRecord(value)) return defaults
@@ -129,7 +160,15 @@ export function parseState(raw: string): SavedState | null {
 
   const checkIns = Array.isArray(data.checkIns) ? data.checkIns.filter(isCheckIn) : []
 
-  return { version: 1, startDate, settings: parseSettings(data.settings), log, runShift, checkIns }
+  return {
+    version: 1,
+    startDate,
+    settings: parseSettings(data.settings),
+    log,
+    runShift,
+    checkIns,
+    cycle: parseCycle(data.cycle),
+  }
 }
 
 // Storage can throw (private browsing, quota, disabled site data): the app then simply forgets on reload.
