@@ -27,6 +27,6 @@
 }
 
 .tab[aria-current='page'] {
-  color: var(--coral-strong);
+  color: var(--ink);
   font-weight: 750;
 }

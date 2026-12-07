@@ -46,15 +46,15 @@
 }
 
 .renfo {
-  background: var(--coral);
+  background: var(--ink);
 }
 
 .course {
-  background: var(--blue);
+  background: var(--ink);
 }
 
 .recup {
-  background: var(--violet);
+  background: var(--control);
 }
 
 .label {

@@ -29,7 +29,7 @@
 }
 
 .error {
-  color: var(--coral-strong);
+  color: var(--danger);
   font-weight: 600;
 }
 

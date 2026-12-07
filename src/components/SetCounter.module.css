@@ -22,9 +22,9 @@
   width: 14px;
   height: 14px;
   border-radius: 50%;
-  box-shadow: inset 0 0 0 2px var(--coral);
+  box-shadow: inset 0 0 0 2px var(--ink);
 }
 
 .dots li.filled {
-  background: var(--coral);
+  background: var(--ink);
 }

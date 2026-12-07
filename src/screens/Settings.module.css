@@ -27,7 +27,7 @@
 }
 
 .error {
-  color: var(--coral-strong);
+  color: var(--danger);
   font-weight: 600;
 }
 
@@ -84,7 +84,7 @@
 }
 
 .choice:has(input:focus-visible) {
-  outline: 3px solid var(--blue);
+  outline: 3px solid var(--focus);
   outline-offset: 2px;
 }
 
@@ -107,6 +107,6 @@
 }
 
 .fileButton:has(input:focus-visible) {
-  outline: 3px solid var(--blue);
+  outline: 3px solid var(--focus);
   outline-offset: 2px;
 }

@@ -24,7 +24,7 @@
 .safety {
   padding: 16px;
   border-radius: var(--radius-small);
-  background: var(--sun-soft);
+  background: var(--fill);
 }
 
 .safety strong {

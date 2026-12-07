@@ -37,8 +37,8 @@
   overflow: hidden;
   padding: 20px 20px 22px;
   border-radius: var(--radius);
-  background: var(--sun);
-  color: #2b1b3d;
+  background: var(--fill);
+  color: var(--ink);
 }
 
 .heroText {
@@ -74,15 +74,15 @@
 .weekBar li {
   height: 6px;
   border-radius: 3px;
-  background: rgb(43 27 61 / 16%);
+  background: var(--track);
 }
 
 .weekBar li[data-state='done'] {
-  background: #2b1b3d;
+  background: var(--ink);
 }
 
 .weekBar li[data-state='current'] {
-  background: #e8452c;
+  background: var(--ink);
 }
 
 .heroOtter {
@@ -113,7 +113,7 @@
   align-items: center;
   gap: 8px;
   min-height: 52px;
-  color: var(--coral-strong);
+  color: var(--ink);
   font-weight: 700;
 }
 

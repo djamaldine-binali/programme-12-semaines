@@ -30,25 +30,25 @@
 }
 
 .affiner {
-  background: var(--blue-soft);
+  background: var(--fill);
 }
 
 .affiner h3 {
-  color: var(--blue);
+  color: var(--ink);
 }
 
 .muscler {
-  background: var(--coral-soft);
+  background: var(--fill);
 }
 
 .muscler h3 {
-  color: var(--coral-strong);
+  color: var(--ink);
 }
 
 .body {
   padding: 18px 20px;
   border-radius: var(--radius);
-  background: var(--sand);
+  background: var(--fill);
 }
 
 .body h2 {
@@ -88,7 +88,7 @@
   gap: 14px;
   padding: 16px 18px;
   border-radius: var(--radius);
-  background: var(--sun-soft);
+  background: var(--fill);
   color: var(--ink);
   text-decoration: none;
 }

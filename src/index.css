@@ -1,43 +1,72 @@
 :root {
   color-scheme: light dark;
 
-  --bg: light-dark(#fffaf3, #1e1527);
-  --surface: light-dark(#ffffff, #2a1f35);
-  --ink: light-dark(#2b1b3d, #fff6ec);
-  --mute: light-dark(#6e5f78, #bbaec6);
-  --line: light-dark(#f1e6da, #3c2f49);
-  /* Diagrams keep a light background in both themes. */
-  --pic: #fff5ec;
+  /* Lilac background, white sheets. */
+  --bg: light-dark(#f3f0f7, #16111f);
+  --surface: light-dark(#ffffff, #221a2e);
+  /* Flat fill on a sheet: secondary button, segmented track, thumbnails, note block. */
+  --fill: light-dark(#f3f0f7, #2e2540);
+  /* Diagrams have dark strokes: light background in both themes. */
+  --pic: #faf8fc;
 
-  --sun: #ffc93c;
-  --sun-soft: light-dark(#fff1c7, #3d3016);
-  --sun-ink: light-dark(#8a5a00, #ffd66b);
-  /* #e8452c is too light under white text, so buttons and small text use the deeper coral. */
-  --coral: light-dark(#e8452c, #ff6a4d);
-  --coral-strong: light-dark(#d63a20, #ff8a70);
-  --coral-soft: light-dark(#ffe1d9, #4a2320);
-  /* Run days. The old names stay so every screen picks the colour up. */
-  --blue: light-dark(#2459d6, #7eb0ff);
-  --blue-soft: light-dark(#e1ecff, #1d2b4a);
-  /* Recovery days: soft violet. */
-  --violet: light-dark(#6d3fd9, #b79bff);
-  --sand: light-dark(#eee6fd, #2f2446);
-  --water: light-dark(#2459d6, #7eb0ff);
-  --water-soft: light-dark(#e1ecff, #1d2b4a);
-  --on-accent: light-dark(#ffffff, #1e1527);
+  --ink: light-dark(#221b33, #f3f0f7);
+  --ink-soft: light-dark(#4c445c, #d4cedd);
+  --mute: light-dark(#6e6680, #ada5ba);
+
+  /* Decorative only: a text always says the same thing next to them. */
+  --line: light-dark(#eeeaf3, #382f47);
+  --track: light-dark(#dcd6e5, #3f3650);
+  /* Field borders, radio circles, switch off: 3:1 minimum. */
+  --control: #8e86a0;
+
+  /* The main action, one per screen. */
+  --accent: light-dark(#4f3bd9, #a397ff);
+  --accent-hover: light-dark(#3f2db8, #b5abff);
+  --on-accent: light-dark(#ffffff, #16111f);
+  --focus: var(--accent);
+
+  --danger: light-dark(#b42318, #ff9c8f);
+  --on-danger: light-dark(#ffffff, #16111f);
 
   --otter: #6b6461;
   --otter-bib: #f7f3ee;
   --muzzle: #cbb59e;
   --muzzle-dark: #a8876d;
 
-  --font-title: 'Archivo Variable', 'Archivo', system-ui, sans-serif;
-  --font-text: 'Inter Variable', 'Inter', system-ui, sans-serif;
+  --font-title: 'Fraunces Variable', Georgia, serif;
+  --font-text: 'Instrument Sans Variable', system-ui, sans-serif;
 
-  --gutter: 16px;
-  --tabbar-height: 64px;
-  --radius-small: 12px;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --gutter: 20px;
+  --content-max: 36rem;
+  --tabbar-height: 56px;
+  --target: 44px;
+
+  --radius-small: 14px;
   --radius: 20px;
+  --radius-sheet: 30px;
+  --radius-pill: 999px;
+
+  --shadow-dialog: 0 -8px 40px rgb(34 27 51 / 18%);
+
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --duration-press: 120ms;
+  --duration-fade: 200ms;
+  --duration-push: 320ms;
+  --duration-sheet: 400ms;
+}
+
+@media (width < 360px) {
+  :root {
+    --gutter: 16px;
+  }
 }
 
 :root[data-theme='light'] {
@@ -64,7 +93,7 @@ body {
   margin: 0;
   background: var(--bg);
   color: var(--ink);
-  font: 1rem/1.5 var(--font-text);
+  font: 1rem/1.45 var(--font-text);
   -webkit-tap-highlight-color: transparent;
 }
 
@@ -73,25 +102,28 @@ h2,
 h3 {
   margin: 0;
   font-family: var(--font-title);
-  line-height: 1.1;
+  font-weight: 600;
   text-wrap: balance;
 }
 
 h1 {
   font-size: 2.25rem;
-  font-stretch: 90%;
-  font-weight: 850;
-  letter-spacing: -0.02em;
+  line-height: 1.05;
+  letter-spacing: -0.015em;
 }
 
 h2 {
   font-size: 1.375rem;
-  font-weight: 700;
+  line-height: 1.2;
 }
 
 h3 {
   font-size: 1.125rem;
-  font-weight: 650;
+  line-height: 1.25;
+}
+
+h1:focus:not(:focus-visible) {
+  outline: none;
 }
 
 p {
@@ -99,7 +131,7 @@ p {
 }
 
 a {
-  color: var(--coral-strong);
+  color: var(--ink);
   text-underline-offset: 3px;
 }
 
@@ -109,7 +141,6 @@ a:not([class]) {
 
 .card {
   padding: 18px;
-  border: 1px solid var(--line);
   border-radius: var(--radius);
   background: var(--surface);
 }
@@ -126,7 +157,7 @@ button {
 }
 
 :focus-visible {
-  outline: 3px solid var(--water);
+  outline: 3px solid var(--focus);
   outline-offset: 2px;
 }
 

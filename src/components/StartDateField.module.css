@@ -18,7 +18,7 @@
 }
 
 .field input[aria-invalid='true'] {
-  border-color: var(--coral-strong);
+  border-color: var(--danger);
 }
 
 .hint {
@@ -26,6 +26,6 @@
 }
 
 .error {
-  color: var(--coral-strong);
+  color: var(--danger);
   font-weight: 600;
 }

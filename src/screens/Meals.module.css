@@ -55,15 +55,15 @@
 }
 
 .renfo {
-  background: var(--coral-soft);
+  background: var(--fill);
 }
 
 .course {
-  background: var(--blue-soft);
+  background: var(--fill);
 }
 
 .recup {
-  background: var(--sand);
+  background: var(--fill);
 }
 
 .dayButton[aria-pressed='true'] {
@@ -172,7 +172,7 @@
 .note {
   padding: 14px 16px;
   border-radius: var(--radius-small);
-  background: var(--sand);
+  background: var(--fill);
 }
 
 .items li {

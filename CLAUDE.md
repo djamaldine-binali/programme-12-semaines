@@ -12,7 +12,7 @@ PWA perso (Vite, React, TypeScript) qui guide un programme sportif de 12 semaine
 - Interface en français, tutoiement ; code, noms et commits en anglais.
 - Dates : toujours des `DayKey` (`AAAA-MM-JJ`) et les fonctions de `schedule.ts`, jamais de calcul en millisecondes (changement d'heure).
 - Minuteurs : basés sur des horodatages (`Date.now()`), jamais sur un compteur incrémenté.
-- Corail `--coral` (#d9482f) seulement pour les aplats et les grands chiffres ; texte et boutons en `--coral-strong` (contraste AA).
+- Myrtille `--accent` (#4f3bd9) réservée à l'action principale, une seule par écran ; tout le reste à l'encre `--ink`. Pas de couleur par type de séance. Tokens et briques : `docs/design.md`.
 
 ## Pièges
 - `package.json` force `glob` 14 sous `workbox-build` (faille de glob 11) : à retirer quand vite-plugin-pwa embarquera un workbox à jour.

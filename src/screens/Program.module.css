@@ -59,14 +59,14 @@
   place-items: center;
   height: 44px;
   border-radius: 8px;
-  background: var(--sand);
+  background: var(--fill);
   font-family: var(--font-title);
   font-size: 1.125rem;
   font-weight: 700;
 }
 
 .monthRow[aria-pressed='true'] .week {
-  background: var(--coral-soft);
+  background: var(--fill);
 }
 
 .week[data-deload] {
@@ -128,14 +128,14 @@
 }
 
 .change {
-  color: var(--coral-strong);
+  color: var(--ink);
   font-weight: 600;
 }
 
 .dose {
   flex: none;
   max-width: 50%;
-  color: var(--coral-strong);
+  color: var(--ink);
   font-weight: 600;
   text-align: right;
 }

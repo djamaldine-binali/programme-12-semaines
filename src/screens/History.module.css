@@ -67,19 +67,19 @@
 }
 
 .days li.renfo {
-  background: var(--coral-strong);
+  background: var(--ink);
   box-shadow: none;
-  color: var(--on-accent);
+  color: var(--surface);
 }
 
 .days li.course {
-  background: var(--blue);
+  background: var(--ink);
   box-shadow: none;
-  color: var(--on-accent);
+  color: var(--surface);
 }
 
 .days li.recup {
-  background: var(--sand);
+  background: var(--fill);
   box-shadow: none;
   color: var(--ink);
 }
