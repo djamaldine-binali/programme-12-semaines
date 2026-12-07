@@ -40,7 +40,7 @@ export async function currentSubscription(): Promise<PushSubscription | null> {
   return registration.pushManager.getSubscription()
 }
 
-/** Asks for permission, subscribes the phone and tells the server when to remind. */
+/** Asks for permission, subscribes the phone and tells the server what she drank today. */
 export async function enableReminders(): Promise<void> {
   const permission = await Notification.requestPermission()
   if (permission !== 'granted')
@@ -53,7 +53,6 @@ export async function enableReminders(): Promise<void> {
   await post('subscribe', {
     subscription: subscription.toJSON(),
     timezone: Intl.DateTimeFormat().resolvedOptions().timeZone,
-    hours: REMINDER_HOURS,
   })
   await sendWaterStatus()
 }

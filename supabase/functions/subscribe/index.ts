@@ -11,7 +11,7 @@ function isPushService(endpoint: string): boolean {
 }
 
 // One person uses the app: a handful of phones and browsers at most. The cap keeps a script from
-// filling the table and slowing down the hourly send.
+// filling the table and slowing down the send every 15 minutes.
 const MAX_SUBSCRIPTIONS = 5
 
 const body = z.object({
@@ -23,7 +23,6 @@ const body = z.object({
     .string()
     .max(64)
     .refine((zone) => Intl.supportedValuesOf('timeZone').includes(zone)),
-  hours: z.array(z.number().int().min(0).max(23)).min(1).max(12),
 })
 
 Deno.serve(async (request) => {
@@ -34,7 +33,7 @@ Deno.serve(async (request) => {
   const parsed = body.safeParse(await request.json().catch(() => null))
   if (!parsed.success) return Response.json({ error: 'Abonnement invalide.' }, { status: 400, headers })
 
-  const { subscription, timezone, hours } = parsed.data
+  const { subscription, timezone } = parsed.data
   const { count } = await db.from('push_subscriptions').select('endpoint', { count: 'exact', head: true })
   const { data: existing } = await db
     .from('push_subscriptions')
@@ -48,7 +47,6 @@ Deno.serve(async (request) => {
     p256dh: subscription.keys.p256dh,
     auth: subscription.keys.auth,
     timezone,
-    hours,
   })
   if (error) return Response.json({ error: "L'abonnement n'a pas été enregistré." }, { status: 500, headers })
   return Response.json({ ok: true }, { headers })
