@@ -1,32 +1,18 @@
-.page {
-  display: flex;
-  flex-direction: column;
-  gap: 18px;
-  width: 100%;
-  max-width: var(--content-max);
-  margin: 0 auto;
-  padding: calc(env(safe-area-inset-top) + 24px) var(--gutter)
-    calc(var(--tabbar-height) + env(safe-area-inset-bottom) + 32px);
+.intro {
+  margin-top: 8px;
 }
 
-.page :global(.card) {
+.questions {
   display: flex;
   flex-direction: column;
-  gap: 22px;
+  gap: 24px;
 }
 
-.back {
-  display: inline-flex;
-  align-items: center;
-  align-self: flex-start;
-  gap: 4px;
-  min-height: 44px;
-  margin-left: -6px;
-  color: var(--mute);
+.questions fieldset legend {
+  margin-bottom: 4px;
+  color: var(--ink);
+  font-family: var(--font-title);
+  font-size: 1.125rem;
   font-weight: 600;
-  text-decoration: none;
-}
-
-.muted {
-  color: var(--mute);
+  line-height: 1.25;
 }

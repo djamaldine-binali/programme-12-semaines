@@ -8,7 +8,7 @@
   margin-inline: calc(var(--gutter) * -1 + 2px);
 }
 
-.day {
+button.day {
   position: relative;
   min-height: 52px;
   padding: 0;

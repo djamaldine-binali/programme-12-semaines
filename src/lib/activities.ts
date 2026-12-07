@@ -3,7 +3,7 @@ import { formatDuration } from './format'
 import { monthOfWeek, runStepFor, type Activity } from './schedule'
 import type { SessionKind } from './storage'
 
-export type Tone = 'renfo' | 'course' | 'recup'
+export type Tone = 'course' | 'recup'
 
 export interface ActivityInfo {
   title: string
@@ -93,14 +93,4 @@ export const sessionKindLabels: Record<SessionKind, string> = {
   marche_longue: `Marche de ${LONG_WALK_S / 60} min`,
   posture: 'Posture',
   etirements: 'Étirements',
-}
-
-export const sessionKindTones: Record<SessionKind, Tone> = {
-  renfo_A: 'renfo',
-  renfo_B: 'renfo',
-  course: 'course',
-  fractionne: 'course',
-  marche_longue: 'recup',
-  posture: 'recup',
-  etirements: 'recup',
 }

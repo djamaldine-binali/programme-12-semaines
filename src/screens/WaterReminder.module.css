@@ -1,0 +1,12 @@
+/* No session bar above: keep the otter clear of the status bar. */
+.otter {
+  margin-top: env(safe-area-inset-top);
+}
+
+.status {
+  margin-top: 8px;
+}
+
+.later {
+  align-self: center;
+}

@@ -1,14 +1,12 @@
-import { BellOff, BellRing, ChevronLeft } from 'lucide-react'
+import { BellOff, BellRing, CircleAlert } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import cocon from '../components/cocon.module.css'
-import { WaterTracker } from '../components/WaterTracker'
+import { ScreenHeader } from '../components/ScreenHeader'
 import { currentSubscription, disableReminders, enableReminders, pushSupport, REMINDER_HOURS } from '../lib/push'
-import { useNow } from '../lib/useNow'
 import { useToday } from '../lib/useToday'
 import { useWater } from '../lib/useWater'
 import { formatLitres, GOAL_OPTIONS_ML } from '../lib/water'
 import { ChoiceGroup } from './ChoiceGroup'
-import styles from './Water.module.css'
 
 function Reminders() {
   const support = pushSupport()
@@ -37,16 +35,16 @@ function Reminders() {
   const hours = REMINDER_HOURS.map((hour) => `${hour} h`).join(', ')
 
   return (
-    <section aria-labelledby="reminders-title" className="card">
+    <section aria-labelledby="reminders-title" className={`${cocon.section} ${cocon.stack}`}>
       <h2 id="reminders-title">Rappels</h2>
-      <p className={styles.muted}>
+      <p className={cocon.soft}>
         Une notification à {hours}. Elle te dit où tu en es et combien boire. Sur Android, tu peux répondre directement
         dans la notification&nbsp;; sur iPhone, touche-la pour répondre dans l'app.
       </p>
-      {support === 'unconfigured' && <p>Les rappels arrivent bientôt dans l'app.</p>}
-      {support === 'unsupported' && <p>Ce navigateur ne reçoit pas de notifications.</p>}
+      {support === 'unconfigured' && <p className={cocon.soft}>Les rappels arrivent bientôt dans l'app.</p>}
+      {support === 'unsupported' && <p className={cocon.soft}>Ce navigateur ne reçoit pas de notifications.</p>}
       {support === 'needs-install' && (
-        <p>
+        <p className={cocon.soft}>
           Sur iPhone, les rappels ne marchent qu'avec l'app sur l'écran d'accueil&nbsp;: dans Safari, touche Partager,
           puis «&nbsp;Sur l'écran d'accueil&nbsp;», et ouvre Amélia depuis son icône.
         </p>
@@ -54,7 +52,7 @@ function Reminders() {
       {support === 'ready' && subscribed !== null && (
         <button
           type="button"
-          className={subscribed ? cocon.button : `${cocon.button} ${cocon.primary}`}
+          className={subscribed ? cocon.button : `${cocon.button} ${cocon.primary} ${cocon.block}`}
           disabled={busy}
           onClick={() => void toggle()}
         >
@@ -63,7 +61,8 @@ function Reminders() {
         </button>
       )}
       {error && (
-        <p className={styles.error} role="alert">
+        <p className={cocon.error} role="alert">
+          <CircleAlert size={16} aria-hidden="true" />
           {error}
         </p>
       )}
@@ -72,39 +71,31 @@ function Reminders() {
 }
 
 export function Water() {
-  const today = useToday()
-  const now = useNow()
-  const water = useWater(today)
+  const water = useWater(useToday())
 
   return (
-    <div className={styles.page}>
-      <a href="#/moi" className={styles.back}>
-        <ChevronLeft size={20} aria-hidden="true" />
-        Moi
-      </a>
-      <h1>Eau</h1>
+    <>
+      <ScreenHeader back={{ label: 'Moi', href: '#/moi' }} title="Eau" />
 
-      <section aria-label="Eau bue aujourd'hui" className="card">
-        {water.ready && <WaterTracker water={water} now={now} />}
-      </section>
+      <div className={cocon.sheet}>
+        <section aria-labelledby="goal-title" className={`${cocon.section} ${cocon.stack}`}>
+          <h2 id="goal-title">Objectif du jour</h2>
+          {water.ready && (
+            <ChoiceGroup
+              legend="Litres par jour"
+              options={GOAL_OPTIONS_ML.map((ml) => ({ value: ml, label: formatLitres(ml) }))}
+              value={water.goalMl}
+              onChange={water.setGoal}
+            />
+          )}
+          <p className={cocon.muted}>
+            Les repères européens donnent environ 2&nbsp;L d'eau par jour pour une femme, en comptant ce qu'apportent
+            les repas. Les jours de séance ou de chaleur, bois un peu plus.
+          </p>
+        </section>
 
-      <Reminders />
-
-      <section aria-labelledby="goal-title" className="card">
-        <h2 id="goal-title">Objectif du jour</h2>
-        {water.ready && (
-          <ChoiceGroup
-            legend="Litres par jour"
-            options={GOAL_OPTIONS_ML.map((ml) => ({ value: ml, label: formatLitres(ml) }))}
-            value={water.goalMl}
-            onChange={water.setGoal}
-          />
-        )}
-        <p className={styles.muted}>
-          Les repères européens donnent environ 2&nbsp;L d'eau par jour pour une femme, en comptant ce qu'apportent les
-          repas. Les jours de séance ou de chaleur, bois un peu plus.
-        </p>
-      </section>
-    </div>
+        <Reminders />
+      </div>
+    </>
   )
 }

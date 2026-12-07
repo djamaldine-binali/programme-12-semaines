@@ -46,7 +46,7 @@
   font-weight: 600;
 }
 
-.dose {
+span.dose {
   display: flex;
   flex: none;
   flex-direction: column;

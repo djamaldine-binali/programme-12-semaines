@@ -1,7 +1,8 @@
-import { ChevronLeft } from 'lucide-react'
+import { CircleAlert } from 'lucide-react'
 import { useState, type ChangeEvent } from 'react'
 import cocon from '../components/cocon.module.css'
 import { ConfirmDialog } from '../components/ConfirmDialog'
+import { ScreenHeader } from '../components/ScreenHeader'
 import { StartDateField } from '../components/StartDateField'
 import { navigate } from '../lib/router'
 import { isDayKey, mondayOf } from '../lib/schedule'
@@ -44,7 +45,7 @@ function StartDateSection() {
   const [startDate, setStartDate] = useState(state.startDate ?? today)
 
   return (
-    <section className={`card ${styles.section}`} aria-labelledby="start-title">
+    <section className={`${cocon.section} ${cocon.stack}`} aria-labelledby="start-title">
       <h2 id="start-title">Début du programme</h2>
       <StartDateField value={startDate} onChange={setStartDate} />
       <button
@@ -86,106 +87,115 @@ export function Settings() {
   }
 
   return (
-    <div className={styles.page}>
-      <a href="#/moi" className={styles.back}>
-        <ChevronLeft size={20} aria-hidden="true" />
-        Moi
-      </a>
-      <h1>Réglages</h1>
+    <>
+      <ScreenHeader back={{ label: 'Moi', href: '#/moi' }} title="Réglages" />
 
-      <StartDateSection key={state.startDate ?? 'none'} />
+      <div className={cocon.sheet}>
+        <StartDateSection key={state.startDate ?? 'none'} />
 
-      <section className={`card ${styles.section}`} aria-labelledby="session-title">
-        <h2 id="session-title">Pendant les séances</h2>
-        <ChoiceGroup
-          legend="Repos entre les séries"
-          options={restOptions}
-          value={settings.restSeconds}
-          onChange={(restSeconds) => updateSettings({ restSeconds })}
-        />
-        <label className={styles.toggle}>
-          <input
-            type="checkbox"
-            checked={settings.sound}
-            onChange={(event) => updateSettings({ sound: event.target.checked })}
+        <section className={`${cocon.section} ${cocon.stack}`} aria-labelledby="session-title">
+          <h2 id="session-title">Pendant les séances</h2>
+          <ChoiceGroup
+            legend="Repos entre les séries"
+            options={restOptions}
+            value={settings.restSeconds}
+            onChange={(restSeconds) => updateSettings({ restSeconds })}
           />
-          Sons
-        </label>
-        <label className={styles.toggle}>
-          <input
-            type="checkbox"
-            checked={settings.vibration}
-            onChange={(event) => updateSettings({ vibration: event.target.checked })}
-          />
-          Vibrations
-        </label>
-        {!canVibrate && (
-          <p className={styles.muted}>Ce navigateur ne gère pas les vibrations (c'est le cas sur iPhone).</p>
-        )}
-        <button
-          type="button"
-          className={cocon.button}
-          onClick={() => {
-            unlockAudio()
-            playCue('done', settings)
-          }}
-        >
-          Tester le signal
-        </button>
-      </section>
-
-      <section className={`card ${styles.section}`} aria-labelledby="look-title">
-        <h2 id="look-title">Affichage</h2>
-        <ChoiceGroup
-          legend="Thème"
-          options={themeOptions}
-          value={settings.theme}
-          onChange={(theme) => updateSettings({ theme })}
-        />
-      </section>
-
-      {state.runShift > 0 && (
-        <section className={`card ${styles.section}`} aria-labelledby="run-title">
-          <h2 id="run-title">Course</h2>
-          <p>
-            Ta course a {state.runShift} {state.runShift > 1 ? 'semaines' : 'semaine'} de décalage, parce que tu as
-            refait ou reculé une étape.
-          </p>
+          <ul className={cocon.list}>
+            <li>
+              <label className={cocon.switchRow}>
+                Sons
+                <input
+                  type="checkbox"
+                  role="switch"
+                  checked={settings.sound}
+                  onChange={(event) => updateSettings({ sound: event.target.checked })}
+                />
+              </label>
+            </li>
+            <li>
+              <label className={cocon.switchRow}>
+                Vibrations
+                <input
+                  type="checkbox"
+                  role="switch"
+                  checked={settings.vibration}
+                  onChange={(event) => updateSettings({ vibration: event.target.checked })}
+                />
+              </label>
+            </li>
+          </ul>
+          {!canVibrate && (
+            <p className={cocon.help}>Ce navigateur ne gère pas les vibrations (c'est le cas sur iPhone).</p>
+          )}
           <button
             type="button"
-            className={cocon.button}
-            onClick={() => update((previous) => ({ ...previous, runShift: 0 }))}
+            className={`${cocon.textButton} ${styles.test}`}
+            onClick={() => {
+              unlockAudio()
+              playCue('done', settings)
+            }}
           >
-            Remettre la course au calendrier
+            Tester le signal
           </button>
         </section>
-      )}
 
-      <section className={`card ${styles.section}`} aria-labelledby="data-title">
-        <h2 id="data-title">Ta progression</h2>
-        <p className={styles.muted}>
-          Elle reste sur ce téléphone. Exporte-la pour la garder ou la passer sur un autre appareil.
-        </p>
-        <button type="button" className={cocon.button} onClick={() => downloadProgress(state, today)}>
-          Exporter (fichier .json)
-        </button>
-        <label className={`${cocon.button} ${styles.fileButton}`}>
-          Importer un fichier
-          <input type="file" accept="application/json,.json" onChange={readImport} className="visually-hidden" />
-        </label>
-        {importError && (
-          <p className={styles.error} role="alert">
-            {importError}
-          </p>
+        <section className={`${cocon.section} ${cocon.stack}`} aria-labelledby="look-title">
+          <h2 id="look-title">Affichage</h2>
+          <ChoiceGroup
+            legend="Thème"
+            options={themeOptions}
+            value={settings.theme}
+            onChange={(theme) => updateSettings({ theme })}
+          />
+        </section>
+
+        {state.runShift > 0 && (
+          <section className={`${cocon.section} ${cocon.stack}`} aria-labelledby="run-title">
+            <h2 id="run-title">Course</h2>
+            <p className={cocon.soft}>
+              Ta course a {state.runShift} {state.runShift > 1 ? 'semaines' : 'semaine'} de décalage, parce que tu as
+              refait ou reculé une étape.
+            </p>
+            <button
+              type="button"
+              className={cocon.button}
+              onClick={() => update((previous) => ({ ...previous, runShift: 0 }))}
+            >
+              Remettre la course au calendrier
+            </button>
+          </section>
         )}
-        <button type="button" className={cocon.button} onClick={() => setAskingReset(true)}>
-          Tout remettre à zéro
-        </button>
-      </section>
+
+        <section className={`${cocon.section} ${cocon.stack}`} aria-labelledby="data-title">
+          <h2 id="data-title">Ta progression</h2>
+          <p className={cocon.muted}>
+            Elle reste sur ce téléphone. Exporte-la pour la garder ou la passer sur un autre appareil.
+          </p>
+          <div className={`${cocon.buttonRow} ${styles.files}`}>
+            <button type="button" className={cocon.button} onClick={() => downloadProgress(state, today)}>
+              Exporter (fichier .json)
+            </button>
+            <label className={`${cocon.button} ${styles.fileButton}`}>
+              Importer un fichier
+              <input type="file" accept="application/json,.json" onChange={readImport} className="visually-hidden" />
+            </label>
+          </div>
+          {importError && (
+            <p className={cocon.error} role="alert">
+              <CircleAlert size={16} aria-hidden="true" />
+              {importError}
+            </p>
+          )}
+          <button type="button" className={`${cocon.button} ${cocon.dangerSoft}`} onClick={() => setAskingReset(true)}>
+            Tout remettre à zéro
+          </button>
+        </section>
+      </div>
 
       <ConfirmDialog
         open={pendingImport !== null}
-        title="Remplacer ta progression ?"
+        title="Remplacer ta progression ?"
         message="Les séances et réglages de ce fichier remplaceront ceux de ce téléphone."
         confirmLabel="Remplacer"
         cancelLabel="Annuler"
@@ -197,7 +207,7 @@ export function Settings() {
       />
       <ConfirmDialog
         open={askingReset}
-        title="Tout remettre à zéro ?"
+        title="Tout remettre à zéro ?"
         message="La date de début, les séances faites, les dates de règles notées à la main et les réglages seront effacés. Exporte d'abord si tu veux les garder."
         confirmLabel="Effacer"
         cancelLabel="Annuler"
@@ -208,6 +218,6 @@ export function Settings() {
         }}
         onCancel={() => setAskingReset(false)}
       />
-    </div>
+    </>
   )
 }

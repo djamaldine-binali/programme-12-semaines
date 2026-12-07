@@ -139,12 +139,6 @@ a:not([class]) {
   font-weight: 600;
 }
 
-.card {
-  padding: 18px;
-  border-radius: var(--radius);
-  background: var(--surface);
-}
-
 button,
 input,
 select {
