@@ -1,8 +1,8 @@
-import { ChevronDown, ChevronRight } from 'lucide-react'
+import { ChevronRight } from 'lucide-react'
+import cocon from '../components/cocon.module.css'
 import { activityInfo } from '../lib/activities'
 import { isDeloadWeek, type Activity } from '../lib/schedule'
 import { useAppState } from '../state/appStateContext'
-import styles from './Today.module.css'
 
 export function OtherSessions({ week }: { week: number }) {
   const { state } = useAppState()
@@ -23,21 +23,15 @@ export function OtherSessions({ week }: { week: number }) {
   ]
 
   return (
-    <details className={styles.other}>
-      <summary>
-        Faire une autre séance
-        <ChevronDown size={20} aria-hidden="true" />
-      </summary>
-      <ul className={styles.linkList}>
-        {links.map((link) => (
-          <li key={link.path + link.title}>
-            <a href={`#${link.path}`}>
-              {link.title}
-              <ChevronRight size={20} aria-hidden="true" />
-            </a>
-          </li>
-        ))}
-      </ul>
-    </details>
+    <ul className={cocon.list}>
+      {links.map((link) => (
+        <li key={link.path + link.title}>
+          <a href={`#${link.path}`} className={cocon.rowLink}>
+            <span className={`${cocon.rowText} ${cocon.rowTitle}`}>{link.title}</span>
+            <ChevronRight size={18} aria-hidden="true" className={cocon.chevron} />
+          </a>
+        </li>
+      ))}
+    </ul>
   )
 }

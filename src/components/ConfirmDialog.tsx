@@ -1,5 +1,5 @@
 import { useEffect, useId, useRef } from 'react'
-import buttons from './buttons.module.css'
+import cocon from './cocon.module.css'
 import styles from './ConfirmDialog.module.css'
 
 interface ConfirmDialogProps {
@@ -36,11 +36,11 @@ export function ConfirmDialog({
       <h2 id={titleId}>{title}</h2>
       <p>{message}</p>
       <div className={styles.actions}>
-        <button type="button" className={`${buttons.button} ${buttons.secondary}`} onClick={onCancel} autoFocus>
-          {cancelLabel}
-        </button>
-        <button type="button" className={`${buttons.button} ${buttons.renfo}`} onClick={onConfirm}>
+        <button type="button" className={`${cocon.button} ${cocon.danger}`} onClick={onConfirm}>
           {confirmLabel}
+        </button>
+        <button type="button" className={cocon.button} onClick={onCancel} autoFocus>
+          {cancelLabel}
         </button>
       </div>
     </dialog>

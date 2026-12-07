@@ -1,8 +1,8 @@
-import buttons from '../components/buttons.module.css'
-import { program } from '../data/program'
+import cocon from '../components/cocon.module.css'
+import { ScreenHeader } from '../components/ScreenHeader'
 import { formatLongDate } from '../lib/format'
 import type { DayKey } from '../lib/schedule'
-import styles from './Today.module.css'
+import { EquipmentList } from './StartDatePicker'
 
 interface WaitingScreenProps {
   startDate: DayKey
@@ -11,30 +11,24 @@ interface WaitingScreenProps {
 
 export function WaitingScreen({ startDate, daysUntilStart }: WaitingScreenProps) {
   return (
-    <div className={styles.stack}>
-      <header className={styles.header}>
-        <p className={styles.dateLine}>Bientôt</p>
-      </header>
+    <>
+      <ScreenHeader
+        eyebrow="Bientôt"
+        title={daysUntilStart === 1 ? 'Demain, on commence' : `Encore ${daysUntilStart} jours`}
+        subtitle={`Ton programme démarre le ${formatLongDate(startDate)} avec la séance A.`}
+      />
 
-      <section className={`${styles.panel} ${styles.recup}`}>
-        <h1 className={styles.activityTitle}>
-          {daysUntilStart === 1 ? 'Demain, on commence' : `Encore ${daysUntilStart} jours`}
-        </h1>
-        <p className={styles.summary}>Ton programme démarre le {formatLongDate(startDate)} avec la séance A.</p>
-      </section>
-
-      <div>
-        <h2 className={styles.smallTitle}>À préparer</h2>
-        <ul className={styles.plainList}>
-          {program.meta.equipment.map((item) => (
-            <li key={item}>{item}</li>
-          ))}
-        </ul>
+      <div className={cocon.sheet}>
+        <section className={cocon.section} aria-labelledby="equipment-title">
+          <h2 id="equipment-title">À préparer</h2>
+          <EquipmentList />
+        </section>
+        <div className={cocon.actions}>
+          <a href="#/programme" className={`${cocon.button} ${cocon.primary} ${cocon.block}`}>
+            Voir le programme
+          </a>
+        </div>
       </div>
-
-      <a href="#/programme" className={`${buttons.button} ${buttons.secondary} ${buttons.block}`}>
-        Voir le programme
-      </a>
-    </div>
+    </>
   )
 }

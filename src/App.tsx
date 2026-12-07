@@ -1,7 +1,7 @@
-import { useEffect, useRef, type ReactNode } from 'react'
-import { BrandBar } from './components/BrandBar'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { TabBar } from './components/TabBar'
 import { useCycleBackgroundSync } from './lib/cycleSync'
+import { screenEnter, type ScreenEnter } from './lib/navigation'
 import { useRoute } from './lib/router'
 import { CheckIn } from './screens/CheckIn'
 import { History } from './screens/History'
@@ -10,13 +10,13 @@ import { Intervals } from './screens/Intervals'
 import { Library } from './screens/Library'
 import { LongWalk } from './screens/LongWalk'
 import { Meals } from './screens/Meals'
+import { Me } from './screens/Me'
 import { Program } from './screens/Program'
 import { Recipe } from './screens/Recipe'
 import { Routine } from './screens/Routine'
 import { Run } from './screens/Run'
 import { Settings } from './screens/Settings'
 import { Pantry, Shopping } from './screens/Shopping'
-import { Tips } from './screens/Tips'
 import { Today } from './screens/Today'
 import { Water } from './screens/Water'
 import { WaterReminder } from './screens/WaterReminder'
@@ -25,6 +25,8 @@ import styles from './App.module.css'
 
 /** Session screens take the whole screen, without the tab bar. */
 function sessionFor(route: string): ReactNode | null {
+  const reminder = route.match(/^\/eau\/rappel\/(\d+)$/)
+  if (reminder) return <WaterReminder sipMl={Number(reminder[1])} />
   switch (route) {
     case '/seance/A':
       return <Workout key="A" sessionId="A" />
@@ -48,8 +50,6 @@ function sessionFor(route: string): ReactNode | null {
 function screenFor(route: string): ReactNode {
   const sheet = route.match(/^\/bibliotheque\/([\w-]+)$/)
   if (sheet) return <ExerciseSheet key={sheet[1]} id={sheet[1]} />
-  const reminder = route.match(/^\/eau\/rappel\/(\d+)$/)
-  if (reminder) return <WaterReminder sipMl={Number(reminder[1])} />
   const recipe = route.match(/^\/repas\/recette\/([\w-]+)$/)
   if (recipe) return <Recipe key={recipe[1]} id={recipe[1]} />
   switch (route) {
@@ -57,12 +57,12 @@ function screenFor(route: string): ReactNode {
       return <Library />
     case '/programme':
       return <Program />
+    case '/moi':
+      return <Me />
     case '/suivi':
       return <History />
     case '/bilan':
       return <CheckIn />
-    case '/conseils':
-      return <Tips />
     case '/eau':
       return <Water />
     case '/repas':
@@ -82,6 +82,10 @@ export function App() {
   const route = useRoute()
   useCycleBackgroundSync()
 
+  // The animation depends on where she comes from; nothing plays on the first load.
+  const [visit, setVisit] = useState<{ route: string; enter?: ScreenEnter }>({ route })
+  if (visit.route !== route) setVisit({ route, enter: screenEnter(visit.route, route) })
+
   // Each new screen announces itself: focus its title, like a page load would.
   // Not on the first load, where the browser already starts at the top of the page.
   const shownRoute = useRef(route)
@@ -94,13 +98,17 @@ export function App() {
     heading.focus()
   }, [route])
   const session = sessionFor(route)
-  if (session) return <main>{session}</main>
+  if (session)
+    return (
+      <main key={route} data-enter={visit.enter}>
+        {session}
+      </main>
+    )
 
   // The tab bar comes after the content so keyboard and screen reader users reach the screen first.
   return (
     <>
-      <main className={styles.main}>
-        <BrandBar />
+      <main key={route} className={styles.main} data-enter={visit.enter}>
         {screenFor(route)}
       </main>
       <TabBar route={route} />

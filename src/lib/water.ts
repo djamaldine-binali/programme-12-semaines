@@ -23,6 +23,13 @@ export function suggestedSipMl(goalMl: number, totalMl: number, now: Date): numb
   return Math.min(BOTTLE_ML, Math.max(GLASS_ML, Math.ceil(missing / 50) * 50))
 }
 
+/** One glass per 25 cl of the goal, filled by what she drank: 750 of 2000 → 3 full glasses out of 8. */
+export function glasses(totalMl: number, goalMl: number): boolean[] {
+  const count = Math.ceil(goalMl / GLASS_ML)
+  const full = Math.floor(totalMl / GLASS_ML)
+  return Array.from({ length: count }, (_, index) => index < full)
+}
+
 /** 1250 → "1,25 L" */
 export function formatLitres(ml: number): string {
   return `${formatNumber(Math.round(ml / 10) / 100)} L`

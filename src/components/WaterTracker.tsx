@@ -1,6 +1,8 @@
-import { Droplets, GlassWater, Undo2 } from 'lucide-react'
-import { BOTTLE_ML, expectedMl, formatCentilitres, formatLitres, GLASS_ML, suggestedSipMl } from '../lib/water'
+import { Plus, Undo2 } from 'lucide-react'
+import { useRef } from 'react'
+import { BOTTLE_ML, expectedMl, formatCentilitres, formatLitres, GLASS_ML, glasses, suggestedSipMl } from '../lib/water'
 import type { WaterDay } from '../lib/useWater'
+import cocon from './cocon.module.css'
 import styles from './WaterTracker.module.css'
 
 function statusText(goalMl: number, totalMl: number, now: Date): string {
@@ -12,18 +14,18 @@ function statusText(goalMl: number, totalMl: number, now: Date): string {
 
 export function WaterTracker({ water, now }: { water: WaterDay; now: Date }) {
   const { totalMl, goalMl } = water
-  const progress = goalMl > 0 ? Math.min(1, totalMl / goalMl) : 0
+  const glassButton = useRef<HTMLButtonElement>(null)
+
+  function undoLast() {
+    // Undoing the only glass removes the undo button: keep the focus on the glass button instead.
+    if (water.intakes.length === 1) requestAnimationFrame(() => glassButton.current?.focus())
+    water.undoLast()
+  }
 
   return (
-    <div className={styles.tracker}>
-      <p className={styles.amount}>
-        <Droplets size={26} aria-hidden="true" />
-        <span>
-          <strong>{formatLitres(totalMl)}</strong> sur {formatLitres(goalMl)}
-        </span>
-      </p>
+    <div className={cocon.stack}>
       <div
-        className={styles.bar}
+        className={styles.glasses}
         role="progressbar"
         aria-label="Eau bue aujourd'hui"
         aria-valuemin={0}
@@ -31,28 +33,32 @@ export function WaterTracker({ water, now }: { water: WaterDay; now: Date }) {
         aria-valuenow={totalMl}
         aria-valuetext={`${formatLitres(totalMl)} sur ${formatLitres(goalMl)}`}
       >
-        <span style={{ width: `${progress * 100}%` }} />
+        {glasses(totalMl, goalMl).map((full, index) => (
+          <svg key={index} viewBox="0 0 26 30" width="26" height="30" aria-hidden="true" data-full={full || undefined}>
+            <path d="M3 2h20l-2.6 26H5.6z" />
+          </svg>
+        ))}
       </div>
       <p className={styles.status} aria-live="polite">
         {statusText(goalMl, totalMl, now)}
       </p>
-      <div className={styles.actions}>
-        <button type="button" className={styles.add} onClick={() => water.drink(GLASS_ML)}>
-          <GlassWater size={20} aria-hidden="true" />
-          <span className={styles.label}>
-            Un verre <span className={styles.small}>{formatCentilitres(GLASS_ML)}</span>
+      <div className={`${cocon.buttonRow} ${styles.add}`}>
+        <button ref={glassButton} type="button" className={cocon.button} onClick={() => water.drink(GLASS_ML)}>
+          <Plus size={20} aria-hidden="true" />
+          <span>
+            Un verre <span className={styles.amount}>{formatCentilitres(GLASS_ML)}</span>
           </span>
         </button>
-        <button type="button" className={styles.add} onClick={() => water.drink(BOTTLE_ML)}>
-          <GlassWater size={20} aria-hidden="true" />
-          <span className={styles.label}>
-            Une gourde <span className={styles.small}>{formatCentilitres(BOTTLE_ML)}</span>
+        <button type="button" className={cocon.button} onClick={() => water.drink(BOTTLE_ML)}>
+          <Plus size={20} aria-hidden="true" />
+          <span>
+            Une gourde <span className={styles.amount}>{formatCentilitres(BOTTLE_ML)}</span>
           </span>
         </button>
       </div>
       {water.intakes.length > 0 && (
-        <button type="button" className={styles.undo} onClick={water.undoLast}>
-          <Undo2 size={16} aria-hidden="true" />
+        <button type="button" className={`${cocon.button} ${cocon.capsule} ${styles.undo}`} onClick={undoLast}>
+          <Undo2 size={18} aria-hidden="true" />
           Annuler le dernier ({formatCentilitres(water.intakes.at(-1)!.ml)})
         </button>
       )}

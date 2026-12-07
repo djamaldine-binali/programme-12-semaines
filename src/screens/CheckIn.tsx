@@ -1,6 +1,6 @@
-import { ChevronLeft } from 'lucide-react'
 import { useState } from 'react'
-import buttons from '../components/buttons.module.css'
+import cocon from '../components/cocon.module.css'
+import { ScreenHeader } from '../components/ScreenHeader'
 import { checkInQuestions, type CheckInField } from '../lib/checkIn'
 import { navigate } from '../lib/router'
 import { sessionContext } from '../lib/schedule'
@@ -22,40 +22,42 @@ export function CheckIn() {
     const { energy, hunger, sleep, sessions, recovery } = answers
     if (!energy || !hunger || !sleep || !sessions || !recovery) return
     update((current) => withCheckIn(current, { week, day: today, energy, hunger, sleep, sessions, recovery }))
-    navigate('/suivi', { replace: true })
+    navigate('/moi', { replace: true })
   }
 
   return (
-    <div className={styles.page}>
-      <a href="#/suivi" className={styles.back}>
-        <ChevronLeft size={20} aria-hidden="true" />
-        Suivi
-      </a>
-      <h1>Bilan de la semaine {week}</h1>
-      <p className={styles.muted}>
-        Une minute pour dire comment tu te sens. Une semaine difficile ne change rien&nbsp;: l'app te propose un
-        ajustement seulement si ça dure.
-      </p>
-      <div className="card">
-        {checkInQuestions.map((question) => (
-          <ChoiceGroup
-            key={question.field}
-            legend={question.question}
-            options={question.answers.map((label, index) => ({ value: (index + 1) as CheckInLevel, label }))}
-            value={answers[question.field] ?? 0}
-            stacked
-            onChange={(level) => setAnswers((current) => ({ ...current, [question.field]: level }))}
-          />
-        ))}
+    <>
+      <ScreenHeader back={{ label: 'Moi', href: '#/moi' }} title={`Bilan de la semaine ${week}`}>
+        <p className={`${cocon.soft} ${styles.intro}`}>
+          Une minute pour dire comment tu te sens. Une semaine difficile ne change rien&nbsp;: l'app te propose un
+          ajustement seulement si ça dure.
+        </p>
+      </ScreenHeader>
+
+      <div className={cocon.sheet}>
+        <div className={styles.questions}>
+          {checkInQuestions.map((question) => (
+            <ChoiceGroup
+              key={question.field}
+              legend={question.question}
+              options={question.answers.map((label, index) => ({ value: (index + 1) as CheckInLevel, label }))}
+              value={answers[question.field] ?? 0}
+              stacked
+              onChange={(level) => setAnswers((current) => ({ ...current, [question.field]: level }))}
+            />
+          ))}
+        </div>
+        <div className={cocon.stickyBar}>
+          <button
+            type="button"
+            className={`${cocon.button} ${cocon.primary} ${cocon.block}`}
+            disabled={!complete}
+            onClick={save}
+          >
+            Enregistrer mon bilan
+          </button>
+        </div>
       </div>
-      <button
-        type="button"
-        className={`${buttons.button} ${buttons.primary} ${buttons.block}`}
-        disabled={!complete}
-        onClick={save}
-      >
-        Enregistrer mon bilan
-      </button>
-    </div>
+    </>
   )
 }

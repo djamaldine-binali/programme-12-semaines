@@ -1,4 +1,4 @@
-import buttons from '../components/buttons.module.css'
+import cocon from '../components/cocon.module.css'
 import { SetCounter } from '../components/SetCounter'
 import type { Dose, Exercise } from '../data/types'
 import { doseText, setGoal, sideLabel } from '../lib/dose'
@@ -30,7 +30,7 @@ export function ExerciseStep(props: ExerciseStepProps) {
       dose={
         <p className={styles.dose}>
           {doseText(dose, deload)}
-          {deload && <span className={styles.muted}> · semaine allégée</span>}
+          {deload && <span> · semaine allégée</span>}
         </p>
       }
       isFirst={isFirst}
@@ -39,19 +39,19 @@ export function ExerciseStep(props: ExerciseStepProps) {
     >
       <SetCounter done={doneSets} total={totalSets} />
       {allSetsDone ? (
-        <button type="button" className={`${buttons.button} ${buttons.renfo} ${buttons.block}`} onClick={props.onNext}>
+        <button type="button" className={`${cocon.button} ${cocon.primary} ${cocon.block}`} onClick={props.onNext}>
           {isLast ? 'Terminer la séance' : 'Exercice suivant'}
         </button>
       ) : (
         <>
-          <p className={styles.goal}>
+          <p className={cocon.soft}>
             {setGoal(dose)}
             {side && ` ${side}`}
           </p>
           {dose.unit === 'seconds' ? (
             <button
               type="button"
-              className={`${buttons.button} ${buttons.renfo} ${buttons.block}`}
+              className={`${cocon.button} ${cocon.primary} ${cocon.block}`}
               onClick={props.onStartHold}
             >
               Lancer la série
@@ -59,7 +59,7 @@ export function ExerciseStep(props: ExerciseStepProps) {
           ) : (
             <button
               type="button"
-              className={`${buttons.button} ${buttons.renfo} ${buttons.block}`}
+              className={`${cocon.button} ${cocon.primary} ${cocon.block}`}
               onClick={props.onSetDone}
             >
               Série faite

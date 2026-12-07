@@ -21,6 +21,11 @@ export function formatDuration(totalSeconds: number): string {
   return `${minutes}\u00a0min\u00a0${String(seconds).padStart(2, '0')}`
 }
 
+/** Spoken name of a timer: "1 seconde restante", "12 secondes restantes" (French keeps 0 singular). */
+export function secondsLeftLabel(seconds: number): string {
+  return seconds > 1 ? `${seconds} secondes restantes` : `${seconds} seconde restante`
+}
+
 /** Clock display for timers: 75 → "1:15" */
 export function formatClock(totalSeconds: number): string {
   const minutes = Math.floor(totalSeconds / 60)

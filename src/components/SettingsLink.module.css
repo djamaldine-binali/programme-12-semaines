@@ -1,9 +1,0 @@
-.link {
-  display: grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
-  margin-right: -10px;
-  color: var(--ink);
-  border-radius: 50%;
-}

@@ -1,4 +1,4 @@
-import buttons from '../components/buttons.module.css'
+import cocon from '../components/cocon.module.css'
 import type { Exercise } from '../data/types'
 import { StepLayout } from './StepLayout'
 import styles from './Workout.module.css'
@@ -20,7 +20,7 @@ export function RoutineStep({ exercise, dose, note, timed, isFirst, isLast, ...a
   return (
     <StepLayout
       exercise={exercise}
-      dose={<p className={`${styles.dose} ${styles.doseRecup}`}>{dose}</p>}
+      dose={<p className={styles.dose}>{dose}</p>}
       note={note}
       isFirst={isFirst}
       onPrevious={actions.onPrevious}
@@ -29,17 +29,13 @@ export function RoutineStep({ exercise, dose, note, timed, isFirst, isLast, ...a
       {timed ? (
         <button
           type="button"
-          className={`${buttons.button} ${buttons.recup} ${buttons.block}`}
+          className={`${cocon.button} ${cocon.primary} ${cocon.block}`}
           onClick={actions.onStartHold}
         >
           Lancer le minuteur
         </button>
       ) : (
-        <button
-          type="button"
-          className={`${buttons.button} ${buttons.recup} ${buttons.block}`}
-          onClick={actions.onDone}
-        >
+        <button type="button" className={`${cocon.button} ${cocon.primary} ${cocon.block}`} onClick={actions.onDone}>
           {isLast ? 'Fait, terminer' : 'Fait, suivant'}
         </button>
       )}

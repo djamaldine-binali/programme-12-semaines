@@ -1,10 +1,11 @@
+import { CircleAlert } from 'lucide-react'
 import { useId, useRef, useState, type SubmitEvent } from 'react'
 import { lastPeriodStart, periodJustStarted } from '../lib/cycle'
 import { cycleServerConfigured, readCycleToken, saveCycleToken, syncCycleDays } from '../lib/cycleSync'
 import { formatLongDate } from '../lib/format'
 import { useToday } from '../lib/useToday'
 import { useAppState } from '../state/appStateContext'
-import buttons from './buttons.module.css'
+import cocon from './cocon.module.css'
 import styles from './CycleSettings.module.css'
 
 const sendTime = new Intl.DateTimeFormat('fr-FR', { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' })
@@ -18,7 +19,10 @@ export function CycleSettings() {
   const [error, setError] = useState('')
   const [notice, setNotice] = useState('')
   const updateButton = useRef<HTMLButtonElement>(null)
+  const manualButton = useRef<HTMLButtonElement>(null)
+  const heading = useRef<HTMLHeadingElement>(null)
   const inputId = useId()
+  const helpId = useId()
   const { cycle } = state
   const lastStart = lastPeriodStart(cycle, today)
 
@@ -57,6 +61,13 @@ export function CycleSettings() {
       const others = previous.cycle.manualStarts.filter((day) => day !== today)
       return { ...previous, cycle: { ...previous.cycle, manualStarts: started ? [...others, today] : others } }
     })
+    // The button swaps for its opposite: follow it. The start button stays disabled when Health already has a
+    // recent period, so the focus falls back on the section title.
+    requestAnimationFrame(() => {
+      const button = manualButton.current
+      if (button && !button.disabled) button.focus()
+      else heading.current?.focus()
+    })
   }
 
   function forgetToken() {
@@ -66,20 +77,46 @@ export function CycleSettings() {
     setNotice("Code oublié : l'app ne lit plus les dates de Santé.")
   }
 
+  const showShortcut = token !== null || cycleServerConfigured
+
   return (
-    <section className={`card ${styles.section}`} aria-labelledby="cycle-title">
-      <h2 id="cycle-title">Cycle</h2>
+    <section className={`${cocon.section} ${cocon.stack}`} aria-labelledby="cycle-title">
+      <h2 id="cycle-title" ref={heading} tabIndex={-1}>
+        Mon cycle
+      </h2>
       {lastStart ? (
         <p>
           Dernières règles : <strong>{formatLongDate(lastStart)}</strong>
         </p>
       ) : (
-        <p className={styles.muted}>Aucune date pour l'instant.</p>
+        <p className={cocon.muted}>Aucune date pour l'instant.</p>
       )}
 
+      {cycle.manualStarts.includes(today) ? (
+        <button
+          ref={manualButton}
+          type="button"
+          className={`${cocon.button} ${cocon.block}`}
+          onClick={() => setManualStart(false)}
+        >
+          Annuler : elles n'ont pas commencé aujourd'hui
+        </button>
+      ) : (
+        <button
+          ref={manualButton}
+          type="button"
+          className={`${cocon.button} ${cocon.primary} ${cocon.block}`}
+          disabled={periodJustStarted(cycle, today)}
+          onClick={() => setManualStart(true)}
+        >
+          Mes règles ont commencé aujourd'hui
+        </button>
+      )}
+
+      {showShortcut && <h3 className={styles.subtitle}>Raccourci Santé</h3>}
       {token && (
         <>
-          <p className={styles.muted}>
+          <p className={cocon.muted}>
             {cycle.sentAt
               ? `Dernier envoi du raccourci : ${sendTime.format(new Date(cycle.sentAt))}.`
               : "Le raccourci n'a encore rien envoyé."}
@@ -87,7 +124,7 @@ export function CycleSettings() {
           <button
             ref={updateButton}
             type="button"
-            className={`${buttons.button} ${buttons.secondary}`}
+            className={cocon.button}
             disabled={syncing}
             onClick={() => sync(token)}
           >
@@ -96,53 +133,41 @@ export function CycleSettings() {
         </>
       )}
       {!token && cycleServerConfigured && (
-        <form className={styles.field} onSubmit={saveToken}>
+        <form className={cocon.field} onSubmit={saveToken}>
           <label htmlFor={inputId}>Code du raccourci Santé</label>
-          <p className={styles.muted}>Colle ici le même code que dans le raccourci pour que l'app lise les dates.</p>
+          <p id={helpId} className={cocon.help}>
+            Colle ici le même code que dans le raccourci pour que l'app lise les dates.
+          </p>
           <input
             id={inputId}
             type="text"
+            className={cocon.input}
             value={draft}
             onChange={(event) => setDraft(event.target.value)}
+            aria-describedby={helpId}
+            aria-invalid={error ? true : undefined}
             autoComplete="off"
             autoCapitalize="off"
             spellCheck={false}
           />
-          <button
-            type="submit"
-            className={`${buttons.button} ${buttons.secondary}`}
-            disabled={syncing || !draft.trim()}
-          >
+          <button type="submit" className={cocon.button} disabled={syncing || !draft.trim()}>
             {syncing ? 'Vérification…' : 'Enregistrer le code'}
           </button>
         </form>
       )}
 
-      <p className={notice ? styles.muted : 'visually-hidden'} role="status">
+      <p className={notice ? cocon.muted : 'visually-hidden'} role="status">
         {notice}
       </p>
       {error && (
-        <p className={styles.error} role="alert">
+        <p className={cocon.error} role="alert">
+          <CircleAlert size={16} aria-hidden="true" />
           {error}
         </p>
       )}
 
-      {cycle.manualStarts.includes(today) ? (
-        <button type="button" className={styles.link} onClick={() => setManualStart(false)}>
-          Annuler : elles n'ont pas commencé aujourd'hui
-        </button>
-      ) : (
-        <button
-          type="button"
-          className={`${buttons.button} ${buttons.secondary}`}
-          disabled={periodJustStarted(cycle, today)}
-          onClick={() => setManualStart(true)}
-        >
-          Mes règles ont commencé aujourd'hui
-        </button>
-      )}
       {token && (
-        <button type="button" className={styles.link} onClick={forgetToken}>
+        <button type="button" className={`${cocon.button} ${cocon.dangerSoft}`} onClick={forgetToken}>
           Oublier le code du raccourci
         </button>
       )}

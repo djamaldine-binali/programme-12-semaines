@@ -4,22 +4,24 @@ import { unlockAudio } from '../lib/sound'
 import type { SessionKind } from '../lib/storage'
 import { useWakeLock } from '../lib/useWakeLock'
 import { useLogSession } from '../state/useLogSession'
-import buttons from './buttons.module.css'
+import cocon from './cocon.module.css'
 import { FinishPanel } from './FinishPanel'
 import { GuidedRunner } from './GuidedRunner'
 import { SessionHeader } from './SessionHeader'
-import styles from './GuidedSession.module.css'
 import layout from './sessionLayout.module.css'
+import { SessionSheet } from './SessionSheet'
 
 interface GuidedSessionProps {
   title: string
   finishedTitle: string
   kind: SessionKind
   phases: GuidedPhase[]
+  /** The h1 and the plan, on the lilac background. */
+  heading: ReactNode
+  /** What to know before starting, on the sheet. */
   intro: ReactNode
   /** Shown under the timer while the session runs. */
   duringRun?: ReactNode
-  startTone: 'course' | 'recup'
   markMessage?: string
   offerStretch: boolean
   finishExtras?: (finishedAt: string) => ReactNode
@@ -38,11 +40,9 @@ export function GuidedSession(props: GuidedSessionProps) {
 
   if (stage === 'finished' && finishedAt) {
     return (
-      <div className={layout.screen}>
-        <FinishPanel title={props.finishedTitle} finishedAt={finishedAt} offerStretch={props.offerStretch}>
-          {props.finishExtras?.(finishedAt)}
-        </FinishPanel>
-      </div>
+      <FinishPanel title={props.finishedTitle} finishedAt={finishedAt} offerStretch={props.offerStretch}>
+        {props.finishExtras?.(finishedAt)}
+      </FinishPanel>
     )
   }
 
@@ -55,19 +55,22 @@ export function GuidedSession(props: GuidedSessionProps) {
         </GuidedRunner>
       ) : (
         <>
-          <div className={styles.intro}>{props.intro}</div>
-          <div className={layout.actions}>
-            <button
-              type="button"
-              className={`${buttons.button} ${buttons[props.startTone]} ${buttons.block}`}
-              onClick={() => {
-                unlockAudio()
-                setStage('running')
-              }}
-            >
-              Démarrer
-            </button>
-          </div>
+          <div className={layout.lead}>{props.heading}</div>
+          <SessionSheet>
+            {props.intro}
+            <div className={layout.actions}>
+              <button
+                type="button"
+                className={`${cocon.button} ${cocon.primary} ${cocon.block}`}
+                onClick={() => {
+                  unlockAudio()
+                  setStage('running')
+                }}
+              >
+                Démarrer
+              </button>
+            </div>
+          </SessionSheet>
         </>
       )}
     </div>

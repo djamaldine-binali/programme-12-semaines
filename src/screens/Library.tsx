@@ -1,42 +1,47 @@
-import { ChevronLeft } from 'lucide-react'
+import { ChevronRight } from 'lucide-react'
+import cocon from '../components/cocon.module.css'
 import { Diagram } from '../components/Diagram'
+import { ScreenHeader } from '../components/ScreenHeader'
 import { program } from '../data/program'
 import { appearancesOf, describeMonths, exercisesByGroup } from '../lib/library'
-import styles from './Library.module.css'
 
 export function Library() {
   return (
-    <div className={styles.page}>
-      <a href="#/programme" className={styles.back}>
-        <ChevronLeft size={20} aria-hidden="true" />
-        Programme
-      </a>
-      <h1>Les fiches</h1>
-      <p className={styles.muted}>En gris la position de départ, en noir l'arrivée.</p>
+    <>
+      <ScreenHeader
+        back={{ label: 'Séances', href: '#/programme' }}
+        title="Les fiches"
+        subtitle="En gris la position de départ, en noir l'arrivée."
+      />
 
-      {exercisesByGroup().map(({ group, ids }, index) => (
-        <section key={group} aria-labelledby={`group-${index}`}>
-          <h2 id={`group-${index}`}>{group}</h2>
-          <ul className={styles.grid}>
-            {ids.map((id) => {
-              const exercise = program.exercises[id]
-              return (
-                <li key={id}>
-                  <a href={`#/bibliotheque/${id}`} className={styles.card}>
-                    <Diagram exercise={exercise} />
-                    <span className={styles.name}>{exercise.name}</span>
-                    <span className={styles.muted}>
-                      {appearancesOf(id)
-                        .map((appearance) => `${appearance.place}, ${describeMonths(appearance.months)}`)
-                        .join(' · ') || 'Version plus dure'}
-                    </span>
-                  </a>
-                </li>
-              )
-            })}
-          </ul>
-        </section>
-      ))}
-    </div>
+      <div className={cocon.sheet}>
+        {exercisesByGroup().map(({ group, ids }, index) => (
+          <section key={group} className={cocon.section} aria-labelledby={`group-${index}`}>
+            <h2 id={`group-${index}`}>{group}</h2>
+            <ul className={cocon.list}>
+              {ids.map((id) => {
+                const exercise = program.exercises[id]
+                return (
+                  <li key={id}>
+                    <a href={`#/bibliotheque/${id}`} className={cocon.rowLink}>
+                      <Diagram exercise={exercise} size="thumb" />
+                      <span className={cocon.rowText}>
+                        <span className={cocon.rowTitle}>{exercise.name}</span>
+                        <span className={cocon.rowDetail}>
+                          {appearancesOf(id)
+                            .map((appearance) => `${appearance.place}, ${describeMonths(appearance.months)}`)
+                            .join(' · ') || 'Version plus dure'}
+                        </span>
+                      </span>
+                      <ChevronRight size={18} aria-hidden="true" className={cocon.chevron} />
+                    </a>
+                  </li>
+                )
+              })}
+            </ul>
+          </section>
+        ))}
+      </div>
+    </>
   )
 }

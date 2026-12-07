@@ -12,10 +12,10 @@ PWA perso (Vite, React, TypeScript) qui guide un programme sportif de 12 semaine
 - Interface en français, tutoiement ; code, noms et commits en anglais.
 - Dates : toujours des `DayKey` (`AAAA-MM-JJ`) et les fonctions de `schedule.ts`, jamais de calcul en millisecondes (changement d'heure).
 - Minuteurs : basés sur des horodatages (`Date.now()`), jamais sur un compteur incrémenté.
-- Corail `--coral` (#d9482f) seulement pour les aplats et les grands chiffres ; texte et boutons en `--coral-strong` (contraste AA).
+- Myrtille `--accent` (#4f3bd9) réservée à l'action principale, une seule par écran ; tout le reste à l'encre `--ink`. Pas de couleur par type de séance. Tokens et briques : `docs/design.md`.
 
 ## Pièges
-- `package.json` force `glob` 14 sous `workbox-build` (faille de glob 11) : à retirer quand vite-plugin-pwa embarquera un workbox à jour.
+- `package.json` force `glob` 14 et `minimatch` 11.0.10 sous `workbox-build` (failles signalées par `npm audit`) : à retirer quand vite-plugin-pwa embarquera un workbox à jour. `minimatch` 11.0.10 avait moins de deux semaines le 2026-12-07, gardé car il corrige une faille et ne sert qu'au build.
 - Les vidéos YouTube ne se lisent pas en `file://` : tester avec `npm run dev` ou `npm run preview`.
-- L'app est servie sous `/programme-12-semaines/` (base Vite pour GitHub Pages), y compris en dev : http://localhost:5173/programme-12-semaines/.
+- Base Vite relative (`./`) : la même build marche sous `/programme-12-semaines/` sur GitHub Pages et à la racine en local (dev : http://localhost:5173/ ; le contrôle navigateur sert `dist/` à la racine).
 - Service worker en mode `prompt` sans interface : une nouvelle version s'active quand l'app est complètement fermée. Ne pas passer en `autoUpdate` (rechargement pendant un minuteur).

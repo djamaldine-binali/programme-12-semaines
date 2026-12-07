@@ -1,6 +1,7 @@
-import { Play } from 'lucide-react'
+import { ExternalLink, Play } from 'lucide-react'
 import { useState } from 'react'
 import type { Exercise } from '../data/types'
+import cocon from './cocon.module.css'
 import styles from './VideoFacade.module.css'
 
 // Nothing from YouTube's player loads until the tap; only the thumbnail image is fetched before.
@@ -33,7 +34,13 @@ export function VideoFacade({ exercise }: { exercise: Exercise }) {
           </button>
         )}
       </div>
-      <a className={styles.fallback} href={exercise.youtube_url} target="_blank" rel="noopener noreferrer">
+      <a
+        className={`${cocon.button} ${cocon.capsule}`}
+        href={exercise.youtube_url}
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <ExternalLink size={18} aria-hidden="true" />
         Ouvrir sur YouTube
       </a>
     </div>
