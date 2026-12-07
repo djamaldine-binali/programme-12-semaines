@@ -1,93 +1,44 @@
-.tracker {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-.amount {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  color: var(--ink);
-  font-weight: 600;
-}
-
-.amount span {
-  color: var(--mute);
-}
-
-.amount strong {
-  color: var(--ink);
-  font-family: var(--font-title);
-  font-size: 1.75rem;
-  font-weight: 850;
-}
-
-.bar {
-  height: 12px;
-  overflow: hidden;
-  border-radius: 6px;
-  background: var(--fill);
-}
-
-.bar span {
-  display: block;
-  height: 100%;
-  border-radius: 6px;
-  background: var(--ink);
-  transition: width 0.3s ease-out;
-}
-
-.status {
-  color: var(--mute);
-}
-
-.actions {
+.glasses {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 8px;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+  justify-items: center;
+  gap: 4px;
 }
 
-.add {
-  display: inline-flex;
-  justify-content: center;
-  align-items: center;
+.glasses path {
+  fill: var(--surface);
+  stroke: var(--ink);
+  stroke-width: 1.6;
+  stroke-linejoin: round;
+}
+
+.glasses svg[data-full] path {
+  fill: var(--ink);
+}
+
+.add > button {
   gap: 6px;
-  min-height: 56px;
-  border: 0;
-  border-radius: var(--radius-small);
-  background: var(--fill);
-  color: var(--ink);
-  font-weight: 700;
-  transition: transform 0.1s ease-out;
-}
-
-.add:active {
-  transform: scale(0.97);
-}
-
-.label {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
+  padding-inline: 12px;
   line-height: 1.2;
 }
 
-.small {
-  font-size: 0.875rem;
-  font-weight: 500;
+.amount {
+  white-space: nowrap;
 }
 
-.undo {
-  display: inline-flex;
-  align-items: center;
-  align-self: flex-start;
-  gap: 6px;
-  min-height: 40px;
-  padding: 0;
-  border: 0;
-  background: none;
-  color: var(--mute);
+.status {
+  color: var(--ink-soft);
   font-size: 0.9375rem;
-  font-weight: 600;
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 16px;
+}
+
+.settings {
+  margin-left: auto;
 }

@@ -1,6 +1,6 @@
-export function OtterMark({ size = 40 }: { size?: number }) {
+export function OtterMark({ size = 40, className }: { size?: number; className?: string }) {
   return (
-    <svg viewBox="0 0 100 100" width={size} height={size} aria-hidden="true" focusable="false">
+    <svg viewBox="0 0 100 100" width={size} height={size} className={className} aria-hidden="true" focusable="false">
       <path d="M30 70c-4 10-6 18-6 26h52c0-8-2-16-6-26z" fill="var(--otter)" />
       <path d="M38 66c-2 10-3 19-3 30h30c0-11-1-20-3-30z" fill="var(--otter-bib)" />
       <circle cx="17" cy="38" r="7" fill="var(--otter)" />

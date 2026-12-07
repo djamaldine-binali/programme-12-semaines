@@ -1,5 +1,7 @@
 import { useState } from 'react'
 import cocon from '../components/cocon.module.css'
+import { OtterMark } from '../components/OtterMark'
+import { ScreenHeader } from '../components/ScreenHeader'
 import { StartDateField } from '../components/StartDateField'
 import { program } from '../data/program'
 import { isDayKey, mondayOf, type DayKey } from '../lib/schedule'
@@ -11,32 +13,48 @@ export function StartDatePicker({ today }: { today: DayKey }) {
   const [startDate, setStartDate] = useState(today)
 
   return (
-    <div className={styles.stack}>
-      <h1 className={styles.welcomeTitle}>Ton programme de 12 semaines</h1>
-      <p className={styles.lead}>
-        Chaque semaine va du lundi au dimanche : renfo, course, fractionné et posture. Tu peux commencer n'importe quel
-        jour&nbsp;: l'app te dira chaque jour quoi faire, et tu pourras rattraper une séance quand tu veux.
-      </p>
+    <>
+      <ScreenHeader className={styles.welcome} title="Ton programme de 12 semaines">
+        <p className={`${cocon.soft} ${styles.intro}`}>
+          Chaque semaine va du lundi au dimanche : renfo, course, fractionné et posture. Tu peux commencer n'importe
+          quel jour&nbsp;: l'app te dira chaque jour quoi faire, et tu pourras rattraper une séance quand tu veux.
+        </p>
+        <OtterMark size={96} className={styles.welcomeOtter} />
+      </ScreenHeader>
 
-      <StartDateField value={startDate} onChange={setStartDate} />
+      <div className={cocon.sheet}>
+        <div className={cocon.section}>
+          <StartDateField value={startDate} onChange={setStartDate} />
+        </div>
 
-      <div>
-        <h2 className={styles.smallTitle}>Ce qu'il te faut</h2>
-        <ul className={styles.plainList}>
-          {program.meta.equipment.map((item) => (
-            <li key={item}>{item}</li>
-          ))}
-        </ul>
+        <section className={cocon.section} aria-labelledby="equipment-title">
+          <h2 id="equipment-title">Ce qu'il te faut</h2>
+          <EquipmentList />
+        </section>
+
+        <div className={cocon.stickyBar}>
+          <button
+            type="button"
+            className={`${cocon.button} ${cocon.primary} ${cocon.block}`}
+            disabled={!isDayKey(startDate)}
+            onClick={() => update((state) => ({ ...state, startDate: mondayOf(startDate) }))}
+          >
+            Commencer le programme
+          </button>
+        </div>
       </div>
+    </>
+  )
+}
 
-      <button
-        type="button"
-        className={`${cocon.button} ${cocon.primary} ${cocon.block}`}
-        disabled={!isDayKey(startDate)}
-        onClick={() => update((state) => ({ ...state, startDate: mondayOf(startDate) }))}
-      >
-        Commencer le programme
-      </button>
-    </div>
+export function EquipmentList() {
+  return (
+    <ul className={cocon.list}>
+      {program.meta.equipment.map((item) => (
+        <li key={item} className={cocon.row}>
+          {item}
+        </li>
+      ))}
+    </ul>
   )
 }

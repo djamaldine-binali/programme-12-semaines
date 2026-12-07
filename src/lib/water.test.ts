@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { expectedMl, formatCentilitres, formatLitres, suggestedSipMl } from './water'
+import { expectedMl, formatCentilitres, formatLitres, glasses, suggestedSipMl } from './water'
 
 const at = (hours: number, minutes = 0) => new Date(2027, 0, 4, hours, minutes)
 
@@ -30,5 +30,24 @@ describe('formats', () => {
     expect(formatLitres(1250)).toBe('1,25 L')
     expect(formatLitres(2000)).toBe('2 L')
     expect(formatCentilitres(250)).toBe('25 cl')
+  })
+})
+
+describe('glasses', () => {
+  it('draws one glass per 25 cl of the goal', () => {
+    expect(glasses(0, 2000)).toHaveLength(8)
+    expect(glasses(0, 1500)).toHaveLength(6)
+    expect(glasses(0, 2500)).toHaveLength(10)
+  })
+
+  it('fills only the glasses fully drunk', () => {
+    expect(glasses(750, 2000).filter(Boolean)).toHaveLength(3)
+    expect(glasses(900, 2000).filter(Boolean)).toHaveLength(3)
+    expect(glasses(0, 2000).some(Boolean)).toBe(false)
+  })
+
+  it('stops at the goal when she drinks more', () => {
+    expect(glasses(3000, 2000).every(Boolean)).toBe(true)
+    expect(glasses(3000, 2000)).toHaveLength(8)
   })
 })

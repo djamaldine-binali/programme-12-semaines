@@ -130,6 +130,13 @@
   gap: 12px;
 }
 
+.actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 24px;
+}
+
 .stack > .button:not(.block) {
   align-self: flex-start;
 }
