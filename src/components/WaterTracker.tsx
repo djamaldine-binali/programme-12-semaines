@@ -1,4 +1,4 @@
-import { Plus } from 'lucide-react'
+import { Plus, Undo2 } from 'lucide-react'
 import { BOTTLE_ML, expectedMl, formatCentilitres, formatLitres, GLASS_ML, glasses, suggestedSipMl } from '../lib/water'
 import type { WaterDay } from '../lib/useWater'
 import cocon from './cocon.module.css'
@@ -49,7 +49,8 @@ export function WaterTracker({ water, now }: { water: WaterDay; now: Date }) {
         </button>
       </div>
       {water.intakes.length > 0 && (
-        <button type="button" className={cocon.textButton} onClick={water.undoLast}>
+        <button type="button" className={`${cocon.button} ${cocon.capsule} ${styles.undo}`} onClick={water.undoLast}>
+          <Undo2 size={18} aria-hidden="true" />
           Annuler le dernier ({formatCentilitres(water.intakes.at(-1)!.ml)})
         </button>
       )}

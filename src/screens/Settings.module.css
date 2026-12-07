@@ -1,7 +1,3 @@
-.test {
-  align-self: flex-start;
-}
-
 div.files > * {
   padding-inline: 16px;
   line-height: 1.2;

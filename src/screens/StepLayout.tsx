@@ -44,14 +44,19 @@ export function StepLayout({ exercise, dose, note, isFirst, onPrevious, onSkip, 
         <div className={layout.actions}>
           {children}
           <div className={layout.nav}>
-            <button type="button" className={cocon.textButton} onClick={onPrevious} disabled={isFirst}>
-              <ChevronLeft size={20} aria-hidden="true" />
+            <button
+              type="button"
+              className={`${cocon.button} ${cocon.capsule}`}
+              onClick={onPrevious}
+              disabled={isFirst}
+            >
+              <ChevronLeft size={18} aria-hidden="true" />
               Précédent
             </button>
             {onSkip && (
-              <button type="button" className={cocon.textButton} onClick={onSkip}>
+              <button type="button" className={`${cocon.button} ${cocon.capsule}`} onClick={onSkip}>
                 Passer
-                <ChevronRight size={20} aria-hidden="true" />
+                <ChevronRight size={18} aria-hidden="true" />
               </button>
             )}
           </div>

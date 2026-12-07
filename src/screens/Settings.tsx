@@ -1,4 +1,4 @@
-import { CircleAlert } from 'lucide-react'
+import { CircleAlert, Volume2 } from 'lucide-react'
 import { useState, type ChangeEvent } from 'react'
 import cocon from '../components/cocon.module.css'
 import { ConfirmDialog } from '../components/ConfirmDialog'
@@ -130,12 +130,13 @@ export function Settings() {
           )}
           <button
             type="button"
-            className={`${cocon.textButton} ${styles.test}`}
+            className={`${cocon.button} ${cocon.capsule}`}
             onClick={() => {
               unlockAudio()
               playCue('done', settings)
             }}
           >
+            <Volume2 size={18} aria-hidden="true" />
             Tester le signal
           </button>
         </section>

@@ -95,19 +95,9 @@
 .sectionHead {
   display: flex;
   justify-content: space-between;
-  align-items: baseline;
+  align-items: center;
   gap: 12px;
   margin-bottom: 8px;
-}
-
-.sectionHead a {
-  display: inline-flex;
-  align-items: center;
-  min-height: var(--target);
-  font-size: 0.9375rem;
-  font-weight: 600;
-  text-decoration: none;
-  white-space: nowrap;
 }
 
 .label {
@@ -311,18 +301,27 @@
   color: var(--danger);
 }
 
-.textButton {
-  display: inline-flex;
-  align-items: center;
+/* Small tonal pill with an icon; the invisible margin brings the touch area to 44 px. */
+.button.capsule {
+  position: relative;
   gap: 4px;
-  min-height: var(--target);
-  padding: 0;
-  border: 0;
-  background: none;
-  color: var(--ink-soft);
+  min-height: 36px;
+  padding: 0 14px;
   font-size: 0.9375rem;
-  font-weight: 600;
-  text-decoration: none;
+  white-space: nowrap;
+}
+
+.capsule::before {
+  content: '';
+  position: absolute;
+  inset: -4px 0;
+}
+
+.button.round {
+  width: 52px;
+  height: 52px;
+  padding: 0;
+  border-radius: 50%;
 }
 
 .block {
@@ -353,10 +352,6 @@
 
   .button:not(.primary, .danger):hover:not(:disabled) {
     background: var(--line);
-  }
-
-  .textButton:hover:not(:disabled) {
-    text-decoration: underline;
   }
 }
 

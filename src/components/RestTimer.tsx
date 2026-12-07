@@ -1,3 +1,4 @@
+import { Pause, Play } from 'lucide-react'
 import { useCue } from '../lib/useCue'
 import { useSequenceTimer } from '../lib/useSequenceTimer'
 import cocon from './cocon.module.css'
@@ -36,10 +37,11 @@ export function RestTimer({ seconds, next, onDone }: RestTimerProps) {
         </button>
         <button
           type="button"
-          className={`${cocon.textButton} ${styles.pause}`}
+          className={`${cocon.button} ${cocon.round} ${styles.pause}`}
+          aria-label={timer.running ? 'Mettre en pause' : 'Reprendre'}
           onClick={timer.running ? timer.pause : timer.resume}
         >
-          {timer.running ? 'Pause' : 'Reprendre'}
+          {timer.running ? <Pause size={22} aria-hidden="true" /> : <Play size={22} aria-hidden="true" />}
         </button>
       </div>
     </SessionSheet>

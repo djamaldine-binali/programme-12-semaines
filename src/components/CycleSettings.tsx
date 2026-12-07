@@ -82,7 +82,7 @@ export function CycleSettings() {
       )}
 
       {cycle.manualStarts.includes(today) ? (
-        <button type="button" className={cocon.textButton} onClick={() => setManualStart(false)}>
+        <button type="button" className={`${cocon.button} ${cocon.block}`} onClick={() => setManualStart(false)}>
           Annuler : elles n'ont pas commencé aujourd'hui
         </button>
       ) : (
@@ -150,7 +150,7 @@ export function CycleSettings() {
       )}
 
       {token && (
-        <button type="button" className={cocon.textButton} onClick={forgetToken}>
+        <button type="button" className={`${cocon.button} ${cocon.dangerSoft}`} onClick={forgetToken}>
           Oublier le code du raccourci
         </button>
       )}

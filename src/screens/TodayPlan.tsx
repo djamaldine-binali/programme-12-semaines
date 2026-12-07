@@ -88,7 +88,7 @@ export function TodayPlan({ day, today }: TodayPlanProps) {
         <section className={cocon.section} aria-labelledby="menu-title">
           <div className={cocon.sectionHead}>
             <h2 id="menu-title">Au menu</h2>
-            <a href="#/repas">
+            <a href="#/repas" className={`${cocon.button} ${cocon.capsule}`}>
               Toute la semaine
               <ChevronRight size={18} aria-hidden="true" />
             </a>

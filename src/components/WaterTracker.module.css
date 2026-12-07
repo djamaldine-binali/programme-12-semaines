@@ -31,3 +31,7 @@
   color: var(--ink-soft);
   font-size: 0.9375rem;
 }
+
+.undo {
+  align-self: flex-start;
+}

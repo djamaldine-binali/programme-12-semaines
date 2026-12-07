@@ -65,9 +65,3 @@
   display: flex;
   justify-content: space-between;
 }
-
-.nav button:disabled {
-  color: var(--mute);
-  opacity: 0.5;
-  cursor: not-allowed;
-}

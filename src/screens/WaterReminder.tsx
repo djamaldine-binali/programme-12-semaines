@@ -43,7 +43,7 @@ export function WaterReminder({ sipMl: asked }: { sipMl: number }) {
           <button type="button" className={`${cocon.button} ${cocon.block}`} onClick={log}>
             C'est déjà fait
           </button>
-          <a href="#/" className={`${cocon.textButton} ${styles.later}`}>
+          <a href="#/" className={`${cocon.button} ${cocon.block}`}>
             Plus tard
           </a>
         </div>
