@@ -43,6 +43,8 @@ export interface CycleData {
   manualStarts: DayKey[]
   /** When the app last fetched the Health days, as an ISO timestamp. */
   syncedAt: string | null
+  /** When the shortcut last sent days to the server: tells a stopped shortcut apart from a quiet month. */
+  sentAt: string | null
 }
 
 export interface SavedState {
@@ -66,7 +68,7 @@ export const defaultState: SavedState = {
   log: [],
   runShift: 0,
   checkIns: [],
-  cycle: { healthDays: [], manualStarts: [], syncedAt: null },
+  cycle: { healthDays: [], manualStarts: [], syncedAt: null, sentAt: null },
 }
 
 const sessionKinds: SessionKind[] = [
@@ -111,12 +113,17 @@ function dayKeys(value: unknown): DayKey[] {
   return Array.isArray(value) ? value.filter((day): day is DayKey => typeof day === 'string' && isDayKey(day)) : []
 }
 
+export function timestamp(value: unknown): string | null {
+  return typeof value === 'string' && !Number.isNaN(Date.parse(value)) ? value : null
+}
+
 function parseCycle(value: unknown): CycleData {
   if (!isRecord(value)) return defaultState.cycle
   return {
     healthDays: dayKeys(value.healthDays),
     manualStarts: dayKeys(value.manualStarts),
-    syncedAt: typeof value.syncedAt === 'string' ? value.syncedAt : null,
+    syncedAt: timestamp(value.syncedAt),
+    sentAt: timestamp(value.sentAt),
   }
 }
 

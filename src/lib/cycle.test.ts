@@ -1,7 +1,12 @@
 import { describe, expect, it } from 'vitest'
-import { lastPeriodStart, periodStarts } from './cycle'
+import { lastPeriodStart, periodJustStarted, periodStarts } from './cycle'
 
-const cycle = (healthDays: string[], manualStarts: string[] = []) => ({ healthDays, manualStarts, syncedAt: null })
+const cycle = (healthDays: string[], manualStarts: string[] = []) => ({
+  healthDays,
+  manualStarts,
+  syncedAt: null,
+  sentAt: null,
+})
 
 describe('periodStarts', () => {
   it('keeps the first day of each period', () => {
@@ -23,6 +28,18 @@ describe('periodStarts', () => {
       '2026-11-30',
       '2026-12-28',
     ])
+  })
+})
+
+describe('manual starts', () => {
+  it('keeps only the first of two starts noted a day apart', () => {
+    expect(periodStarts(cycle([], ['2026-12-07', '2026-12-08']))).toEqual(['2026-12-07'])
+  })
+
+  it('tells when a period began in the last few days', () => {
+    expect(periodJustStarted(cycle([], ['2026-12-07']), '2026-12-08')).toBe(true)
+    expect(periodJustStarted(cycle([], ['2026-12-07']), '2026-12-12')).toBe(false)
+    expect(periodJustStarted(cycle([]), '2026-12-08')).toBe(false)
   })
 })
 

@@ -53,10 +53,20 @@ describe('parseState', () => {
       JSON.stringify({
         version: 1,
         log: [],
-        cycle: { healthDays: ['2026-11-30', '2026-02-30', 12], manualStarts: ['2026-12-28'], syncedAt: 'x' },
+        cycle: {
+          healthDays: ['2026-11-30', '2026-02-30', 12],
+          manualStarts: ['2026-12-28'],
+          syncedAt: 'x',
+          sentAt: '2026-12-07T21:00:04.000Z',
+        },
       }),
     )
-    expect(parsed?.cycle).toEqual({ healthDays: ['2026-11-30'], manualStarts: ['2026-12-28'], syncedAt: 'x' })
+    expect(parsed?.cycle).toEqual({
+      healthDays: ['2026-11-30'],
+      manualStarts: ['2026-12-28'],
+      syncedAt: null,
+      sentAt: '2026-12-07T21:00:04.000Z',
+    })
     expect(parseState(JSON.stringify({ version: 1, log: [] }))?.cycle).toEqual(defaultState.cycle)
   })
 

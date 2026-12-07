@@ -26,7 +26,9 @@ const themeOptions: { value: Theme; label: string }[] = [
 ]
 
 function downloadProgress(state: SavedState, today: string) {
-  const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' })
+  // Health days stay out of a file meant to be shared: the server sends them again after an import.
+  const exported = { ...state, cycle: { ...defaultState.cycle, manualStarts: state.cycle.manualStarts } }
+  const blob = new Blob([JSON.stringify(exported, null, 2)], { type: 'application/json' })
   const url = URL.createObjectURL(blob)
   const link = document.createElement('a')
   link.href = url
@@ -203,7 +205,7 @@ export function Settings() {
       <ConfirmDialog
         open={askingReset}
         title="Tout remettre à zéro ?"
-        message="La date de début, les séances faites et les réglages seront effacés. Exporte d'abord si tu veux les garder."
+        message="La date de début, les séances faites, les dates de règles notées à la main et les réglages seront effacés. Exporte d'abord si tu veux les garder."
         confirmLabel="Effacer"
         cancelLabel="Annuler"
         onConfirm={() => {

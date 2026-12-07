@@ -2,7 +2,7 @@ import { z } from 'npm:zod@4.6.7'
 import { corsHeaders, db } from '../_shared/db.ts'
 import { sameSecret } from '../_shared/secret.ts'
 
-// Called by the app to read back the period days the shortcut sent.
+// Called by the app to read back the period days the shortcut sent, and when it last sent them.
 const body = z.object({ token: z.string().max(200) })
 
 Deno.serve(async (request) => {
@@ -16,7 +16,11 @@ Deno.serve(async (request) => {
     return Response.json({ error: 'Code incorrect.' }, { status: 403, headers })
   }
 
-  const { data, error } = await db.from('cycle_days').select('day').order('day')
+  const { data, error } = await db.from('cycle_days').select('day, received_at').order('day')
   if (error) return Response.json({ error: 'Les dates ne sont pas disponibles.' }, { status: 500, headers })
-  return Response.json({ days: data.map((row) => row.day) }, { headers })
+  const sentAt = data.reduce<string | null>(
+    (latest, row) => (latest === null || row.received_at > latest ? row.received_at : latest),
+    null,
+  )
+  return Response.json({ days: data.map((row) => row.day), sentAt }, { headers })
 })

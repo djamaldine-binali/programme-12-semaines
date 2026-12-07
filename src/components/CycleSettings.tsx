@@ -1,13 +1,13 @@
-import { useId, useState, type SubmitEvent } from 'react'
-import { lastPeriodStart } from '../lib/cycle'
-import { readCycleToken, saveCycleToken, syncCycleDays } from '../lib/cycleSync'
+import { useId, useRef, useState, type SubmitEvent } from 'react'
+import { lastPeriodStart, periodJustStarted } from '../lib/cycle'
+import { cycleServerConfigured, readCycleToken, saveCycleToken, syncCycleDays } from '../lib/cycleSync'
 import { formatLongDate } from '../lib/format'
 import { useToday } from '../lib/useToday'
 import { useAppState } from '../state/appStateContext'
 import buttons from './buttons.module.css'
 import styles from './CycleSettings.module.css'
 
-const syncTime = new Intl.DateTimeFormat('fr-FR', { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' })
+const sendTime = new Intl.DateTimeFormat('fr-FR', { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' })
 
 export function CycleSettings() {
   const { state, update } = useAppState()
@@ -16,12 +16,15 @@ export function CycleSettings() {
   const [draft, setDraft] = useState('')
   const [syncing, setSyncing] = useState(false)
   const [error, setError] = useState('')
+  const [notice, setNotice] = useState('')
+  const updateButton = useRef<HTMLButtonElement>(null)
   const inputId = useId()
   const { cycle } = state
   const lastStart = lastPeriodStart(cycle, today)
 
   async function sync(code: string) {
     setSyncing(true)
+    setNotice('')
     try {
       await syncCycleDays(code, update)
       setError('')
@@ -43,6 +46,9 @@ export function CycleSettings() {
       saveCycleToken(code)
       setToken(code)
       setDraft('')
+      setNotice('Code enregistré.')
+      // The form is replaced by the update button: keep the focus there instead of losing it.
+      requestAnimationFrame(() => updateButton.current?.focus())
     }
   }
 
@@ -57,6 +63,7 @@ export function CycleSettings() {
     saveCycleToken(null)
     setToken(null)
     setError('')
+    setNotice("Code oublié : l'app ne lit plus les dates de Santé.")
   }
 
   return (
@@ -70,13 +77,15 @@ export function CycleSettings() {
         <p className={styles.muted}>Aucune date pour l'instant.</p>
       )}
 
-      {token ? (
+      {token && (
         <>
           <p className={styles.muted}>
-            Les dates arrivent d'Apple Santé par le raccourci.
-            {cycle.syncedAt && ` Dernière mise à jour : ${syncTime.format(new Date(cycle.syncedAt))}.`}
+            {cycle.sentAt
+              ? `Dernier envoi du raccourci : ${sendTime.format(new Date(cycle.sentAt))}.`
+              : "Le raccourci n'a encore rien envoyé."}
           </p>
           <button
+            ref={updateButton}
             type="button"
             className={`${buttons.button} ${buttons.secondary}`}
             disabled={syncing}
@@ -85,7 +94,8 @@ export function CycleSettings() {
             {syncing ? 'Mise à jour…' : 'Mettre à jour maintenant'}
           </button>
         </>
-      ) : (
+      )}
+      {!token && cycleServerConfigured && (
         <form className={styles.field} onSubmit={saveToken}>
           <label htmlFor={inputId}>Code du raccourci Santé</label>
           <p className={styles.muted}>Colle ici le même code que dans le raccourci pour que l'app lise les dates.</p>
@@ -108,6 +118,9 @@ export function CycleSettings() {
         </form>
       )}
 
+      <p className={notice ? styles.muted : 'visually-hidden'} role="status">
+        {notice}
+      </p>
       {error && (
         <p className={styles.error} role="alert">
           {error}
@@ -122,7 +135,7 @@ export function CycleSettings() {
         <button
           type="button"
           className={`${buttons.button} ${buttons.secondary}`}
-          disabled={lastStart === today}
+          disabled={periodJustStarted(cycle, today)}
           onClick={() => setManualStart(true)}
         >
           Mes règles ont commencé aujourd'hui

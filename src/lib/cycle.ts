@@ -13,10 +13,21 @@ export function periodStarts(cycle: CycleData): DayKey[] {
   const manual = cycle.manualStarts.filter((start) =>
     days.every((day) => Math.abs(daysBetween(day, start)) > MAX_GAP_DAYS),
   )
-  return [...fromHealth, ...manual].sort()
+  const starts: DayKey[] = []
+  for (const start of [...fromHealth, ...manual].sort()) {
+    const previous = starts.at(-1)
+    if (!previous || daysBetween(previous, start) > MAX_GAP_DAYS) starts.push(start)
+  }
+  return starts
 }
 
 export function lastPeriodStart(cycle: CycleData, today: DayKey): DayKey | null {
   const past = periodStarts(cycle).filter((start) => start <= today)
   return past.at(-1) ?? null
+}
+
+/** A period that began in the last few days is still the current one: no new start to note. */
+export function periodJustStarted(cycle: CycleData, today: DayKey): boolean {
+  const last = lastPeriodStart(cycle, today)
+  return last !== null && daysBetween(last, today) <= MAX_GAP_DAYS
 }

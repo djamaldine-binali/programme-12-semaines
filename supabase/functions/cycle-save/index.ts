@@ -9,7 +9,8 @@ const body = z.object({
   days: z.union([z.string().max(20_000), z.array(z.string().max(40)).max(500)]),
 })
 
-const MAX_AGE_DAYS = 400
+// Same window as the shortcut's search: older days are deleted, the app only needs the last cycles.
+const KEEP_DAYS = 180
 const DAY_MS = 86_400_000
 
 function realDay(value: string): boolean {
@@ -18,13 +19,14 @@ function realDay(value: string): boolean {
 }
 
 // Health dates may come with a time and an offset ("2026-11-30T00:00:00+01:00"): the calendar day is what counts.
-function periodDays(raw: string | string[]): string[] {
+function periodDays(raw: string | string[], oldest: string): string[] {
   const text = Array.isArray(raw) ? raw.join('\n') : raw
-  const oldest = new Date(Date.now() - MAX_AGE_DAYS * DAY_MS).toISOString().slice(0, 10)
   const latest = new Date(Date.now() + DAY_MS).toISOString().slice(0, 10)
   const found = text.match(/\d{4}-\d{2}-\d{2}/g) ?? []
   return [...new Set(found)].filter((day) => realDay(day) && day >= oldest && day <= latest).sort()
 }
+
+const failure = () => Response.json({ error: "Les dates n'ont pas été enregistrées." }, { status: 500 })
 
 Deno.serve(async (request) => {
   if (request.method !== 'POST') return new Response('Method not allowed', { status: 405 })
@@ -35,16 +37,25 @@ Deno.serve(async (request) => {
     return Response.json({ error: 'Code incorrect.' }, { status: 403 })
   }
 
-  const days = periodDays(parsed.data.days)
+  const oldest = new Date(Date.now() - KEEP_DAYS * DAY_MS).toISOString().slice(0, 10)
+  const days = periodDays(parsed.data.days, oldest)
   // An empty answer from Health more likely means a broken sync than no period at all: keep what is stored.
+  // The app shows when the shortcut last sent something, so a silent failure still shows up there.
   if (days.length === 0) return Response.json({ ok: true, saved: 0 })
 
-  // The shortcut sends every period day of its search window, so that window is replaced as a whole:
-  // a day removed in Flo disappears here too.
-  const { error: deleteError } = await db.from('cycle_days').delete().gte('day', days[0])
-  if (deleteError) return Response.json({ error: "Les dates n'ont pas été enregistrées." }, { status: 500 })
-  const { error } = await db.from('cycle_days').insert(days.map((day) => ({ day })))
-  if (error) return Response.json({ error: "Les dates n'ont pas été enregistrées." }, { status: 500 })
+  const receivedAt = new Date().toISOString()
+  const { error: saveError } = await db.from('cycle_days').upsert(days.map((day) => ({ day, received_at: receivedAt })))
+  if (saveError) return failure()
+
+  // The shortcut sends every period day of its window, so a day missing from it was removed in Flo.
+  const { error: removeError } = await db
+    .from('cycle_days')
+    .delete()
+    .gte('day', days[0])
+    .not('day', 'in', `(${days.join(',')})`)
+  if (removeError) return failure()
+  const { error: expireError } = await db.from('cycle_days').delete().lt('day', oldest)
+  if (expireError) return failure()
 
   return Response.json({ ok: true, saved: days.length })
 })
