@@ -15,7 +15,7 @@ PWA perso (Vite, React, TypeScript) qui guide un programme sportif de 12 semaine
 - Myrtille `--accent` (#4f3bd9) réservée à l'action principale, une seule par écran ; tout le reste à l'encre `--ink`. Pas de couleur par type de séance. Tokens et briques : `docs/design.md`.
 
 ## Pièges
-- `package.json` force `glob` 14 sous `workbox-build` (faille de glob 11) : à retirer quand vite-plugin-pwa embarquera un workbox à jour.
+- `package.json` force `glob` 14 et `minimatch` 11.0.10 sous `workbox-build` (failles signalées par `npm audit`) : à retirer quand vite-plugin-pwa embarquera un workbox à jour. `minimatch` 11.0.10 avait moins de deux semaines le 2026-12-07, gardé car il corrige une faille et ne sert qu'au build.
 - Les vidéos YouTube ne se lisent pas en `file://` : tester avec `npm run dev` ou `npm run preview`.
 - Base Vite relative (`./`) : la même build marche sous `/programme-12-semaines/` sur GitHub Pages et à la racine en local (dev : http://localhost:5173/ ; le contrôle navigateur sert `dist/` à la racine).
 - Service worker en mode `prompt` sans interface : une nouvelle version s'active quand l'app est complètement fermée. Ne pas passer en `autoUpdate` (rechargement pendant un minuteur).
