@@ -30,7 +30,7 @@ export function Me() {
 
   let waterDetail: string | undefined
   if (water.ready) {
-    const reminders = remindersOn ? ', rappels selon ce que tu bois, de 9\u00a0h à 21\u00a0h' : ''
+    const reminders = remindersOn ? ', rappels de 9\u00a0h à 21\u00a0h' : ''
     waterDetail = `${formatLitres(water.goalMl)} par jour${reminders}`
   }
   const links = [
