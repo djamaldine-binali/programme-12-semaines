@@ -13,11 +13,12 @@ function decorativeSvg(markup: string): string {
 }
 
 export function Diagram({ exercise, size = 'small' }: DiagramProps) {
+  // A thumbnail sits in a link that already says the exercise name.
+  const naming = size === 'thumb' ? { 'aria-hidden': true } : { role: 'img', 'aria-label': `Schéma : ${exercise.name}` }
   return (
     <div
       className={`${styles.frame} ${styles[size]}`}
-      role="img"
-      aria-label={`Schéma : ${exercise.name}`}
+      {...naming}
       dangerouslySetInnerHTML={{ __html: decorativeSvg(exercise.diagram_svg) }}
     />
   )
