@@ -41,7 +41,8 @@ beforeEach(() => {
   vi.useFakeTimers({ toFake: ['Date'] })
   store.intakes = []
   store.goalMl = 2000
-  fetchMock.mockClear()
+  // Back to the default answer: a test may have changed it.
+  fetchMock.mockReset()
 })
 
 afterEach(() => {
@@ -109,9 +110,43 @@ describe('sendWaterStatus', () => {
     expect(fetchMock).not.toHaveBeenCalled()
   })
 
-  it('fails with the status when the server refuses the request', async () => {
+  it('lets a refused or lost send go, the next one catches up', async () => {
     stubPhone({ endpoint: ENDPOINT })
+    const { sendWaterStatus } = await loadPush()
     fetchMock.mockResolvedValueOnce(new Response('{"error":"Rappels non activés."}', { status: 404 }))
-    await expect((await loadPush()).sendWaterStatus()).rejects.toThrow('404')
+    await expect(sendWaterStatus()).resolves.toBeUndefined()
+    fetchMock.mockResolvedValueOnce(new Response('', { status: 503 }))
+    await expect(sendWaterStatus()).resolves.toBeUndefined()
+    fetchMock.mockRejectedValueOnce(new TypeError('Failed to fetch'))
+    await expect(sendWaterStatus()).resolves.toBeUndefined()
+    expect(fetchMock).toHaveBeenCalledTimes(3)
+  })
+})
+
+describe('enableReminders', () => {
+  it('succeeds when the subscription is saved even if the water status is not', async () => {
+    const subscription = {
+      endpoint: ENDPOINT,
+      toJSON: () => ({ endpoint: ENDPOINT, keys: { p256dh: 'p', auth: 'a' } }),
+    }
+    vi.stubGlobal('Notification', { requestPermission: async () => 'granted' })
+    vi.stubGlobal('window', { Notification: {}, PushManager: {} })
+    vi.stubGlobal('navigator', {
+      userAgent: '',
+      serviceWorker: {
+        ready: Promise.resolve({
+          pushManager: { subscribe: async () => subscription, getSubscription: async () => subscription },
+        }),
+      },
+    })
+    const { enableReminders } = await loadPush()
+    fetchMock.mockImplementation(async (url: string) =>
+      url.endsWith('/water-status') ? new Response('', { status: 500 }) : new Response('{"ok":true}'),
+    )
+    await expect(enableReminders()).resolves.toBeUndefined()
+    expect(fetchMock.mock.calls.map(([url]) => url)).toEqual([
+      'https://functions.example/subscribe',
+      'https://functions.example/water-status',
+    ])
   })
 })

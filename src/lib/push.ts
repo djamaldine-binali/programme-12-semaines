@@ -57,12 +57,16 @@ export async function enableReminders(): Promise<void> {
 
 /** Tells the server what she drank today, so it reminds her only when she falls behind. */
 export async function sendWaterStatus(): Promise<void> {
-  const subscription = await currentSubscription()
-  if (!subscription) return
-  const day = toDayKey(new Date())
-  const [intakes, goalMl] = await Promise.all([intakesOf(day), readGoalMl()])
-  await saveFunctionsUrl(FUNCTIONS_URL!)
-  await post('water-status', { endpoint: subscription.endpoint, ...waterStatus(day, intakes, goalMl) })
+  try {
+    const subscription = await currentSubscription()
+    if (!subscription) return
+    const day = toDayKey(new Date())
+    const [intakes, goalMl] = await Promise.all([intakesOf(day), readGoalMl()])
+    await saveFunctionsUrl(FUNCTIONS_URL!)
+    await post('water-status', { endpoint: subscription.endpoint, ...waterStatus(day, intakes, goalMl) })
+  } catch {
+    // Ignored on purpose: the next opening, return to the app or glass sends the status again.
+  }
 }
 
 export async function disableReminders(): Promise<void> {
