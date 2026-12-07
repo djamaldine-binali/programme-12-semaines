@@ -56,13 +56,18 @@ async function waterToday(now) {
   return { goalMl, totalMl, expected, behind: missing > 0, sip }
 }
 
+// The address comes from IndexedDB: the status goes nowhere but to Supabase functions.
+function isFunctionsUrl(url) {
+  return typeof url === 'string' && url.startsWith('https://') && url.endsWith('.supabase.co/functions/v1')
+}
+
 // Same status as waterStatus() in src/lib/water.ts, sent the same way as sendWaterStatus() in src/lib/push.ts.
 async function sendWaterStatus() {
   const [subscription, functionsUrl] = await Promise.all([
     self.registration.pushManager.getSubscription(),
     run('settings', 'readonly', (store) => store.get('functionsUrl')),
   ])
-  if (!subscription || typeof functionsUrl !== 'string') return
+  if (!subscription || !isFunctionsUrl(functionsUrl)) return
   const day = dayKey(new Date())
   const { intakes, goalMl } = await readDay(day)
   const lastDrinkAt = intakes.reduce(
