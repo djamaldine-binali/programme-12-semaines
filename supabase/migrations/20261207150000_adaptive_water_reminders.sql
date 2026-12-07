@@ -5,11 +5,12 @@ alter table public.push_subscriptions
   add column water_goal_ml integer,
   add column last_drink_at timestamptz;
 
--- send-reminders now times each reminder from the water of the day: it notes when it sent the last one,
--- and the fixed hours are gone.
+-- send-reminders now times each reminder from the water of the day and notes when it sent the last one.
+-- The fixed hours are no longer written, but stay readable so that the previous functions keep working
+-- whichever of the migration and the deployment comes first.
 alter table public.push_subscriptions
   add column last_reminder_at timestamptz,
-  drop column hours;
+  alter column hours drop not null;
 
 select cron.alter_job(
   job_id := (select jobid from cron.job where jobname = 'water-reminders'),
