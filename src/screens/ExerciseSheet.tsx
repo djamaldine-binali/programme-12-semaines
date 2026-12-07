@@ -5,7 +5,7 @@ import { VideoFacade } from '../components/VideoFacade'
 import { program } from '../data/program'
 import { appearancesOf, describeMonths } from '../lib/library'
 
-const backToLibrary = { label: 'Les fiches', href: '#/bibliotheque' }
+const backToLibrary = { label: 'la liste des fiches', href: '#/bibliotheque' }
 
 export function ExerciseSheet({ id }: { id: string }) {
   if (!Object.hasOwn(program.exercises, id)) {
