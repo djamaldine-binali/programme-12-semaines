@@ -1,4 +1,5 @@
 import { Plus, Undo2 } from 'lucide-react'
+import { useRef } from 'react'
 import { BOTTLE_ML, expectedMl, formatCentilitres, formatLitres, GLASS_ML, glasses, suggestedSipMl } from '../lib/water'
 import type { WaterDay } from '../lib/useWater'
 import cocon from './cocon.module.css'
@@ -13,6 +14,13 @@ function statusText(goalMl: number, totalMl: number, now: Date): string {
 
 export function WaterTracker({ water, now }: { water: WaterDay; now: Date }) {
   const { totalMl, goalMl } = water
+  const glassButton = useRef<HTMLButtonElement>(null)
+
+  function undoLast() {
+    // Undoing the only glass removes the undo button: keep the focus on the glass button instead.
+    if (water.intakes.length === 1) requestAnimationFrame(() => glassButton.current?.focus())
+    water.undoLast()
+  }
 
   return (
     <div className={cocon.stack}>
@@ -35,7 +43,7 @@ export function WaterTracker({ water, now }: { water: WaterDay; now: Date }) {
         {statusText(goalMl, totalMl, now)}
       </p>
       <div className={`${cocon.buttonRow} ${styles.add}`}>
-        <button type="button" className={cocon.button} onClick={() => water.drink(GLASS_ML)}>
+        <button ref={glassButton} type="button" className={cocon.button} onClick={() => water.drink(GLASS_ML)}>
           <Plus size={20} aria-hidden="true" />
           <span>
             Un verre <span className={styles.amount}>{formatCentilitres(GLASS_ML)}</span>
@@ -49,7 +57,7 @@ export function WaterTracker({ water, now }: { water: WaterDay; now: Date }) {
         </button>
       </div>
       {water.intakes.length > 0 && (
-        <button type="button" className={`${cocon.button} ${cocon.capsule} ${styles.undo}`} onClick={water.undoLast}>
+        <button type="button" className={`${cocon.button} ${cocon.capsule} ${styles.undo}`} onClick={undoLast}>
           <Undo2 size={18} aria-hidden="true" />
           Annuler le dernier ({formatCentilitres(water.intakes.at(-1)!.ml)})
         </button>

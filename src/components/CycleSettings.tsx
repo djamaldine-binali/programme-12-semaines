@@ -19,6 +19,8 @@ export function CycleSettings() {
   const [error, setError] = useState('')
   const [notice, setNotice] = useState('')
   const updateButton = useRef<HTMLButtonElement>(null)
+  const manualButton = useRef<HTMLButtonElement>(null)
+  const heading = useRef<HTMLHeadingElement>(null)
   const inputId = useId()
   const helpId = useId()
   const { cycle } = state
@@ -59,6 +61,13 @@ export function CycleSettings() {
       const others = previous.cycle.manualStarts.filter((day) => day !== today)
       return { ...previous, cycle: { ...previous.cycle, manualStarts: started ? [...others, today] : others } }
     })
+    // The button swaps for its opposite: follow it. The start button stays disabled when Health already has a
+    // recent period, so the focus falls back on the section title.
+    requestAnimationFrame(() => {
+      const button = manualButton.current
+      if (button && !button.disabled) button.focus()
+      else heading.current?.focus()
+    })
   }
 
   function forgetToken() {
@@ -72,7 +81,9 @@ export function CycleSettings() {
 
   return (
     <section className={`${cocon.section} ${cocon.stack}`} aria-labelledby="cycle-title">
-      <h2 id="cycle-title">Mon cycle</h2>
+      <h2 id="cycle-title" ref={heading} tabIndex={-1}>
+        Mon cycle
+      </h2>
       {lastStart ? (
         <p>
           Dernières règles : <strong>{formatLongDate(lastStart)}</strong>
@@ -82,11 +93,17 @@ export function CycleSettings() {
       )}
 
       {cycle.manualStarts.includes(today) ? (
-        <button type="button" className={`${cocon.button} ${cocon.block}`} onClick={() => setManualStart(false)}>
+        <button
+          ref={manualButton}
+          type="button"
+          className={`${cocon.button} ${cocon.block}`}
+          onClick={() => setManualStart(false)}
+        >
           Annuler : elles n'ont pas commencé aujourd'hui
         </button>
       ) : (
         <button
+          ref={manualButton}
           type="button"
           className={`${cocon.button} ${cocon.primary} ${cocon.block}`}
           disabled={periodJustStarted(cycle, today)}
