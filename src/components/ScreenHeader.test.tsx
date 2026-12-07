@@ -68,9 +68,9 @@ describe('child screens', () => {
 describe('screens opened from more than one place', () => {
   it('go back in history, without naming a parent they may not come from', () => {
     for (const screen of [
-      <ExerciseSheet id="squat_chaise" />,
-      <ExerciseSheet id="inconnu" />,
-      <Recipe id="inconnu" />,
+      <ExerciseSheet key="sheet" id="squat_chaise" />,
+      <ExerciseSheet key="missing-sheet" id="inconnu" />,
+      <Recipe key="missing-recipe" id="inconnu" />,
     ]) {
       const markup = render(screen)
       expect(markup).toMatch(/<button type="button" [^>]*aria-label="Retour">/)
