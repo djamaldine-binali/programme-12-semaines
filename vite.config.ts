@@ -4,8 +4,8 @@ import { defineConfig } from 'vite'
 import { VitePWA } from 'vite-plugin-pwa'
 
 export default defineConfig({
-  // GitHub Pages serves the app from /<repository>/; dev and preview use the same path.
-  base: '/programme-12-semaines/',
+  // Relative paths: the same build runs under /<repository>/ on GitHub Pages and at the root of any other server.
+  base: './',
   plugins: [
     react(),
     VitePWA({

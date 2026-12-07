@@ -18,7 +18,7 @@ npm install
 npm run dev
 ```
 
-L'app est servie sous `/programme-12-semaines/` : http://localhost:5173/programme-12-semaines/
+L'app est servie sur http://localhost:5173/
 
 Les vidéos intégrées ne marchent qu'en http(s), pas en ouvrant le fichier directement (`file://`).
 
@@ -47,7 +47,7 @@ gh api -X POST repos/<compte>/programme-12-semaines/pages -f build_type=workflow
 
 (ou dans le dépôt : Settings, Pages, Source : GitHub Actions). L'app est ensuite en ligne sur `https://<compte>.github.io/programme-12-semaines/`.
 
-Pour héberger ailleurs ou sous un autre nom de dépôt, changer `base` dans `vite.config.ts`.
+Les chemins de la build sont relatifs (`base: './'`) : elle marche aussi sous un autre nom de dépôt ou à la racine d'un autre hébergeur.
 
 ## Structure
 
