@@ -1,4 +1,4 @@
-import { toDayKey } from './schedule'
+import type { DayKey } from './schedule'
 import { waterStatus } from './water'
 import { intakesOf, readGoalMl, saveFunctionsUrl } from './waterStore'
 
@@ -39,7 +39,7 @@ export async function currentSubscription(): Promise<PushSubscription | null> {
 }
 
 /** Asks for permission, subscribes the phone and tells the server what she drank today. */
-export async function enableReminders(): Promise<void> {
+export async function enableReminders(day: DayKey): Promise<void> {
   const permission = await Notification.requestPermission()
   if (permission !== 'granted')
     throw new Error('Les notifications sont refusées : autorise-les dans les réglages du téléphone.')
@@ -52,15 +52,14 @@ export async function enableReminders(): Promise<void> {
     subscription: subscription.toJSON(),
     timezone: Intl.DateTimeFormat().resolvedOptions().timeZone,
   })
-  await sendWaterStatus()
+  await sendWaterStatus(day)
 }
 
-/** Tells the server what she drank today, so it reminds her only when she falls behind. */
-export async function sendWaterStatus(): Promise<void> {
+/** Tells the server what she drank on the day the app shows, so it reminds her only when she falls behind. */
+export async function sendWaterStatus(day: DayKey): Promise<void> {
   try {
     const subscription = await currentSubscription()
     if (!subscription) return
-    const day = toDayKey(new Date())
     const [intakes, goalMl] = await Promise.all([intakesOf(day), readGoalMl()])
     await saveFunctionsUrl(FUNCTIONS_URL!)
     await post('water-status', { endpoint: subscription.endpoint, ...waterStatus(day, intakes, goalMl) })

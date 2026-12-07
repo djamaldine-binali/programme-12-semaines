@@ -3,12 +3,13 @@ import { useEffect, useState } from 'react'
 import cocon from '../components/cocon.module.css'
 import { ScreenHeader } from '../components/ScreenHeader'
 import { currentSubscription, disableReminders, enableReminders, pushSupport } from '../lib/push'
+import type { DayKey } from '../lib/schedule'
 import { useToday } from '../lib/useToday'
 import { useWater } from '../lib/useWater'
 import { formatLitres, GOAL_OPTIONS_ML } from '../lib/water'
 import { ChoiceGroup } from './ChoiceGroup'
 
-function Reminders() {
+function Reminders({ day }: { day: DayKey }) {
   const support = pushSupport()
   const [subscribed, setSubscribed] = useState<boolean | null>(null)
   const [busy, setBusy] = useState(false)
@@ -23,7 +24,7 @@ function Reminders() {
     setError('')
     try {
       if (subscribed) await disableReminders()
-      else await enableReminders()
+      else await enableReminders(day)
       setSubscribed(!subscribed)
     } catch (caught) {
       setError(caught instanceof Error ? caught.message : 'Les rappels ne répondent pas, réessaie plus tard.')
@@ -70,7 +71,8 @@ function Reminders() {
 }
 
 export function Water() {
-  const water = useWater(useToday())
+  const today = useToday()
+  const water = useWater(today)
 
   return (
     <>
@@ -93,7 +95,7 @@ export function Water() {
           </p>
         </section>
 
-        <Reminders />
+        <Reminders day={today} />
       </div>
     </>
   )

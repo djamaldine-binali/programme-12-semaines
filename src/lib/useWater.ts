@@ -50,12 +50,12 @@ export function useWater(day: DayKey): WaterDay {
     totalMl: intakes.reduce((total, intake) => total + intake.ml, 0),
     goalMl: goalMl ?? 0,
     ready: goalMl !== null,
-    drink: (ml) => void addIntake(day, ml).then(sendWaterStatus),
+    drink: (ml) => void addIntake(day, ml).then(() => sendWaterStatus(day)),
     undoLast: () => {
       const last = intakes.at(-1)
-      if (last?.id !== undefined) void removeIntake(last.id).then(sendWaterStatus)
+      if (last?.id !== undefined) void removeIntake(last.id).then(() => sendWaterStatus(day))
     },
-    setGoal: (ml) => void saveGoalMl(ml).then(sendWaterStatus),
+    setGoal: (ml) => void saveGoalMl(ml).then(() => sendWaterStatus(day)),
   }
 }
 
@@ -64,7 +64,7 @@ export function useWaterStatusSync(): void {
   const today = useToday()
   useEffect(() => {
     const send = () => {
-      if (document.visibilityState === 'visible') void sendWaterStatus()
+      if (document.visibilityState === 'visible') void sendWaterStatus(today)
     }
     send()
     document.addEventListener('visibilitychange', send)

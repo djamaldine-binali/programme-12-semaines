@@ -53,13 +53,12 @@ afterEach(() => {
 
 describe('sendWaterStatus', () => {
   it('sends exactly what water-status accepts', async () => {
-    vi.setSystemTime(new Date(2027, 0, 4, 15, 0))
     store.intakes = [
       { id: 1, day: '2027-01-04', ml: 250, at: '2027-01-04T08:10:00.000Z' },
       { id: 2, day: '2027-01-04', ml: 500, at: '2027-01-04T12:40:00.000Z' },
     ]
     stubPhone({ endpoint: ENDPOINT })
-    await (await loadPush()).sendWaterStatus()
+    await (await loadPush()).sendWaterStatus('2027-01-04')
 
     const body = sentBody()
     // The keys and formats of the zod schema in supabase/functions/water-status/index.ts.
@@ -78,35 +77,35 @@ describe('sendWaterStatus', () => {
   })
 
   it('sends null, not a missing key, before the first glass', async () => {
-    vi.setSystemTime(new Date(2027, 0, 4, 9, 0))
     store.goalMl = 1500
     stubPhone({ endpoint: ENDPOINT })
-    await (await loadPush()).sendWaterStatus()
+    await (await loadPush()).sendWaterStatus('2027-01-04')
 
     expect(sentBody()).toEqual({ endpoint: ENDPOINT, day: '2027-01-04', totalMl: 0, goalMl: 1500, lastDrinkAt: null })
   })
 
-  it('sends the local day just after midnight, when UTC is still on the day before', async () => {
+  it('sends the day the app shows, not the clock day, just after midnight', async () => {
+    // The screen still shows the evening's water at 0:30 until useToday catches up.
     vi.setSystemTime(new Date(2027, 0, 5, 0, 30))
     stubPhone({ endpoint: ENDPOINT })
     const { sendWaterStatus } = await loadPush()
     const { intakesOf } = await import('./waterStore')
-    await sendWaterStatus()
+    await sendWaterStatus('2027-01-04')
 
-    expect(sentBody().day).toBe('2027-01-05')
-    expect(intakesOf).toHaveBeenLastCalledWith('2027-01-05')
+    expect(sentBody().day).toBe('2027-01-04')
+    expect(intakesOf).toHaveBeenLastCalledWith('2027-01-04')
   })
 
   it('sends nothing from a phone without reminders', async () => {
     stubPhone(null)
-    await (await loadPush()).sendWaterStatus()
+    await (await loadPush()).sendWaterStatus('2027-01-04')
     expect(fetchMock).not.toHaveBeenCalled()
   })
 
   it('sends nothing when the reminders server is not configured', async () => {
     vi.stubEnv('VITE_PUSH_FUNCTIONS_URL', '')
     stubPhone({ endpoint: ENDPOINT })
-    await (await loadPush()).sendWaterStatus()
+    await (await loadPush()).sendWaterStatus('2027-01-04')
     expect(fetchMock).not.toHaveBeenCalled()
   })
 
@@ -114,11 +113,11 @@ describe('sendWaterStatus', () => {
     stubPhone({ endpoint: ENDPOINT })
     const { sendWaterStatus } = await loadPush()
     fetchMock.mockResolvedValueOnce(new Response('{"error":"Rappels non activés."}', { status: 404 }))
-    await expect(sendWaterStatus()).resolves.toBeUndefined()
+    await expect(sendWaterStatus('2027-01-04')).resolves.toBeUndefined()
     fetchMock.mockResolvedValueOnce(new Response('', { status: 503 }))
-    await expect(sendWaterStatus()).resolves.toBeUndefined()
+    await expect(sendWaterStatus('2027-01-04')).resolves.toBeUndefined()
     fetchMock.mockRejectedValueOnce(new TypeError('Failed to fetch'))
-    await expect(sendWaterStatus()).resolves.toBeUndefined()
+    await expect(sendWaterStatus('2027-01-04')).resolves.toBeUndefined()
     expect(fetchMock).toHaveBeenCalledTimes(3)
   })
 })
@@ -143,7 +142,7 @@ describe('enableReminders', () => {
     fetchMock.mockImplementation(async (url: string) =>
       url.endsWith('/water-status') ? new Response('', { status: 500 }) : new Response('{"ok":true}'),
     )
-    await expect(enableReminders()).resolves.toBeUndefined()
+    await expect(enableReminders('2027-01-04')).resolves.toBeUndefined()
     expect(fetchMock.mock.calls.map(([url]) => url)).toEqual([
       'https://functions.example/subscribe',
       'https://functions.example/water-status',
