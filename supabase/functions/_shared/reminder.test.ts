@@ -1,11 +1,12 @@
 import { describe, expect, it } from 'vitest'
 import { reminderDue, type ReminderRow } from './reminder.ts'
 
+// Nothing drunk yet on Monday 4 January 2027, as the phone said when the app opened.
 const fresh: ReminderRow = {
   timezone: 'Europe/Paris',
-  water_day: null,
-  water_ml: null,
-  water_goal_ml: null,
+  water_day: '2027-01-04',
+  water_ml: 0,
+  water_goal_ml: 2000,
   last_drink_at: null,
   last_reminder_at: null,
 }
@@ -89,7 +90,7 @@ describe('reminderDue', () => {
   })
 
   it('reads the hours and the day in her time zone', () => {
-    const newYork = { timezone: 'America/New_York' }
+    const newYork = { timezone: 'America/New_York', water_day: '2027-01-03' }
     // 2:30 pm in Paris is 8:30 am in New York.
     expect(reminderDue(row(newYork), paris('14:30'))).toBe(false)
     expect(reminderDue(fresh, paris('14:30'))).toBe(true)
@@ -100,9 +101,19 @@ describe('reminderDue', () => {
 
   it('keeps the window on the clock on the day it changes to summer time', () => {
     // 28 March 2027: Paris moves to UTC+2 at 2 am.
-    expect(reminderDue(fresh, new Date('2027-03-28T08:00:00Z'))).toBe(false)
-    expect(reminderDue(fresh, new Date('2027-03-28T08:30:00Z'))).toBe(true)
-    expect(reminderDue(fresh, new Date('2027-03-28T06:45:00Z'))).toBe(false)
+    const sunday = row({ water_day: '2027-03-28' })
+    expect(reminderDue(sunday, new Date('2027-03-28T08:00:00Z'))).toBe(false)
+    expect(reminderDue(sunday, new Date('2027-03-28T08:30:00Z'))).toBe(true)
+    expect(reminderDue(sunday, new Date('2027-03-28T06:45:00Z'))).toBe(false)
+  })
+
+  it('reminds a phone that never sent its water every 2 h 30', () => {
+    const older = row({ water_day: null, water_ml: null, water_goal_ml: null })
+    expect(reminderDue(older, paris('10:30'))).toBe(false)
+    expect(reminderDue(older, paris('11:30'))).toBe(true)
+    const now = paris('16:00')
+    expect(reminderDue({ ...older, last_reminder_at: minutesBefore(now, 120) }, now)).toBe(false)
+    expect(reminderDue({ ...older, last_reminder_at: minutesBefore(now, 150) }, now)).toBe(true)
   })
 
   it('keeps the window on the clock on the day it changes back to winter time', () => {

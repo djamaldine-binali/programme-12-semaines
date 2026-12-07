@@ -50,7 +50,9 @@ export function reminderDue(row: ReminderRow, now: Date): boolean {
   const glassesLeft = Math.ceil(((row.water_goal_ml ?? DEFAULT_GOAL_ML) - drunkMl) / GLASS_ML)
   if (glassesLeft <= 0) return false
 
-  const gap = Math.min(MAX_GAP, Math.max(MIN_GAP, (WINDOW_END - minutes) / glassesLeft))
+  // A phone that never sent its water runs an older version of the app: the slowest pace, not "nothing drunk".
+  const gap =
+    row.water_day === null ? MAX_GAP : Math.min(MAX_GAP, Math.max(MIN_GAP, (WINDOW_END - minutes) / glassesLeft))
   // Nothing before 9 am counts: the morning's first reminder comes one gap after the window opens.
   const sinceLast = [row.last_drink_at, row.last_reminder_at]
     .filter((at) => at !== null)

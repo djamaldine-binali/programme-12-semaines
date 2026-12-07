@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from 'react'
 import { sendWaterStatus } from './push'
 import type { DayKey } from './schedule'
+import { useToday } from './useToday'
 import {
   addIntake,
   intakesOf,
@@ -56,4 +57,17 @@ export function useWater(day: DayKey): WaterDay {
     },
     setGoal: (ml) => void saveGoalMl(ml).then(sendWaterStatus),
   }
+}
+
+/** Sends the day's water when the app opens or comes back to the foreground, in case an earlier send was lost. */
+export function useWaterStatusSync(): void {
+  const today = useToday()
+  useEffect(() => {
+    const send = () => {
+      if (document.visibilityState === 'visible') void sendWaterStatus()
+    }
+    send()
+    document.addEventListener('visibilitychange', send)
+    return () => document.removeEventListener('visibilitychange', send)
+  }, [today])
 }
