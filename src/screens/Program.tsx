@@ -1,155 +1,164 @@
 import { ChevronRight } from 'lucide-react'
 import { useState } from 'react'
+import cocon from '../components/cocon.module.css'
+import { ScreenHeader } from '../components/ScreenHeader'
+import { WeekList } from '../components/WeekList'
 import { program } from '../data/program'
-import type { TemplateActivity } from '../data/types'
 import { describeIntervals, describeRun, LONG_WALK_S } from '../lib/activities'
-import { formatNumber } from '../lib/format'
-import { isDeloadWeek, monthOfWeek, sessionContext, stepsGoal, TOTAL_WEEKS } from '../lib/schedule'
+import { formatLongDate, formatNumber } from '../lib/format'
+import {
+  isDeloadWeek,
+  monthOfWeek,
+  programDay,
+  stepsGoal,
+  TOTAL_WEEKS,
+  weeksReached,
+  type ProgramDay,
+} from '../lib/schedule'
 import { useToday } from '../lib/useToday'
 import { useAppState } from '../state/appStateContext'
+import { ChoiceGroup } from './ChoiceGroup'
 import { MonthSessions } from './MonthSessions'
 import styles from './Program.module.css'
 
-const weekTemplateLabels: Record<TemplateActivity, string> = {
-  renfo_A: 'Séance A',
-  renfo_B: 'Séance B',
-  renfo_A_ou_B: 'Séance A ou B',
-  course: 'Course',
-  marche_posture: 'Marche et posture',
-  fractionne: 'Fractionné',
-  posture_ou_repos: 'Posture ou repos',
-}
-
 const allWeeks = Array.from({ length: TOTAL_WEEKS }, (_, index) => index + 1)
+const monthOptions = [1, 2, 3].map((month) => ({ value: month, label: `Mois ${month}` }))
 
 function weeksOfMonth(month: number): number[] {
   return allWeeks.filter((week) => monthOfWeek(week) === month)
 }
 
+function headline(day: ProgramDay, startDate: string): string {
+  if (day.phase === 'before') return `Début le ${formatLongDate(startDate)}`
+  if (day.phase === 'after') return 'Les 12 semaines sont passées'
+  return `Semaine ${day.week} sur 12, mois ${day.month}${day.deload ? ', semaine allégée' : ''}`
+}
+
 export function Program() {
   const { state } = useAppState()
   const today = useToday()
-  const current = state.startDate ? sessionContext(state.startDate, today) : null
-  const [month, setMonth] = useState(current?.month ?? 1)
+  const day = state.startDate ? programDay(state.startDate, today) : null
+  const [month, setMonth] = useState(day?.phase === 'during' ? day.month : 1)
   const monthWeeks = weeksOfMonth(month)
   const deloadWeek = monthWeeks.find(isDeloadWeek)
+  const fichesCount = Object.keys(program.exercises).length
+  const stretchMinutes = program.stretch_routine.duration_min.join(' à ')
 
   return (
-    <div className={styles.page}>
-      <h1>Programme</h1>
-
-      <section aria-labelledby="weeks-title" className="card">
-        <h2 id="weeks-title">12 semaines, 3 mois</h2>
-        <div className={styles.grid}>
-          {[1, 2, 3].map((gridMonth) => (
-            <button
-              key={gridMonth}
-              type="button"
-              className={styles.monthRow}
-              aria-pressed={month === gridMonth}
-              onClick={() => setMonth(gridMonth)}
-            >
-              <span className={styles.monthLabel}>
-                Mois {gridMonth}
-                <span className="visually-hidden">, semaines</span>
-              </span>
-              {weeksOfMonth(gridMonth).map((week) => (
-                <span
+    <>
+      <ScreenHeader title="Séances" subtitle={state.startDate && day ? headline(day, state.startDate) : undefined}>
+        {day && (
+          <>
+            <ol className={styles.weekBar} aria-hidden="true">
+              {allWeeks.map((week) => (
+                <li
                   key={week}
-                  className={styles.week}
-                  data-current={current?.week === week || undefined}
+                  data-reached={week <= weeksReached(day) || undefined}
                   data-deload={isDeloadWeek(week) || undefined}
-                >
-                  {week}
-                </span>
+                />
               ))}
-            </button>
-          ))}
-        </div>
-        <p className={styles.legend}>
-          Les semaines 4 et 8, en pointillés, sont allégées.
-          {current && ` Tu es en semaine ${current.week}, encadrée.`}
-        </p>
-      </section>
+            </ol>
+            <p className={`${cocon.help} ${styles.legend}`}>Semaines 4 et 8 allégées.</p>
+          </>
+        )}
+      </ScreenHeader>
 
-      <section aria-labelledby="month-title" className={styles.month}>
-        <div>
-          <h2 id="month-title">
-            Mois {month}, semaines {monthWeeks[0]} à {monthWeeks.at(-1)}
-          </h2>
-          <p className={styles.muted}>Objectif&nbsp;: {formatNumber(stepsGoal(month))} pas par jour.</p>
-        </div>
+      <div className={cocon.sheet}>
+        {!state.startDate && (
+          <nav className={cocon.section} aria-label="Date de début">
+            <a href="#/" className={cocon.rowLink}>
+              <span className={`${cocon.rowText} ${cocon.rowTitle}`}>Choisir ma date de début</span>
+              <ChevronRight size={18} aria-hidden="true" className={cocon.chevron} />
+            </a>
+          </nav>
+        )}
 
-        <MonthSessions month={month} />
+        {state.startDate && day?.phase === 'during' && (
+          <WeekList startDate={state.startDate} week={day.week} today={today} />
+        )}
 
-        <div className="card">
-          <h3>Course du mardi</h3>
-          <ul className={styles.rows}>
-            {monthWeeks.map((week) => (
-              <li key={week}>
-                <span className={styles.rowLabel}>Semaine {week}</span>
-                <span className={styles.rowValue}>
-                  {describeRun(week)}
-                  {isDeloadWeek(week) && <span className={styles.muted}> (semaine allégée)</span>}
-                </span>
-              </li>
-            ))}
-          </ul>
-        </div>
-
-        <div className="card">
-          <h3>Fractionné du samedi</h3>
-          <p>{describeIntervals(month)}</p>
-          {deloadWeek !== undefined && (
-            <p className={styles.muted}>
-              Semaine {deloadWeek}&nbsp;: marche de {LONG_WALK_S / 60} min à la place.
-            </p>
-          )}
-        </div>
-      </section>
-
-      <section aria-labelledby="template-title" className="card">
-        <h2 id="template-title">La semaine type</h2>
-        <ul className={styles.rows}>
-          {program.week_template.map((day) => (
-            <li key={day.day}>
-              <span className={`${styles.rowLabel} ${styles.capitalize}`}>{day.day}</span>
-              <span className={styles.rowValue}>
-                {weekTemplateLabels[day.activity]}
-                {day.detail && <span className={styles.detail}>{day.detail}</span>}
-              </span>
+        <nav className={cocon.section} aria-labelledby="more-title">
+          <h2 id="more-title">En plus</h2>
+          <ul className={cocon.list}>
+            <li>
+              <a href="#/routine/etirements" className={cocon.rowLink}>
+                <span className={`${cocon.rowText} ${cocon.rowTitle}`}>Étirements</span>
+                <span className={cocon.rowValue}>{stretchMinutes}&nbsp;min</span>
+                <ChevronRight size={18} aria-hidden="true" className={cocon.chevron} />
+              </a>
             </li>
-          ))}
-        </ul>
-      </section>
+            <li>
+              <a href="#/bibliotheque" className={cocon.rowLink}>
+                <span className={`${cocon.rowText} ${cocon.rowTitle}`}>Les {fichesCount} fiches d'exercices</span>
+                <ChevronRight size={18} aria-hidden="true" className={cocon.chevron} />
+              </a>
+            </li>
+          </ul>
+        </nav>
 
-      <section aria-labelledby="rules-title" className={`card ${styles.rules}`}>
-        <h2 id="rules-title">Les règles</h2>
-        <p>{program.rules.progression_rule}</p>
-        <p>{program.rules.deload_rule}</p>
-        <p>{program.rules.stretch_after}</p>
-        <p>Repos entre les séries&nbsp;: {program.rules.rest_between_sets_s.join(' à ')} s.</p>
-      </section>
+        <section className={cocon.section} aria-labelledby="month-title">
+          <h2 id="month-title">Le programme</h2>
+          <div className={styles.body}>
+            <ChoiceGroup legend="Mois" options={monthOptions} value={month} onChange={setMonth} />
+            <p className={cocon.help}>
+              Semaines {monthWeeks[0]} à {monthWeeks.at(-1)} · {formatNumber(stepsGoal(month))} pas par jour
+            </p>
 
-      <section aria-labelledby="goals-title" className="card">
-        <h2 id="goals-title">Ce que vise le programme</h2>
-        <h3>Affiner</h3>
-        <p>{program.meta.goals.affiner}</p>
-        <h3>Muscler</h3>
-        <p>{program.meta.goals.muscler}</p>
-      </section>
+            <MonthSessions month={month} />
 
-      <nav aria-label="Routines et fiches" className={`card ${styles.links}`}>
-        <a href="#/routine/posture">
-          Routine posture <ChevronRight size={20} aria-hidden="true" />
-        </a>
-        <a href="#/routine/etirements">
-          Étirements <ChevronRight size={20} aria-hidden="true" />
-        </a>
-        <a href="#/bibliotheque">
-          Les {Object.keys(program.exercises).length} fiches d'exercices <ChevronRight size={20} aria-hidden="true" />
-        </a>
-      </nav>
-    </div>
+            <div>
+              <h3>Course du mardi</h3>
+              <ul className={cocon.list}>
+                {monthWeeks.map((week) => (
+                  <li key={week} className={cocon.row}>
+                    <p className={cocon.rowTitle}>Semaine {week}</p>
+                    <p className={cocon.soft}>
+                      {describeRun(week)}
+                      {isDeloadWeek(week) && <span className={cocon.muted}> (semaine allégée)</span>}
+                    </p>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div>
+              <h3>Fractionné du samedi</h3>
+              <p className={`${cocon.soft} ${styles.paragraph}`}>{describeIntervals(month)}</p>
+              {deloadWeek !== undefined && (
+                <p className={cocon.muted}>
+                  Semaine {deloadWeek}&nbsp;: marche de {LONG_WALK_S / 60} min à la place.
+                </p>
+              )}
+            </div>
+          </div>
+        </section>
+
+        <section className={cocon.section} aria-labelledby="rules-title">
+          <h2 id="rules-title">Les règles</h2>
+          <ul className={cocon.list}>
+            <li className={cocon.row}>{program.rules.progression_rule}</li>
+            <li className={cocon.row}>{program.rules.deload_rule}</li>
+            <li className={cocon.row}>{program.rules.stretch_after}</li>
+            <li className={cocon.row}>
+              Repos entre les séries&nbsp;: {program.rules.rest_between_sets_s.join(' à ')} s.
+            </li>
+          </ul>
+        </section>
+
+        <section className={cocon.section} aria-labelledby="goals-title">
+          <h2 id="goals-title">Ce que vise le programme</h2>
+          <div className={styles.body}>
+            <div>
+              <h3>Affiner</h3>
+              <p className={cocon.soft}>{program.meta.goals.affiner}</p>
+            </div>
+            <div>
+              <h3>Muscler</h3>
+              <p className={cocon.soft}>{program.meta.goals.muscler}</p>
+            </div>
+          </div>
+        </section>
+      </div>
+    </>
   )
 }

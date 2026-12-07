@@ -10,6 +10,7 @@ import {
   mondayOf,
   upcomingMonday,
   weekPlan,
+  weeksReached,
 } from './schedule'
 
 // 2027-01-04 is a Monday.
@@ -157,5 +158,14 @@ describe('sessionContext', () => {
     expect(sessionContext(START, '2026-12-01')).toEqual({ week: 1, month: 1, deload: false })
     expect(sessionContext(null, '2027-06-01')).toEqual({ week: 1, month: 1, deload: false })
     expect(sessionContext(START, addDays(START, 7 * 20))).toEqual({ week: 12, month: 3, deload: false })
+  })
+})
+
+describe('weeksReached', () => {
+  it('counts the weeks started, from none before the start to all after the end', () => {
+    expect(weeksReached(programDay(START, addDays(START, -3)))).toBe(0)
+    expect(weeksReached(dayOf(1, 0))).toBe(1)
+    expect(weeksReached(dayOf(5, 6))).toBe(5)
+    expect(weeksReached(programDay(START, addDays(START, 7 * 12 + 2)))).toBe(12)
   })
 })

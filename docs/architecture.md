@@ -10,7 +10,7 @@ Aucune nouvelle fonctionnalité : on réorganise et on restyle l'existant.
 2. [x] Briques natives : feuille qui monte du bas, liste à filets bord à bord, bouton principal, contrôle segmenté, barre d'onglets pleine, transitions d'écran (poussée à droite, feuille vers le haut), retour au toucher, `prefers-reduced-motion` respecté.
 3. [x] Navigation à 4 onglets, une seule place par contenu : Aujourd'hui, Séances, Cuisine, Moi. L'onglet Conseils disparaît : chaque conseil va dans l'écran où il sert.
 4. [x] Aujourd'hui : séance du jour (un seul bouton), eau, repas du jour, une ligne sur le cycle quand une phase est connue. Plus de liste de la semaine ni d'« autre séance ».
-5. Séances : la semaine (toucher un jour ouvre sa séance), le chemin des 12 semaines, la bibliothèque d'exercices.
+5. [x] Séances : la semaine (toucher un jour ouvre sa séance), le chemin des 12 semaines, la bibliothèque d'exercices.
 6. Écrans de séance (renfo, course, fractionné, marche, routines) au style Cocon : schéma en haut, feuille en bas avec l'action, repos en anneau.
 7. Cuisine : repas de la semaine, recettes, courses et placard actuels, au style Cocon.
 8. Moi : cycle, bilan de la semaine, suivi des séances, rappels d'eau, réglages.

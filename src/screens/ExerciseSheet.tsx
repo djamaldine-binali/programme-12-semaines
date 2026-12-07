@@ -1,54 +1,66 @@
-import { ChevronLeft } from 'lucide-react'
+import cocon from '../components/cocon.module.css'
 import { Diagram } from '../components/Diagram'
+import { BackButton, ScreenHeader } from '../components/ScreenHeader'
 import { VideoFacade } from '../components/VideoFacade'
 import { program } from '../data/program'
 import { appearancesOf, describeMonths } from '../lib/library'
-import styles from './Library.module.css'
+
+const backToLibrary = { label: 'Les fiches', href: '#/bibliotheque' }
 
 export function ExerciseSheet({ id }: { id: string }) {
   if (!Object.hasOwn(program.exercises, id)) {
     return (
-      <div className={styles.page}>
-        <h1>Fiche introuvable</h1>
-        <a href="#/bibliotheque">Voir toutes les fiches</a>
-      </div>
+      <>
+        <ScreenHeader back={backToLibrary} title="Fiche introuvable" />
+        <div className={cocon.sheet}>
+          <a href="#/bibliotheque" className={cocon.button}>
+            Voir toutes les fiches
+          </a>
+        </div>
+      </>
     )
   }
 
   const exercise = program.exercises[id]
   const appearances = appearancesOf(id)
   return (
-    <article className={styles.page}>
-      <a href="#/bibliotheque" className={styles.back}>
-        <ChevronLeft size={20} aria-hidden="true" />
-        Toutes les fiches
-      </a>
-      <Diagram exercise={exercise} size="large" />
-      <h1>{exercise.name}</h1>
-      <p className={styles.cue}>{exercise.cue}</p>
-      <VideoFacade exercise={exercise} />
+    <>
+      <header className={cocon.header}>
+        <BackButton back={backToLibrary} />
+        <Diagram exercise={exercise} size="large" />
+      </header>
 
-      <section aria-labelledby="where-title">
-        <h2 id="where-title">Dans le programme</h2>
-        {appearances.length === 0 ? (
-          <p className={styles.cue}>
-            Pas pour l'instant. C'est une version plus dure, pour quand les autres deviennent faciles.
-          </p>
-        ) : (
-          <ul className={styles.where}>
-            {appearances.map((appearance) => (
-              <li key={appearance.place}>
-                <strong>
-                  {appearance.place}, {describeMonths(appearance.months)}
-                </strong>
-                {appearance.doses.map((dose) => (
-                  <span key={dose}>{dose}</span>
-                ))}
-              </li>
-            ))}
-          </ul>
-        )}
-      </section>
-    </article>
+      <article className={cocon.sheet}>
+        <div className={`${cocon.section} ${cocon.stack}`}>
+          <h1 className={cocon.childTitle}>{exercise.name}</h1>
+          <p className={cocon.soft}>{exercise.cue}</p>
+          <VideoFacade exercise={exercise} />
+        </div>
+
+        <section className={cocon.section} aria-labelledby="where-title">
+          <h2 id="where-title">Dans le programme</h2>
+          {appearances.length === 0 ? (
+            <p className={cocon.soft}>
+              Pas pour l'instant. C'est une version plus dure, pour quand les autres deviennent faciles.
+            </p>
+          ) : (
+            <ul className={cocon.list}>
+              {appearances.map((appearance) => (
+                <li key={appearance.place} className={cocon.row}>
+                  <p className={cocon.rowTitle}>
+                    {appearance.place}, {describeMonths(appearance.months)}
+                  </p>
+                  {appearance.doses.map((dose) => (
+                    <p key={dose} className={cocon.muted}>
+                      {dose}
+                    </p>
+                  ))}
+                </li>
+              ))}
+            </ul>
+          )}
+        </section>
+      </article>
+    </>
   )
 }

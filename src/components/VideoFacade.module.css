@@ -1,15 +1,17 @@
 .wrapper {
   display: flex;
   flex-direction: column;
+  align-items: flex-start;
   gap: 4px;
 }
 
 .frame {
   position: relative;
+  width: 100%;
   aspect-ratio: 16 / 9;
   overflow: hidden;
-  border-radius: var(--radius-small);
-  background: var(--surface);
+  border-radius: var(--radius);
+  background: var(--fill);
 }
 
 .frame iframe {
@@ -35,23 +37,17 @@
 
 .play {
   position: absolute;
-  left: 12px;
-  bottom: 12px;
+  top: 50%;
+  left: 50%;
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  min-height: 44px;
-  padding: 0 16px;
-  border-radius: 999px;
-  background: #1d1a18;
-  color: #ffffff;
+  min-height: var(--target);
+  padding: 0 18px;
+  border-radius: var(--radius-pill);
+  background: color-mix(in srgb, var(--surface) 90%, transparent);
+  color: var(--ink);
   font-weight: 600;
-}
-
-.fallback {
-  align-self: flex-start;
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  color: var(--mute);
+  white-space: nowrap;
+  transform: translate(-50%, -50%);
 }

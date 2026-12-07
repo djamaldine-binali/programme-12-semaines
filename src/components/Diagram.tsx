@@ -3,7 +3,7 @@ import styles from './Diagram.module.css'
 
 interface DiagramProps {
   exercise: Exercise
-  size?: 'small' | 'large'
+  size?: 'thumb' | 'small' | 'large'
 }
 
 // The SVG markup comes from program.json, which ships with the app (program.test.ts checks it starts with <svg).
