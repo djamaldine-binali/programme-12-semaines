@@ -30,6 +30,13 @@ export function glasses(totalMl: number, goalMl: number): boolean[] {
   return Array.from({ length: count }, (_, index) => index < full)
 }
 
+/** The glasses a new intake fills, to animate them: 750 → 1250 of 2000 fills glasses 3 and 4. */
+export function newlyFilledGlasses(previousMl: number, totalMl: number, goalMl: number): number[] {
+  const before = glasses(previousMl, goalMl)
+  const after = glasses(totalMl, goalMl)
+  return after.flatMap((full, index) => (full && !before[index] ? [index] : []))
+}
+
 /** 1250 → "1,25 L" */
 export function formatLitres(ml: number): string {
   return `${formatNumber(Math.round(ml / 10) / 100)} L`

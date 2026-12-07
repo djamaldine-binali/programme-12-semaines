@@ -1,5 +1,13 @@
 import { describe, expect, it } from 'vitest'
-import { expectedMl, formatCentilitres, formatLitres, glasses, GOAL_OPTIONS_ML, suggestedSipMl } from './water'
+import {
+  expectedMl,
+  formatCentilitres,
+  formatLitres,
+  glasses,
+  GOAL_OPTIONS_ML,
+  newlyFilledGlasses,
+  suggestedSipMl,
+} from './water'
 
 const at = (hours: number, minutes = 0) => new Date(2027, 0, 4, hours, minutes)
 
@@ -62,5 +70,22 @@ describe('glasses', () => {
     expect(glasses(249, 2000).some(Boolean)).toBe(false)
     expect(glasses(250, 2000).filter(Boolean)).toHaveLength(1)
     expect(glasses(0, 0)).toEqual([])
+  })
+})
+
+describe('newlyFilledGlasses', () => {
+  it('names the glass a glass fills, and the two a bottle fills', () => {
+    expect(newlyFilledGlasses(750, 1000, 2000)).toEqual([3])
+    expect(newlyFilledGlasses(750, 1250, 2000)).toEqual([3, 4])
+  })
+
+  it('counts what was already in a glass that was not full', () => {
+    expect(newlyFilledGlasses(900, 1150, 2000)).toEqual([3])
+    expect(newlyFilledGlasses(900, 950, 2000)).toEqual([])
+  })
+
+  it('fills nothing past the goal or when she undoes a glass', () => {
+    expect(newlyFilledGlasses(2000, 2250, 2000)).toEqual([])
+    expect(newlyFilledGlasses(1000, 750, 2000)).toEqual([])
   })
 })
