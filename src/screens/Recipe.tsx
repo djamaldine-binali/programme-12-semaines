@@ -7,7 +7,8 @@ import { useAppState } from '../state/appStateContext'
 import styles from './Meals.module.css'
 import { ServingsChoice } from './ServingsChoice'
 
-const back = { label: 'Cuisine', onClick: () => goBack('/repas') }
+// A recipe opens from Today or from Kitchen: go back to whichever it was.
+const back = { onClick: () => goBack('/repas') }
 
 export function Recipe({ id }: { id: string }) {
   const { state } = useAppState()

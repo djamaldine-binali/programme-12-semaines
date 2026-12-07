@@ -2,21 +2,20 @@ import { ChevronLeft } from 'lucide-react'
 import type { ReactNode } from 'react'
 import cocon from './cocon.module.css'
 
-export type Back = { label: string; href: string } | { label: string; onClick: () => void }
+/** A fixed parent, named after it, or the previous screen in history, whatever it was. */
+export type Back = { label: string; href: string } | { onClick: () => void }
 
-/** Round button back to the parent screen, named after it. */
 export function BackButton({ back }: { back: Back }) {
   const icon = <ChevronLeft size={22} aria-hidden="true" />
-  const label = `Retour à ${back.label}`
   if ('href' in back) {
     return (
-      <a href={back.href} className={cocon.back} aria-label={label}>
+      <a href={back.href} className={cocon.back} aria-label={`Retour à ${back.label}`}>
         {icon}
       </a>
     )
   }
   return (
-    <button type="button" className={cocon.back} aria-label={label} onClick={back.onClick}>
+    <button type="button" className={cocon.back} aria-label="Retour" onClick={back.onClick}>
       {icon}
     </button>
   )

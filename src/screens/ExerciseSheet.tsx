@@ -4,14 +4,16 @@ import { BackButton, ScreenHeader } from '../components/ScreenHeader'
 import { VideoFacade } from '../components/VideoFacade'
 import { program } from '../data/program'
 import { appearancesOf, describeMonths } from '../lib/library'
+import { goBack } from '../lib/router'
 
-const backToLibrary = { label: 'la liste des fiches', href: '#/bibliotheque' }
+// A sheet opens from Sessions or from the library: go back to whichever it was.
+const back = { onClick: () => goBack('/bibliotheque') }
 
 export function ExerciseSheet({ id }: { id: string }) {
   if (!Object.hasOwn(program.exercises, id)) {
     return (
       <>
-        <ScreenHeader back={backToLibrary} title="Fiche introuvable" />
+        <ScreenHeader back={back} title="Fiche introuvable" />
         <div className={cocon.sheet}>
           <a href="#/bibliotheque" className={cocon.button}>
             Voir toutes les fiches
@@ -26,7 +28,7 @@ export function ExerciseSheet({ id }: { id: string }) {
   return (
     <>
       <header className={cocon.header}>
-        <BackButton back={backToLibrary} />
+        <BackButton back={back} />
         <Diagram exercise={exercise} size="large" />
       </header>
 
