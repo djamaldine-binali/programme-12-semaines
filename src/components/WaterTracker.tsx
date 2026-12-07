@@ -73,7 +73,7 @@ export function WaterTracker({ water, now }: { water: WaterDay; now: Date }) {
         aria-label="Eau bue aujourd'hui"
         aria-valuemin={0}
         aria-valuemax={goalMl}
-        aria-valuenow={totalMl}
+        aria-valuenow={Math.min(totalMl, goalMl)}
         aria-valuetext={`${formatLitres(totalMl)} sur ${formatLitres(goalMl)}`}
       >
         {row.map((full, index) => {
