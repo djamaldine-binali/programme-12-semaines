@@ -1,0 +1,40 @@
+# Refonte Cocon : plan par lots
+
+Maquettes validées : toile « Amélia, maquettes du nouveau design », page « Cocon, refonte ». Chaque lot a sa branche et sa PR, et part en production seul.
+
+## Lot 1 : identité et navigation (`refonte-cocon`)
+
+Aucune nouvelle fonctionnalité : on réorganise et on restyle l'existant.
+
+1. Système Cocon : fond lilas #F3F0F7 (30 %), feuilles blanches #FFFFFF (60 %), myrtille #4F3BD9 réservée à l'action principale de chaque écran (10 %), encre #221B33, texte secondaire #6E6680 ; Fraunces pour les titres, Instrument Sans pour le texte ; mode sombre conservé.
+2. Briques natives : feuille qui monte du bas, liste à filets bord à bord, bouton principal, contrôle segmenté, barre d'onglets pleine, transitions d'écran (poussée à droite, feuille vers le haut), retour au toucher, `prefers-reduced-motion` respecté.
+3. Navigation à 4 onglets, une seule place par contenu : Aujourd'hui, Séances, Cuisine, Moi. L'onglet Conseils disparaît : chaque conseil va dans l'écran où il sert.
+4. Aujourd'hui : séance du jour (un seul bouton), eau, repas du jour, une ligne sur le cycle quand une phase est connue. Plus de liste de la semaine ni d'« autre séance ».
+5. Séances : la semaine (toucher un jour ouvre sa séance), le chemin des 12 semaines, la bibliothèque d'exercices.
+6. Écrans de séance (renfo, course, fractionné, marche, routines) au style Cocon : schéma en haut, feuille en bas avec l'action, repos en anneau.
+7. Cuisine : repas de la semaine, recettes, courses et placard actuels, au style Cocon.
+8. Moi : cycle, bilan de la semaine, suivi des séances, rappels d'eau, réglages.
+
+## Lot 2 : eau animée et rappels adaptatifs (`eau-adaptative`)
+
+1. Animation quand un verre se remplit.
+2. Rappels selon ce qui a été bu et quand : le téléphone envoie au serveur la quantité et l'heure de chaque verre, `send-reminders` calcule le prochain rappel pour tenir l'objectif avant 21 h.
+
+## Lot 3 : programme sur 7 jours sans élastique (`programme-7-jours`)
+
+1. Semaine de 7 jours actifs : renfo bas du corps, course, renfo haut du corps et dos, marche et mobilité, circuit corps entier, course facile, marche longue et étirements.
+2. Exercices du dos sans élastique : rowing avec sac à dos lesté, Y-T-W et superman au sol, en plus des pompes inclinées et dips sur chaise.
+3. Schéma et vidéo vérifiée pour chaque nouvel exercice. Doses de débutante.
+
+## Lot 4 : cuisine en deux modes (`cuisine-panier`)
+
+1. Propositions matin, midi, soir ; choix par jour ou pour la semaine, ou à partir des aliments qu'elle a.
+2. Panier chiffré avec les prix du Leclerc Drive choisi (relevés à la main, datés), total en direct.
+3. Liste pour le drive : un lien de recherche par produit, case « ajouté ».
+4. Une vidéo par recette, lue dans l'app.
+5. Portions calculées en coulisse selon le type de jour (séance ou jour léger) et une collation de plus dans les 10 jours avant les règles. Aucun chiffre affiché.
+
+## Lot 5 : le cycle dans le programme (`cycle-phases`)
+
+1. Phase estimée à partir des débuts de règles.
+2. Ajustements : collation en phase lutéale (avec le lot 4), séance plus douce proposée pendant les règles si elle le souhaite.
