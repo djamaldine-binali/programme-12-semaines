@@ -1,8 +1,7 @@
 import { useEffect } from 'react'
 import { useAppState } from '../state/appStateContext'
 import { FUNCTIONS_URL } from './push'
-import { isDayKey, type DayKey } from './schedule'
-import { timestamp, type SavedState } from './storage'
+import { dayKeys, timestamp, type SavedState } from './storage'
 
 // Kept apart from the saved state so the progress export never carries the secret.
 const TOKEN_KEY = 'p12-cycle-token'
@@ -45,7 +44,7 @@ export async function syncCycleDays(token: string, update: Update): Promise<void
   if (typeof data !== 'object' || data === null || !('days' in data) || !Array.isArray(data.days)) {
     throw new Error('Réponse inattendue du serveur.')
   }
-  const healthDays = data.days.filter((day): day is DayKey => typeof day === 'string' && isDayKey(day))
+  const healthDays = dayKeys(data.days)
   const sentAt = 'sentAt' in data ? timestamp(data.sentAt) : null
   update((previous) => ({
     ...previous,

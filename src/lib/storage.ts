@@ -109,7 +109,7 @@ function isLogEntry(value: unknown): value is LogEntry {
   )
 }
 
-function dayKeys(value: unknown): DayKey[] {
+export function dayKeys(value: unknown): DayKey[] {
   return Array.isArray(value) ? value.filter((day): day is DayKey => typeof day === 'string' && isDayKey(day)) : []
 }
 
