@@ -1,6 +1,5 @@
 import { useState } from 'react'
 import cocon from '../components/cocon.module.css'
-import styles from '../components/GuidedSession.module.css'
 import { elapsedWeek } from '../lib/schedule'
 import { useToday } from '../lib/useToday'
 import { useAppState } from '../state/appStateContext'
@@ -8,8 +7,8 @@ import { useAppState } from '../state/appStateContext'
 type Choice = 'repeat' | 'step-back'
 
 const confirmations: Record<Choice, string> = {
-  repeat: "C'est noté : la semaine prochaine, tu refais cette étape.",
-  'step-back': "C'est noté : la semaine prochaine, tu reviens à l'étape d'avant. Ralentis l'allure.",
+  repeat: "C'est noté : la semaine prochaine, tu refais cette étape.",
+  'step-back': "C'est noté : la semaine prochaine, tu reviens à l'étape d'avant. Ralentis l'allure.",
 }
 
 /** Nothing changes on its own: she decides after a hard run or a pain signal. */
@@ -28,21 +27,21 @@ export function RunAdjustment({ finishedAt }: { finishedAt: string }) {
     setChoice(next)
   }
 
-  if (choice) return <p className={styles.safety}>{confirmations[choice]}</p>
+  if (choice) return <p className={cocon.note}>{confirmations[choice]}</p>
 
   return (
-    <div className={styles.intro}>
+    <div>
       {feeling === 'dur' && (
-        <div className={styles.choice}>
+        <div className={`${cocon.section} ${cocon.stack}`}>
           <p>Cette étape t'a paru dure. Tu veux la refaire la semaine prochaine avant d'avancer&nbsp;?</p>
-          <button type="button" className={`${cocon.button} ${cocon.block}`} onClick={() => choose('repeat')}>
+          <button type="button" className={cocon.button} onClick={() => choose('repeat')}>
             Refaire cette étape
           </button>
         </div>
       )}
-      <div className={styles.choice}>
-        <p className={styles.muted}>Douleur aux tibias ou aux genoux&nbsp;?</p>
-        <button type="button" className={`${cocon.button} ${cocon.block}`} onClick={() => choose('step-back')}>
+      <div className={`${cocon.section} ${cocon.stack}`}>
+        <p>Douleur aux tibias ou aux genoux&nbsp;?</p>
+        <button type="button" className={cocon.button} onClick={() => choose('step-back')}>
           Revenir à l'étape d'avant
         </button>
       </div>

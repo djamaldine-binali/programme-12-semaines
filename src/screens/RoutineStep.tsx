@@ -20,7 +20,7 @@ export function RoutineStep({ exercise, dose, note, timed, isFirst, isLast, ...a
   return (
     <StepLayout
       exercise={exercise}
-      dose={<p className={`${styles.dose} ${styles.doseRecup}`}>{dose}</p>}
+      dose={<p className={styles.dose}>{dose}</p>}
       note={note}
       isFirst={isFirst}
       onPrevious={actions.onPrevious}

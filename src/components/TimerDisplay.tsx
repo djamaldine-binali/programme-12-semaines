@@ -8,13 +8,14 @@ interface TimerDisplayProps {
   phase: string
   detail?: string
   next?: string
-  tone: 'renfo' | 'course' | 'recup'
+  /** Running phases are dark, walking and recovery light: the switch reads at arm's length. */
+  effort: boolean
 }
 
-export function TimerDisplay({ remainingMs, phase, detail, next, tone }: TimerDisplayProps) {
+export function TimerDisplay({ remainingMs, phase, detail, next, effort }: TimerDisplayProps) {
   const phaseRef = useFocusOnMount<HTMLParagraphElement>()
   return (
-    <div className={`${styles.display} ${styles[tone]}`}>
+    <div className={effort ? `${styles.display} ${styles.effort}` : styles.display}>
       <p ref={phaseRef} tabIndex={-1} className={styles.phase} aria-live="polite">
         {phase}
       </p>

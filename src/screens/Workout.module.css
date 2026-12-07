@@ -1,57 +1,11 @@
-.content {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-  flex: 1;
-}
-
-.name {
-  font-size: 2rem;
-  font-stretch: 88%;
-}
-
 .dose {
-  margin-top: 4px;
+  margin-top: 6px;
   color: var(--ink-soft);
-  font-size: 1.25rem;
-  font-weight: 650;
-}
-
-.muted {
-  color: var(--mute);
-  font-weight: 500;
-}
-
-.cue {
-  font-size: 1.125rem;
-  max-width: 50ch;
-}
-
-.goal {
-  font-size: 1.125rem;
-}
-
-.nav {
-  display: flex;
-  justify-content: space-between;
-}
-
-.navButton {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  min-height: 44px;
-  padding: 0 8px;
-  border: 0;
-  background: none;
-  color: var(--mute);
+  font-size: 1.0625rem;
   font-weight: 600;
 }
 
-.navButton:disabled {
-  visibility: hidden;
-}
-
-.doseRecup {
-  color: var(--ink);
+.dose span {
+  color: var(--mute);
+  font-weight: 400;
 }

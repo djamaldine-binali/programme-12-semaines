@@ -30,7 +30,7 @@ export function ExerciseStep(props: ExerciseStepProps) {
       dose={
         <p className={styles.dose}>
           {doseText(dose, deload)}
-          {deload && <span className={styles.muted}> · semaine allégée</span>}
+          {deload && <span> · semaine allégée</span>}
         </p>
       }
       isFirst={isFirst}
@@ -44,7 +44,7 @@ export function ExerciseStep(props: ExerciseStepProps) {
         </button>
       ) : (
         <>
-          <p className={styles.goal}>
+          <p className={cocon.soft}>
             {setGoal(dose)}
             {side && ` ${side}`}
           </p>

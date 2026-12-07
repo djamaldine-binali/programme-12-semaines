@@ -60,6 +60,14 @@
   background: var(--surface);
 }
 
+/* Session screens have no tab bar: the sheet ends with its sticky action bar. */
+.sheet.sessionSheet {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding-bottom: 0;
+}
+
 @media (width >= 600px) {
   .header,
   .sheet {
