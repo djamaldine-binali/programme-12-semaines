@@ -32,7 +32,7 @@ Aucune nouvelle fonctionnalité : on réorganise et on restyle l'existant.
 2. Panier chiffré avec les prix du Leclerc Drive choisi (relevés à la main, datés), total en direct.
 3. Liste pour le drive : un lien de recherche par produit, case « ajouté ».
 4. Une vidéo par recette, lue dans l'app.
-5. Portions calculées en coulisse selon le type de jour (séance ou jour léger) et une collation de plus dans les 10 jours avant les règles. Aucun chiffre affiché.
+5. Portions calculées en coulisse selon le type de jour (séance ou jour léger) et une collation de plus dans les 10 jours avant les règles. Aucun chiffre affiché, et les cibles ne sont pas versionnées.
 
 ## Lot 5 : le cycle dans le programme (`cycle-phases`)
 
