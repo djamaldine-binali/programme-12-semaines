@@ -104,4 +104,110 @@ describe('reminderDue', () => {
     expect(reminderDue(fresh, new Date('2027-03-28T08:30:00Z'))).toBe(true)
     expect(reminderDue(fresh, new Date('2027-03-28T06:45:00Z'))).toBe(false)
   })
+
+  it('keeps the window on the clock on the day it changes back to winter time', () => {
+    // 31 October 2027: Paris moves back to UTC+1 at 3 am, so 8:30 UTC is 9:30, not 10:30.
+    expect(reminderDue(fresh, new Date('2027-10-31T07:45:00Z'))).toBe(false)
+    expect(reminderDue(fresh, new Date('2027-10-31T08:30:00Z'))).toBe(false)
+    expect(reminderDue(fresh, new Date('2027-10-31T09:30:00Z'))).toBe(true)
+    expect(reminderDue(fresh, new Date('2027-10-31T20:00:00Z'))).toBe(false)
+  })
+
+  it('handles a time zone with a half-hour offset', () => {
+    const kolkata = { timezone: 'Asia/Kolkata' }
+    // 3:29 UTC is 8:59 in India, 5:00 UTC is 10:30.
+    expect(reminderDue(row(kolkata), new Date('2027-01-04T03:29:00Z'))).toBe(false)
+    expect(reminderDue(row(kolkata), new Date('2027-01-04T05:00:00Z'))).toBe(true)
+  })
+
+  it('reads the day in a time zone already on the next day', () => {
+    // 22:00 UTC on 4 January is 11 am on 5 January in Auckland.
+    const now = new Date('2027-01-04T22:00:00Z')
+    const auckland = { timezone: 'Pacific/Auckland', water_ml: 2000, water_goal_ml: 2000 }
+    expect(reminderDue(row({ ...auckland, water_day: '2027-01-05' }), now)).toBe(false)
+    expect(reminderDue(row({ ...auckland, water_day: '2027-01-04' }), now)).toBe(true)
+  })
+
+  it('stops when she lowers the goal below what she drank', () => {
+    const now = paris('15:00')
+    const drank = { water_day: '2027-01-04', water_ml: 1750, last_drink_at: minutesBefore(now, 200) }
+    expect(reminderDue(row({ ...drank, water_goal_ml: 2500 }), now)).toBe(true)
+    expect(reminderDue(row({ ...drank, water_goal_ml: 1500 }), now)).toBe(false)
+  })
+
+  it('starts again when she raises the goal after reaching it', () => {
+    const now = paris('15:00')
+    // 1.5 L drunk, goal raised to 2.5 L: 4 glasses in 6 hours, one every 90 minutes from the last glass.
+    const raised = { water_day: '2027-01-04', water_ml: 1500, water_goal_ml: 2500 }
+    expect(reminderDue(row({ ...raised, water_goal_ml: 1500, last_drink_at: minutesBefore(now, 100) }), now)).toBe(
+      false,
+    )
+    expect(reminderDue(row({ ...raised, last_drink_at: minutesBefore(now, 100) }), now)).toBe(true)
+    expect(reminderDue(row({ ...raised, last_drink_at: minutesBefore(now, 60) }), now)).toBe(false)
+  })
+
+  it('keeps one more glass to go for a goal that is not a whole number of glasses', () => {
+    const now = paris('15:00')
+    const almost = {
+      water_day: '2027-01-04',
+      water_ml: 1500,
+      water_goal_ml: 1600,
+      last_drink_at: minutesBefore(now, 150),
+    }
+    expect(reminderDue(row(almost), now)).toBe(true)
+  })
+
+  it('stays quiet all day once far above the goal, with the default goal too', () => {
+    const plenty = {
+      water_day: '2027-01-04',
+      water_ml: 20_000,
+      water_goal_ml: 2000,
+      last_drink_at: '2027-01-04T08:00:00Z',
+    }
+    for (const time of ['09:30', '12:00', '15:00', '20:45']) {
+      expect(reminderDue(row(plenty), paris(time))).toBe(false)
+      expect(reminderDue(row({ ...plenty, water_ml: 2000, water_goal_ml: null }), paris(time))).toBe(false)
+    }
+  })
+
+  it('does not send again right after a reminder, even late and far behind', () => {
+    const now = paris('20:30')
+    expect(reminderDue(row({ last_reminder_at: minutesBefore(now, 1) }), now)).toBe(false)
+    expect(reminderDue(row({ last_reminder_at: minutesBefore(now, 15) }), now)).toBe(false)
+  })
+
+  it("does not let yesterday evening's reminder delay the morning", () => {
+    const yesterdayEvening = { last_reminder_at: '2027-01-03T19:45:00.000Z' }
+    expect(reminderDue(row(yesterdayEvening), paris('10:30'))).toBe(true)
+  })
+
+  it('stays quiet from 9 pm and before 9 am even long after the last glass', () => {
+    const behind = { water_day: '2027-01-04', water_ml: 250, last_drink_at: '2027-01-04T07:00:00.000Z' }
+    expect(reminderDue(row(behind), paris('20:59'))).toBe(true)
+    expect(reminderDue(row(behind), paris('21:00'))).toBe(false)
+    expect(reminderDue(row(behind), paris('21:14'))).toBe(false)
+    expect(reminderDue(row(behind), paris('08:59'))).toBe(false)
+    expect(reminderDue(row(behind), paris('09:00'))).toBe(false)
+  })
+
+  it('spaces the reminders of a day without water between 45 minutes and 2 h 30', () => {
+    // Every cron run from 9 am to 9 pm, a few seconds late, noting each reminder as send-reminders does.
+    let subscription = row({})
+    const sentAt: Date[] = []
+    for (let quarter = 0; quarter <= 4 * 12; quarter++) {
+      const now = new Date(paris('09:00').getTime() + quarter * 15 * 60_000 + 7_000)
+      if (reminderDue(subscription, now)) {
+        sentAt.push(now)
+        subscription = { ...subscription, last_reminder_at: now.toISOString() }
+      }
+    }
+    expect(sentAt.length).toBeGreaterThan(5)
+    expect(sentAt[0].getTime()).toBeGreaterThan(paris('09:44').getTime())
+    expect(sentAt.at(-1)!.getTime()).toBeLessThan(paris('21:00').getTime())
+    for (let index = 1; index < sentAt.length; index++) {
+      const gapMinutes = (sentAt[index].getTime() - sentAt[index - 1].getTime()) / 60_000
+      expect(gapMinutes).toBeGreaterThanOrEqual(45)
+      expect(gapMinutes).toBeLessThanOrEqual(150)
+    }
+  })
 })
