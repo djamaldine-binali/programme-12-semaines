@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { expectedMl, formatCentilitres, formatLitres, glasses, suggestedSipMl } from './water'
+import { expectedMl, formatCentilitres, formatLitres, glasses, GOAL_OPTIONS_ML, suggestedSipMl } from './water'
 
 const at = (hours: number, minutes = 0) => new Date(2027, 0, 4, hours, minutes)
 
@@ -49,5 +49,18 @@ describe('glasses', () => {
   it('stops at the goal when she drinks more', () => {
     expect(glasses(3000, 2000).every(Boolean)).toBe(true)
     expect(glasses(3000, 2000)).toHaveLength(8)
+  })
+
+  it('fills the whole row exactly when each goal on offer is reached', () => {
+    for (const goal of GOAL_OPTIONS_ML) {
+      expect(glasses(goal, goal).every(Boolean)).toBe(true)
+      expect(glasses(goal - 1, goal).every(Boolean)).toBe(false)
+    }
+  })
+
+  it('leaves the glasses empty under a full glass, and draws none without a goal', () => {
+    expect(glasses(249, 2000).some(Boolean)).toBe(false)
+    expect(glasses(250, 2000).filter(Boolean)).toHaveLength(1)
+    expect(glasses(0, 0)).toEqual([])
   })
 })

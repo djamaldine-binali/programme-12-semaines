@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { activeTab, isSessionRoute, routeDepth, screenEnter } from './navigation'
+import { activeTab, isSessionRoute, routeDepth, screenEnter, tabs } from './navigation'
 
 describe('isSessionRoute', () => {
   it('covers the sessions and the water reminder', () => {
@@ -8,6 +8,19 @@ describe('isSessionRoute', () => {
     expect(isSessionRoute('/eau/rappel/250')).toBe(true)
     expect(isSessionRoute('/eau')).toBe(false)
     expect(isSessionRoute('/')).toBe(false)
+  })
+
+  it('needs a whole amount for the water reminder', () => {
+    expect(isSessionRoute('/eau/rappel/')).toBe(false)
+    expect(isSessionRoute('/eau/rappel/abc')).toBe(false)
+    expect(isSessionRoute('/eau/rappel/250/x')).toBe(false)
+  })
+
+  it('does not take a tab screen or an unknown session for a session', () => {
+    expect(isSessionRoute('/seance/C')).toBe(false)
+    expect(isSessionRoute('/routine')).toBe(false)
+    expect(isSessionRoute('/programme')).toBe(false)
+    expect(isSessionRoute('/moi')).toBe(false)
   })
 })
 
@@ -40,6 +53,19 @@ describe('screenEnter', () => {
     expect(screenEnter('/suivi', '/bilan')).toBe('fade')
   })
 
+  it('pushes the Me screens from Me and slides back to it', () => {
+    for (const child of ['/suivi', '/bilan', '/eau', '/reglages']) {
+      expect(screenEnter('/moi', child)).toBe('push')
+      expect(screenEnter(child, '/moi')).toBe('back')
+    }
+  })
+
+  it('pushes the screens Today links to', () => {
+    expect(screenEnter('/', '/eau')).toBe('push')
+    expect(screenEnter('/', '/bilan')).toBe('push')
+    expect(screenEnter('/', '/repas/recette/porridge')).toBe('push')
+  })
+
   it('raises a session as a sheet and fades out of it', () => {
     expect(screenEnter('/programme', '/seance/A')).toBe('sheet')
     expect(screenEnter('/', '/eau/rappel/250')).toBe('sheet')
@@ -60,5 +86,46 @@ describe('activeTab', () => {
 
   it('falls back on Today, like the screen does', () => {
     expect(activeTab('/conseils')).toBe('today')
+  })
+
+  it('puts the former Today and Tracking screens under Me', () => {
+    expect(activeTab('/moi')).toBe('me')
+    expect(activeTab('/suivi')).toBe('me')
+    expect(activeTab('/eau')).toBe('me')
+  })
+
+  it('does not match a route that only starts like a tab', () => {
+    expect(activeTab('/moisson')).toBe('today')
+    expect(activeTab('/programmes')).toBe('today')
+    expect(activeTab('/repasse')).toBe('today')
+  })
+})
+
+describe('tabs', () => {
+  it('has the four tabs in order, with Me in place of the tips', () => {
+    expect(tabs.map((tab) => [tab.label, tab.paths[0]])).toEqual([
+      ["Aujourd'hui", '/'],
+      ['Séances', '/programme'],
+      ['Cuisine', '/repas'],
+      ['Moi', '/moi'],
+    ])
+    expect(tabs.flatMap((tab) => tab.paths)).not.toContain('/conseils')
+  })
+
+  it('gives each screen a single tab', () => {
+    const paths = tabs.flatMap((tab) => tab.paths)
+    expect(new Set(paths).size).toBe(paths.length)
+  })
+
+  it('opens every tab at depth 0 and its other screens deeper, outside the sessions', () => {
+    for (const tab of tabs) {
+      const [target, ...children] = tab.paths
+      expect(routeDepth(target)).toBe(0)
+      expect(activeTab(target)).toBe(tab.id)
+      for (const child of children) {
+        expect(routeDepth(child)).toBeGreaterThan(0)
+        expect(isSessionRoute(child)).toBe(false)
+      }
+    }
   })
 })

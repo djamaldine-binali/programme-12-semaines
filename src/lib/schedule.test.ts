@@ -168,4 +168,10 @@ describe('weeksReached', () => {
     expect(weeksReached(dayOf(5, 6))).toBe(5)
     expect(weeksReached(programDay(START, addDays(START, 7 * 12 + 2)))).toBe(12)
   })
+
+  it('turns at the edges of the program', () => {
+    expect(weeksReached(programDay(START, addDays(START, -1)))).toBe(0)
+    expect(weeksReached(dayOf(12, 6))).toBe(12)
+    expect(weeksReached(programDay(START, addDays(START, 7 * 12)))).toBe(12)
+  })
 })
