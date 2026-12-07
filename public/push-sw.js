@@ -37,12 +37,16 @@ function litres(ml) {
   return `${(Math.round(ml / 10) / 100).toLocaleString('fr-FR')} L`
 }
 
-async function waterToday(now) {
+async function readDay(day) {
   const [intakes, goal] = await Promise.all([
-    run('water', 'readonly', (store) => store.index('day').getAll(dayKey(now))),
+    run('water', 'readonly', (store) => store.index('day').getAll(day)),
     run('settings', 'readonly', (store) => store.get('waterGoalMl')),
   ])
-  const goalMl = typeof goal === 'number' ? goal : DEFAULT_GOAL_ML
+  return { intakes, goalMl: typeof goal === 'number' ? goal : DEFAULT_GOAL_ML }
+}
+
+async function waterToday(now) {
+  const { intakes, goalMl } = await readDay(dayKey(now))
   const totalMl = intakes.reduce((total, intake) => total + intake.ml, 0)
   const hours = now.getHours() + now.getMinutes() / 60
   const share = Math.min(1, Math.max(0, (hours - 8) / 13))
@@ -50,6 +54,32 @@ async function waterToday(now) {
   const missing = expected - totalMl
   const sip = missing > 0 ? Math.min(BOTTLE_ML, Math.max(GLASS_ML, Math.ceil(missing / 50) * 50)) : GLASS_ML
   return { goalMl, totalMl, expected, behind: missing > 0, sip }
+}
+
+// Same status as waterStatus() in src/lib/water.ts, sent the same way as sendWaterStatus() in src/lib/push.ts.
+async function sendWaterStatus() {
+  const [subscription, functionsUrl] = await Promise.all([
+    self.registration.pushManager.getSubscription(),
+    run('settings', 'readonly', (store) => store.get('functionsUrl')),
+  ])
+  if (!subscription || typeof functionsUrl !== 'string') return
+  const day = dayKey(new Date())
+  const { intakes, goalMl } = await readDay(day)
+  const lastDrinkAt = intakes.reduce(
+    (latest, intake) => (latest === null || intake.at > latest ? intake.at : latest),
+    null,
+  )
+  await fetch(`${functionsUrl}/water-status`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      endpoint: subscription.endpoint,
+      day,
+      totalMl: intakes.reduce((total, intake) => total + intake.ml, 0),
+      goalMl,
+      lastDrinkAt,
+    }),
+  })
 }
 
 self.addEventListener('push', (event) => {
@@ -85,6 +115,7 @@ self.addEventListener('notificationclick', (event) => {
         const channel = new BroadcastChannel('amelia-water')
         channel.postMessage('changed')
         channel.close()
+        await sendWaterStatus()
         return
       }
       // iPhone has no buttons: open the reminder screen of the app.

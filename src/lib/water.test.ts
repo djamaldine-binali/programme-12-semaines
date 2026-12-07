@@ -7,6 +7,7 @@ import {
   GOAL_OPTIONS_ML,
   newlyFilledGlasses,
   suggestedSipMl,
+  waterStatus,
 } from './water'
 
 const at = (hours: number, minutes = 0) => new Date(2027, 0, 4, hours, minutes)
@@ -87,5 +88,30 @@ describe('newlyFilledGlasses', () => {
   it('fills nothing past the goal or when she undoes a glass', () => {
     expect(newlyFilledGlasses(2000, 2250, 2000)).toEqual([])
     expect(newlyFilledGlasses(1000, 750, 2000)).toEqual([])
+  })
+})
+
+describe('waterStatus', () => {
+  it('sends the day, the total, the goal and the time of the latest glass', () => {
+    const intakes = [
+      { ml: 250, at: '2027-01-04T09:10:00.000Z' },
+      { ml: 500, at: '2027-01-04T13:40:00.000Z' },
+      { ml: 250, at: '2027-01-04T11:05:00.000Z' },
+    ]
+    expect(waterStatus('2027-01-04', intakes, 2000)).toEqual({
+      day: '2027-01-04',
+      totalMl: 1000,
+      goalMl: 2000,
+      lastDrinkAt: '2027-01-04T13:40:00.000Z',
+    })
+  })
+
+  it('has no latest glass on a day without water', () => {
+    expect(waterStatus('2027-01-04', [], 1500)).toEqual({
+      day: '2027-01-04',
+      totalMl: 0,
+      goalMl: 1500,
+      lastDrinkAt: null,
+    })
   })
 })

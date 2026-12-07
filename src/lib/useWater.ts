@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from 'react'
+import { sendWaterStatus } from './push'
 import type { DayKey } from './schedule'
 import {
   addIntake,
@@ -48,11 +49,11 @@ export function useWater(day: DayKey): WaterDay {
     totalMl: intakes.reduce((total, intake) => total + intake.ml, 0),
     goalMl: goalMl ?? 0,
     ready: goalMl !== null,
-    drink: (ml) => void addIntake(day, ml),
+    drink: (ml) => void addIntake(day, ml).then(sendWaterStatus),
     undoLast: () => {
       const last = intakes.at(-1)
-      if (last?.id !== undefined) void removeIntake(last.id)
+      if (last?.id !== undefined) void removeIntake(last.id).then(sendWaterStatus)
     },
-    setGoal: (ml) => void saveGoalMl(ml),
+    setGoal: (ml) => void saveGoalMl(ml).then(sendWaterStatus),
   }
 }

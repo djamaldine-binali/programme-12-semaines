@@ -1,3 +1,7 @@
+import { toDayKey } from './schedule'
+import { waterStatus } from './water'
+import { intakesOf, readGoalMl, saveFunctionsUrl } from './waterStore'
+
 // Water reminders and cycle days go through small Supabase functions; these two public values point the app at them.
 export const FUNCTIONS_URL = import.meta.env.VITE_PUSH_FUNCTIONS_URL as string | undefined
 const VAPID_PUBLIC_KEY = import.meta.env.VITE_VAPID_PUBLIC_KEY as string | undefined
@@ -51,6 +55,17 @@ export async function enableReminders(): Promise<void> {
     timezone: Intl.DateTimeFormat().resolvedOptions().timeZone,
     hours: REMINDER_HOURS,
   })
+  await sendWaterStatus()
+}
+
+/** Tells the server what she drank today, so it reminds her only when she falls behind. */
+export async function sendWaterStatus(): Promise<void> {
+  const subscription = await currentSubscription()
+  if (!subscription) return
+  const day = toDayKey(new Date())
+  const [intakes, goalMl] = await Promise.all([intakesOf(day), readGoalMl()])
+  await saveFunctionsUrl(FUNCTIONS_URL!)
+  await post('water-status', { endpoint: subscription.endpoint, ...waterStatus(day, intakes, goalMl) })
 }
 
 export async function disableReminders(): Promise<void> {

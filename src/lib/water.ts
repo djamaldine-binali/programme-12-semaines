@@ -1,4 +1,5 @@
 import { formatNumber } from './format'
+import type { DayKey } from './schedule'
 
 export const GLASS_ML = 250
 export const BOTTLE_ML = 500
@@ -35,6 +36,22 @@ export function newlyFilledGlasses(previousMl: number, totalMl: number, goalMl: 
   const before = glasses(previousMl, goalMl)
   const after = glasses(totalMl, goalMl)
   return after.flatMap((full, index) => (full && !before[index] ? [index] : []))
+}
+
+/** What the reminders server knows about the day's water, and nothing more. public/push-sw.js builds the same. */
+export interface WaterStatus {
+  day: DayKey
+  totalMl: number
+  goalMl: number
+  lastDrinkAt: string | null
+}
+
+export function waterStatus(day: DayKey, intakes: { ml: number; at: string }[], goalMl: number): WaterStatus {
+  const lastDrinkAt = intakes.reduce<string | null>(
+    (latest, intake) => (latest === null || intake.at > latest ? intake.at : latest),
+    null,
+  )
+  return { day, totalMl: intakes.reduce((total, intake) => total + intake.ml, 0), goalMl, lastDrinkAt }
 }
 
 /** 1250 → "1,25 L" */
