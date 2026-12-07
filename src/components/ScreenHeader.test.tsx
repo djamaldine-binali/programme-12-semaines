@@ -5,6 +5,7 @@ import { activeTab } from '../lib/navigation'
 import { defaultState } from '../lib/storage'
 import { ExerciseSheet } from '../screens/ExerciseSheet'
 import { Library } from '../screens/Library'
+import { Recipe } from '../screens/Recipe'
 import { Pantry, Shopping } from '../screens/Shopping'
 import { AppStateContext } from '../state/appStateContext'
 import { BackButton, ScreenHeader } from './ScreenHeader'
@@ -28,9 +29,9 @@ describe('BackButton', () => {
     expect(markup).toMatch(/<svg [^>]*aria-hidden="true"/)
   })
 
-  it('becomes a button that does not submit when it goes back in history', () => {
-    const markup = renderToStaticMarkup(<BackButton back={{ label: 'Cuisine', onClick: () => {} }} />)
-    expect(markup).toMatch(/^<button type="button" [^>]*aria-label="Retour à Cuisine">/)
+  it('becomes a button that does not submit, with a neutral name, when it goes back in history', () => {
+    const markup = renderToStaticMarkup(<BackButton back={{ onClick: () => {} }} />)
+    expect(markup).toMatch(/^<button type="button" [^>]*aria-label="Retour">/)
   })
 })
 
@@ -45,8 +46,6 @@ describe('ScreenHeader', () => {
 describe('child screens', () => {
   const childScreens: { route: string; screen: ReactNode }[] = [
     { route: '/bibliotheque', screen: <Library /> },
-    { route: '/bibliotheque/squat_chaise', screen: <ExerciseSheet id="squat_chaise" /> },
-    { route: '/bibliotheque/inconnu', screen: <ExerciseSheet id="inconnu" /> },
     { route: '/repas/courses', screen: <Shopping /> },
     { route: '/repas/placard', screen: <Pantry /> },
   ]
@@ -62,6 +61,20 @@ describe('child screens', () => {
   it('name the back button in proper French', () => {
     for (const { route, screen } of childScreens) {
       expect(backLink(render(screen)).label, route).not.toMatch(/ à (le|les) /i)
+    }
+  })
+})
+
+describe('screens opened from more than one place', () => {
+  it('go back in history, without naming a parent they may not come from', () => {
+    for (const screen of [
+      <ExerciseSheet id="squat_chaise" />,
+      <ExerciseSheet id="inconnu" />,
+      <Recipe id="inconnu" />,
+    ]) {
+      const markup = render(screen)
+      expect(markup).toMatch(/<button type="button" [^>]*aria-label="Retour">/)
+      expect(markup).not.toContain('Retour à')
     }
   })
 })
