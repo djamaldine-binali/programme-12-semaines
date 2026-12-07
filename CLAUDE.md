@@ -8,7 +8,7 @@ PWA perso (Vite, React, TypeScript) qui guide un programme sportif de 12 semaine
 ## Règles du projet
 - `src/data/program.json` fait foi : ne le modifier que sur demande explicite. Doses adaptées à une vraie débutante le 2026-11-23 (voir `docs/decisions/`). Signaler les incohérences.
 - Jamais de poids, IMC, mensurations, calories ni photos (voir `meta.never_show`).
-- Pas de backend : tout passe par `src/lib/storage.ts` (une clé localStorage versionnée).
+- Pas de backend pour la progression : tout passe par `src/lib/storage.ts` (une clé localStorage versionnée). Seuls les rappels d'eau et les dates de règles passent par Supabase (`supabase/`, voir `docs/decisions/`).
 - Interface en français, tutoiement ; code, noms et commits en anglais.
 - Dates : toujours des `DayKey` (`AAAA-MM-JJ`) et les fonctions de `schedule.ts`, jamais de calcul en millisecondes (changement d'heure).
 - Minuteurs : basés sur des horodatages (`Date.now()`), jamais sur un compteur incrémenté.

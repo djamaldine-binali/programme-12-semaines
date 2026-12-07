@@ -1,6 +1,7 @@
 import { useEffect, useRef, type ReactNode } from 'react'
 import { BrandBar } from './components/BrandBar'
 import { TabBar } from './components/TabBar'
+import { useCycleBackgroundSync } from './lib/cycleSync'
 import { useRoute } from './lib/router'
 import { CheckIn } from './screens/CheckIn'
 import { History } from './screens/History'
@@ -79,6 +80,7 @@ function screenFor(route: string): ReactNode {
 
 export function App() {
   const route = useRoute()
+  useCycleBackgroundSync()
 
   // Each new screen announces itself: focus its title, like a page load would.
   // Not on the first load, where the browser already starts at the top of the page.

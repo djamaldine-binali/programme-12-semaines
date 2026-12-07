@@ -48,6 +48,18 @@ describe('parseState', () => {
     expect(parseState(JSON.stringify({ version: 1, log: [] }))?.checkIns).toEqual([])
   })
 
+  it('keeps valid cycle days and reads older files without any', () => {
+    const parsed = parseState(
+      JSON.stringify({
+        version: 1,
+        log: [],
+        cycle: { healthDays: ['2026-11-30', '2026-02-30', 12], manualStarts: ['2026-12-28'], syncedAt: 'x' },
+      }),
+    )
+    expect(parsed?.cycle).toEqual({ healthDays: ['2026-11-30'], manualStarts: ['2026-12-28'], syncedAt: 'x' })
+    expect(parseState(JSON.stringify({ version: 1, log: [] }))?.cycle).toEqual(defaultState.cycle)
+  })
+
   it('rejects impossible dates and a start date that is not a Monday', () => {
     const parsed = parseState(
       JSON.stringify({

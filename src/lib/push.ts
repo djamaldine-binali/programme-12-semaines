@@ -1,5 +1,5 @@
-// Water reminders are sent by a small Supabase function; these two public values point the app at it.
-const FUNCTIONS_URL = import.meta.env.VITE_PUSH_FUNCTIONS_URL as string | undefined
+// Water reminders and cycle days go through small Supabase functions; these two public values point the app at them.
+export const FUNCTIONS_URL = import.meta.env.VITE_PUSH_FUNCTIONS_URL as string | undefined
 const VAPID_PUBLIC_KEY = import.meta.env.VITE_VAPID_PUBLIC_KEY as string | undefined
 
 export const REMINDER_HOURS = [10, 12, 14, 16, 18, 20]

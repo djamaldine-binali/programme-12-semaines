@@ -1,6 +1,6 @@
 # Amélia
 
-Application web (PWA) qui guide un programme sportif de 12 semaines à la maison : séances de renfo A et B, course du mardi, fractionné du samedi, routines de posture et d'étirements, conseils, repas de la semaine et liste de courses. Tout reste sur le téléphone : pas de compte, pas de serveur.
+Application web (PWA) qui guide un programme sportif de 12 semaines à la maison : séances de renfo A et B, course du mardi, fractionné du samedi, routines de posture et d'étirements, conseils, repas de la semaine et liste de courses. La progression reste sur le téléphone, sans compte. Seuls les rappels d'eau et les dates de règles passent par un petit serveur Supabase.
 
 Le contenu du programme est dans `src/data/program.json` et fait foi. Le brief complet est dans `docs/brief.md`.
 
@@ -69,3 +69,7 @@ La progression (date de début, séances faites, ressenti, réglages) est enregi
 ## Rappels d'eau (Supabase)
 
 Les rappels passent par un projet Supabase (`supabase/`). Sans les variables `VITE_PUSH_FUNCTIONS_URL` et `VITE_VAPID_PUBLIC_KEY` (voir `.env.example`), l'app marche sans rappels. Mise en place : `docs/decisions/2026-11-24-rappels-eau.md`.
+
+## Dates de règles (Apple Santé)
+
+Un raccourci iOS lit les jours de règles dans Apple Santé et les envoie au même projet Supabase (fonction `cycle-save`), l'app les relit (fonction `cycle-days`). Les deux demandent le code `CYCLE_TOKEN`, secret des fonctions, que l'on colle aussi dans Réglages, Cycle. Mise en place et raccourci : `docs/decisions/2026-12-07-cycle-sante.md`.

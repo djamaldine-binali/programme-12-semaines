@@ -2,6 +2,7 @@ import { ChevronLeft } from 'lucide-react'
 import { useState, type ChangeEvent } from 'react'
 import buttons from '../components/buttons.module.css'
 import { ConfirmDialog } from '../components/ConfirmDialog'
+import { CycleSettings } from '../components/CycleSettings'
 import { StartDateField } from '../components/StartDateField'
 import { navigate } from '../lib/router'
 import { isDayKey, mondayOf } from '../lib/schedule'
@@ -158,6 +159,8 @@ export function Settings() {
           </button>
         </section>
       )}
+
+      <CycleSettings />
 
       <section className={`card ${styles.section}`} aria-labelledby="data-title">
         <h2 id="data-title">Ta progression</h2>
