@@ -5,7 +5,7 @@ import { navigate } from '../lib/router'
 import { useFocusOnMount } from '../lib/useFocusOnMount'
 import { withFeeling, type Feeling } from '../lib/storage'
 import { useAppState } from '../state/appStateContext'
-import buttons from './buttons.module.css'
+import cocon from './cocon.module.css'
 import styles from './FinishPanel.module.css'
 
 const feelings: { value: Feeling; label: string }[] = [
@@ -64,7 +64,7 @@ export function FinishPanel({ title, finishedAt, offerStretch, children }: Finis
             <p>{program.rules.stretch_after}</p>
             <button
               type="button"
-              className={`${buttons.button} ${buttons.recup} ${buttons.block}`}
+              className={`${cocon.button} ${cocon.primary} ${cocon.block}`}
               onClick={() => navigate('/routine/etirements', { replace: true })}
             >
               Enchaîner les étirements
@@ -73,7 +73,7 @@ export function FinishPanel({ title, finishedAt, offerStretch, children }: Finis
         )}
         <button
           type="button"
-          className={`${buttons.button} ${buttons.secondary} ${buttons.block}`}
+          className={`${cocon.button} ${cocon.block}`}
           onClick={() => navigate('/', { replace: true })}
         >
           Retour à l'accueil

@@ -1,4 +1,4 @@
-import buttons from '../components/buttons.module.css'
+import cocon from '../components/cocon.module.css'
 import { CheckInCard } from '../components/CheckInCard'
 import { OtterMark } from '../components/OtterMark'
 import { Check } from 'lucide-react'
@@ -29,7 +29,7 @@ export function History() {
         <div className={`card ${styles.empty}`}>
           <OtterMark size={96} />
           <p>Rien pour l'instant. Chaque séance terminée apparaîtra ici, avec ton ressenti.</p>
-          <a href="#/" className={`${buttons.button} ${buttons.primary}`}>
+          <a href="#/" className={`${cocon.button} ${cocon.primary}`}>
             Voir la séance du jour
           </a>
         </div>

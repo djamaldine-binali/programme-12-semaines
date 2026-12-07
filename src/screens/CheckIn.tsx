@@ -1,6 +1,6 @@
 import { ChevronLeft } from 'lucide-react'
 import { useState } from 'react'
-import buttons from '../components/buttons.module.css'
+import cocon from '../components/cocon.module.css'
 import { checkInQuestions, type CheckInField } from '../lib/checkIn'
 import { navigate } from '../lib/router'
 import { sessionContext } from '../lib/schedule'
@@ -50,7 +50,7 @@ export function CheckIn() {
       </div>
       <button
         type="button"
-        className={`${buttons.button} ${buttons.primary} ${buttons.block}`}
+        className={`${cocon.button} ${cocon.primary} ${cocon.block}`}
         disabled={!complete}
         onClick={save}
       >

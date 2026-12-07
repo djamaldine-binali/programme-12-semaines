@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import buttons from '../components/buttons.module.css'
+import cocon from '../components/cocon.module.css'
 import { Diagram } from '../components/Diagram'
 import { GuidedSession } from '../components/GuidedSession'
 import styles from '../components/GuidedSession.module.css'
@@ -24,7 +24,6 @@ export function Intervals() {
       finishedTitle="Fractionné terminé"
       kind="fractionne"
       phases={intervalPhases(intervals)}
-      startTone="course"
       offerStretch
       duringRun={intervals.mode === 'maison' && <DemoExercise id={intervals.demo_exercise} />}
       intro={
@@ -34,7 +33,7 @@ export function Intervals() {
             <div className={styles.safety}>
               <strong>Semaine allégée</strong>
               Cette semaine, une marche de {LONG_WALK_S / 60} min remplace le fractionné.
-              <a href="#/marche" className={`${buttons.button} ${buttons.recup} ${buttons.block}`}>
+              <a href="#/marche" className={`${cocon.button} ${cocon.block}`}>
                 Faire la marche
               </a>
             </div>

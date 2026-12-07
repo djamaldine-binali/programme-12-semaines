@@ -22,21 +22,23 @@ function isActive(tab: Tab, route: string): boolean {
 export function TabBar({ route }: { route: string }) {
   return (
     <nav className={styles.bar} aria-label="Navigation principale">
-      {tabs.map((tab) => {
-        const Icon = tab.icon
-        const active = isActive(tab, route)
-        return (
-          <a
-            key={tab.label}
-            href={`#${tab.paths[0]}`}
-            className={styles.tab}
-            aria-current={active ? 'page' : undefined}
-          >
-            <Icon size={24} strokeWidth={active ? 2.4 : 1.8} aria-hidden="true" />
-            <span>{tab.label}</span>
-          </a>
-        )
-      })}
+      <div className={styles.tabs}>
+        {tabs.map((tab) => {
+          const Icon = tab.icon
+          const active = isActive(tab, route)
+          return (
+            <a
+              key={tab.label}
+              href={`#${tab.paths[0]}`}
+              className={styles.tab}
+              aria-current={active ? 'page' : undefined}
+            >
+              <Icon size={24} strokeWidth={active ? 2.4 : 1.8} aria-hidden="true" />
+              <span>{tab.label}</span>
+            </a>
+          )
+        })}
+      </div>
     </nav>
   )
 }

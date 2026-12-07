@@ -1,5 +1,5 @@
 import type { SequenceTimer } from '../lib/useSequenceTimer'
-import buttons from './buttons.module.css'
+import cocon from './cocon.module.css'
 import styles from './timerLayout.module.css'
 
 export function TimerControls({ timer, skipLabel }: { timer: SequenceTimer; skipLabel: string }) {
@@ -7,12 +7,12 @@ export function TimerControls({ timer, skipLabel }: { timer: SequenceTimer; skip
     <div className={styles.controls}>
       <button
         type="button"
-        className={`${buttons.button} ${buttons.secondary}`}
+        className={cocon.button}
         onClick={timer.running ? timer.pause : timer.resume}
       >
         {timer.running ? 'Pause' : 'Reprendre'}
       </button>
-      <button type="button" className={`${buttons.button} ${buttons.recup}`} onClick={timer.skipPhase}>
+      <button type="button" className={cocon.button} onClick={timer.skipPhase}>
         {skipLabel}
       </button>
     </div>

@@ -1,6 +1,6 @@
 import { ChevronLeft } from 'lucide-react'
 import { useState, type ChangeEvent } from 'react'
-import buttons from '../components/buttons.module.css'
+import cocon from '../components/cocon.module.css'
 import { ConfirmDialog } from '../components/ConfirmDialog'
 import { CycleSettings } from '../components/CycleSettings'
 import { StartDateField } from '../components/StartDateField'
@@ -50,7 +50,7 @@ function StartDateSection() {
       <StartDateField value={startDate} onChange={setStartDate} />
       <button
         type="button"
-        className={`${buttons.button} ${buttons.secondary}`}
+        className={cocon.button}
         disabled={!isDayKey(startDate) || mondayOf(startDate) === state.startDate}
         onClick={() => update((previous) => ({ ...previous, startDate: mondayOf(startDate) }))}
       >
@@ -125,7 +125,7 @@ export function Settings() {
         )}
         <button
           type="button"
-          className={`${buttons.button} ${buttons.secondary}`}
+          className={cocon.button}
           onClick={() => {
             unlockAudio()
             playCue('done', settings)
@@ -154,7 +154,7 @@ export function Settings() {
           </p>
           <button
             type="button"
-            className={`${buttons.button} ${buttons.secondary}`}
+            className={cocon.button}
             onClick={() => update((previous) => ({ ...previous, runShift: 0 }))}
           >
             Remettre la course au calendrier
@@ -171,12 +171,12 @@ export function Settings() {
         </p>
         <button
           type="button"
-          className={`${buttons.button} ${buttons.secondary}`}
+          className={cocon.button}
           onClick={() => downloadProgress(state, today)}
         >
           Exporter (fichier .json)
         </button>
-        <label className={`${buttons.button} ${buttons.secondary} ${styles.fileButton}`}>
+        <label className={`${cocon.button} ${styles.fileButton}`}>
           Importer un fichier
           <input type="file" accept="application/json,.json" onChange={readImport} className="visually-hidden" />
         </label>
@@ -185,7 +185,7 @@ export function Settings() {
             {importError}
           </p>
         )}
-        <button type="button" className={`${buttons.button} ${buttons.secondary}`} onClick={() => setAskingReset(true)}>
+        <button type="button" className={cocon.button} onClick={() => setAskingReset(true)}>
           Tout remettre à zéro
         </button>
       </section>

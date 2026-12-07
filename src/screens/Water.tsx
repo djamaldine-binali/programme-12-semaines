@@ -1,6 +1,6 @@
 import { BellOff, BellRing, ChevronLeft } from 'lucide-react'
 import { useEffect, useState } from 'react'
-import buttons from '../components/buttons.module.css'
+import cocon from '../components/cocon.module.css'
 import { WaterTracker } from '../components/WaterTracker'
 import { currentSubscription, disableReminders, enableReminders, pushSupport, REMINDER_HOURS } from '../lib/push'
 import { useNow } from '../lib/useNow'
@@ -54,7 +54,7 @@ function Reminders() {
       {support === 'ready' && subscribed !== null && (
         <button
           type="button"
-          className={`${buttons.button} ${subscribed ? buttons.secondary : buttons.primary}`}
+          className={subscribed ? cocon.button : `${cocon.button} ${cocon.primary}`}
           disabled={busy}
           onClick={() => void toggle()}
         >

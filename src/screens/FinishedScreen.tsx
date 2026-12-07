@@ -1,4 +1,4 @@
-import buttons from '../components/buttons.module.css'
+import cocon from '../components/cocon.module.css'
 import { describeRun } from '../lib/activities'
 import { elapsedWeek, TOTAL_WEEKS, type DayKey } from '../lib/schedule'
 import { useAppState } from '../state/appStateContext'
@@ -33,7 +33,7 @@ export function FinishedScreen({ startDate, today }: { startDate: DayKey; today:
             Tu as refait certaines étapes de course. Cette semaine, ta course du mardi est celle de la semaine {runStep}
             &nbsp;: {describeRun(runStep)}.
           </p>
-          <a href="#/course" className={`${buttons.button} ${buttons.course} ${buttons.block}`}>
+          <a href="#/course" className={`${cocon.button} ${cocon.primary} ${cocon.block}`}>
             Faire la course
           </a>
         </div>

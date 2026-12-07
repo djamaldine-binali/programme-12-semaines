@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import buttons from '../components/buttons.module.css'
+import cocon from '../components/cocon.module.css'
 import { FinishPanel } from '../components/FinishPanel'
 import guided from '../components/GuidedSession.module.css'
 import { HoldTimer } from '../components/HoldTimer'
@@ -96,7 +96,7 @@ export function Routine({ kind }: { kind: 'posture' | 'etirements' }) {
         <div className={layout.actions}>
           <button
             type="button"
-            className={`${buttons.button} ${buttons.recup} ${buttons.block}`}
+            className={`${cocon.button} ${cocon.primary} ${cocon.block}`}
             onClick={() => {
               unlockAudio()
               setStage('step')

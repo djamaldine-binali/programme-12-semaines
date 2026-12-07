@@ -1,6 +1,6 @@
 import { Check, ChevronRight, Footprints } from 'lucide-react'
 import { CheckInCard } from '../components/CheckInCard'
-import buttons from '../components/buttons.module.css'
+import cocon from '../components/cocon.module.css'
 import { WeekList } from '../components/WeekList'
 import { OtterMark } from '../components/OtterMark'
 import { WaterTracker } from '../components/WaterTracker'
@@ -75,7 +75,7 @@ export function TodayPlan({ startDate, day, today }: TodayPlanProps) {
             <Check size={22} aria-hidden="true" /> C'est fait pour aujourd'hui, bravo.
           </p>
         ) : (
-          <a href={`#${info.path}`} className={`${buttons.button} ${buttons.primary} ${buttons.block}`}>
+          <a href={`#${info.path}`} className={`${cocon.button} ${cocon.primary} ${cocon.block}`}>
             {isPostureOrRest ? 'Faire la routine posture' : 'Démarrer'}
           </a>
         )}

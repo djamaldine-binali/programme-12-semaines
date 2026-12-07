@@ -1,23 +1,50 @@
-.dialog {
-  width: min(100% - 32px, 26rem);
-  padding: 24px;
+@keyframes sheet-up {
+  from {
+    transform: translateY(48px);
+  }
+}
+
+.dialog:modal {
+  width: 100%;
+  max-width: 100%;
+  margin: auto 0 0;
+  padding: 24px var(--gutter) calc(env(safe-area-inset-bottom) + 20px);
   border: 0;
-  border-radius: var(--radius);
-  background: var(--bg);
+  border-radius: var(--radius-sheet) var(--radius-sheet) 0 0;
+  background: var(--surface);
   color: var(--ink);
+  box-shadow: var(--shadow-dialog);
+  overscroll-behavior: contain;
 }
 
 .dialog::backdrop {
-  background: rgb(29 26 24 / 0.55);
+  overflow: hidden;
+  background: rgb(22 17 31 / 45%);
+  overscroll-behavior: contain;
+}
+
+@media (width >= 600px) {
+  .dialog:modal {
+    max-width: 26rem;
+    margin: auto;
+    border-radius: var(--radius-sheet);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .dialog[open] {
+    animation: sheet-up var(--duration-sheet) var(--ease-out);
+  }
 }
 
 .dialog p {
   margin-top: 8px;
+  color: var(--ink-soft);
 }
 
 .actions {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
   margin-top: 24px;
 }

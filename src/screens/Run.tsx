@@ -24,7 +24,6 @@ export function Run() {
       finishedTitle="Course terminée"
       kind="course"
       phases={phases}
-      startTone="course"
       markMessage={
         run.run_s_max
           ? `${run.run_s / 60} min\u00a0: objectif atteint. Continue jusqu'à ${run.run_s_max / 60} si tu te sens bien.`

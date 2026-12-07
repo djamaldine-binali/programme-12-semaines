@@ -1,4 +1,4 @@
-import buttons from '../components/buttons.module.css'
+import cocon from '../components/cocon.module.css'
 import { program } from '../data/program'
 import { formatLongDate } from '../lib/format'
 import type { DayKey } from '../lib/schedule'
@@ -32,7 +32,7 @@ export function WaitingScreen({ startDate, daysUntilStart }: WaitingScreenProps)
         </ul>
       </div>
 
-      <a href="#/programme" className={`${buttons.button} ${buttons.secondary} ${buttons.block}`}>
+      <a href="#/programme" className={`${cocon.button} ${cocon.block}`}>
         Voir le programme
       </a>
     </div>

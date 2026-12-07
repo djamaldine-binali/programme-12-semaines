@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import buttons from '../components/buttons.module.css'
+import cocon from '../components/cocon.module.css'
 import styles from '../components/GuidedSession.module.css'
 import { elapsedWeek } from '../lib/schedule'
 import { useToday } from '../lib/useToday'
@@ -37,7 +37,7 @@ export function RunAdjustment({ finishedAt }: { finishedAt: string }) {
           <p>Cette étape t'a paru dure. Tu veux la refaire la semaine prochaine avant d'avancer&nbsp;?</p>
           <button
             type="button"
-            className={`${buttons.button} ${buttons.course} ${buttons.block}`}
+            className={`${cocon.button} ${cocon.block}`}
             onClick={() => choose('repeat')}
           >
             Refaire cette étape
@@ -48,7 +48,7 @@ export function RunAdjustment({ finishedAt }: { finishedAt: string }) {
         <p className={styles.muted}>Douleur aux tibias ou aux genoux&nbsp;?</p>
         <button
           type="button"
-          className={`${buttons.button} ${buttons.secondary} ${buttons.block}`}
+          className={`${cocon.button} ${cocon.block}`}
           onClick={() => choose('step-back')}
         >
           Revenir à l'étape d'avant

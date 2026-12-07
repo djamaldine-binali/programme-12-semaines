@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import buttons from '../components/buttons.module.css'
+import cocon from '../components/cocon.module.css'
 import { StartDateField } from '../components/StartDateField'
 import { program } from '../data/program'
 import { isDayKey, mondayOf, type DayKey } from '../lib/schedule'
@@ -31,7 +31,7 @@ export function StartDatePicker({ today }: { today: DayKey }) {
 
       <button
         type="button"
-        className={`${buttons.button} ${buttons.primary} ${buttons.block}`}
+        className={`${cocon.button} ${cocon.primary} ${cocon.block}`}
         disabled={!isDayKey(startDate)}
         onClick={() => update((state) => ({ ...state, startDate: mondayOf(startDate) }))}
       >

@@ -11,7 +11,6 @@ export function LongWalk() {
       finishedTitle="Marche terminée"
       kind="marche_longue"
       phases={walkPhases(LONG_WALK_S)}
-      startTone="recup"
       offerStretch={false}
       intro={
         <>

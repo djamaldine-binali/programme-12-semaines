@@ -4,7 +4,7 @@ import { unlockAudio } from '../lib/sound'
 import type { SessionKind } from '../lib/storage'
 import { useWakeLock } from '../lib/useWakeLock'
 import { useLogSession } from '../state/useLogSession'
-import buttons from './buttons.module.css'
+import cocon from './cocon.module.css'
 import { FinishPanel } from './FinishPanel'
 import { GuidedRunner } from './GuidedRunner'
 import { SessionHeader } from './SessionHeader'
@@ -19,7 +19,6 @@ interface GuidedSessionProps {
   intro: ReactNode
   /** Shown under the timer while the session runs. */
   duringRun?: ReactNode
-  startTone: 'course' | 'recup'
   markMessage?: string
   offerStretch: boolean
   finishExtras?: (finishedAt: string) => ReactNode
@@ -59,7 +58,7 @@ export function GuidedSession(props: GuidedSessionProps) {
           <div className={layout.actions}>
             <button
               type="button"
-              className={`${buttons.button} ${buttons[props.startTone]} ${buttons.block}`}
+              className={`${cocon.button} ${cocon.primary} ${cocon.block}`}
               onClick={() => {
                 unlockAudio()
                 setStage('running')

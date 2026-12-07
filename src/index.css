@@ -170,11 +170,40 @@ button {
   white-space: nowrap;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    transition-duration: 0.01ms !important;
+@keyframes screen-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes screen-push {
+  from {
+    opacity: 0;
+    transform: translateX(48px);
+  }
+}
+
+@keyframes screen-back {
+  from {
+    opacity: 0;
+    transform: translateX(-48px);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-enter='fade'] {
+    animation: screen-fade var(--duration-fade) ease-out;
+  }
+
+  [data-enter='push'] {
+    animation: screen-push var(--duration-push) var(--ease-out);
+  }
+
+  [data-enter='back'] {
+    animation: screen-back var(--duration-push) var(--ease-out);
+  }
+
+  [data-enter='sheet'] {
+    animation: screen-fade var(--duration-sheet) var(--ease-out);
   }
 }

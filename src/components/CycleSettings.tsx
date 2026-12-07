@@ -4,7 +4,7 @@ import { cycleServerConfigured, readCycleToken, saveCycleToken, syncCycleDays } 
 import { formatLongDate } from '../lib/format'
 import { useToday } from '../lib/useToday'
 import { useAppState } from '../state/appStateContext'
-import buttons from './buttons.module.css'
+import cocon from './cocon.module.css'
 import styles from './CycleSettings.module.css'
 
 const sendTime = new Intl.DateTimeFormat('fr-FR', { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' })
@@ -87,7 +87,7 @@ export function CycleSettings() {
           <button
             ref={updateButton}
             type="button"
-            className={`${buttons.button} ${buttons.secondary}`}
+            className={cocon.button}
             disabled={syncing}
             onClick={() => sync(token)}
           >
@@ -110,7 +110,7 @@ export function CycleSettings() {
           />
           <button
             type="submit"
-            className={`${buttons.button} ${buttons.secondary}`}
+            className={cocon.button}
             disabled={syncing || !draft.trim()}
           >
             {syncing ? 'Vérification…' : 'Enregistrer le code'}
@@ -134,7 +134,7 @@ export function CycleSettings() {
       ) : (
         <button
           type="button"
-          className={`${buttons.button} ${buttons.secondary}`}
+          className={cocon.button}
           disabled={periodJustStarted(cycle, today)}
           onClick={() => setManualStart(true)}
         >

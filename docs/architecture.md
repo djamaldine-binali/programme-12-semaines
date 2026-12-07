@@ -7,7 +7,7 @@ Maquettes validées : toile « Amélia, maquettes du nouveau design », page « 
 Aucune nouvelle fonctionnalité : on réorganise et on restyle l'existant.
 
 1. [x] Système Cocon : fond lilas #F3F0F7 (30 %), feuilles blanches #FFFFFF (60 %), myrtille #4F3BD9 réservée à l'action principale de chaque écran (10 %), encre #221B33, texte secondaire #6E6680 ; Fraunces pour les titres, Instrument Sans pour le texte ; mode sombre conservé.
-2. Briques natives : feuille qui monte du bas, liste à filets bord à bord, bouton principal, contrôle segmenté, barre d'onglets pleine, transitions d'écran (poussée à droite, feuille vers le haut), retour au toucher, `prefers-reduced-motion` respecté.
+2. [x] Briques natives : feuille qui monte du bas, liste à filets bord à bord, bouton principal, contrôle segmenté, barre d'onglets pleine, transitions d'écran (poussée à droite, feuille vers le haut), retour au toucher, `prefers-reduced-motion` respecté.
 3. Navigation à 4 onglets, une seule place par contenu : Aujourd'hui, Séances, Cuisine, Moi. L'onglet Conseils disparaît : chaque conseil va dans l'écran où il sert.
 4. Aujourd'hui : séance du jour (un seul bouton), eau, repas du jour, une ligne sur le cycle quand une phase est connue. Plus de liste de la semaine ni d'« autre séance ».
 5. Séances : la semaine (toucher un jour ouvre sa séance), le chemin des 12 semaines, la bibliothèque d'exercices.
