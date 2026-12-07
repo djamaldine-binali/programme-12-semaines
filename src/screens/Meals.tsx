@@ -1,10 +1,11 @@
-import { ChevronLeft, ChevronRight } from 'lucide-react'
+import { ChevronRight } from 'lucide-react'
 import { useState } from 'react'
 import { meals } from '../data/meals'
 import { activityInfo } from '../lib/activities'
 import { formatCheckedOn, formatEuros, pantryTotalCents, weeklyList, weeklyTotalCents } from '../lib/meals'
 import { activityFor, sessionContext, weekdayOf } from '../lib/schedule'
 import { useToday } from '../lib/useToday'
+import { program } from '../data/program'
 import { useAppState } from '../state/appStateContext'
 import styles from './Meals.module.css'
 import { ServingsChoice } from './ServingsChoice'
@@ -22,10 +23,6 @@ export function Meals() {
 
   return (
     <div className={styles.page}>
-      <a href="#/conseils" className={styles.back}>
-        <ChevronLeft size={20} aria-hidden="true" />
-        Conseils
-      </a>
       <h1>Repas de la semaine</h1>
       <p className={styles.lead}>
         Des plats que tu aimes, cuits au four ou à l'airfryer plutôt que frits, avec des légumes et des protéines à
@@ -106,6 +103,20 @@ export function Meals() {
               <ChevronRight size={20} aria-hidden="true" className={styles.chevron} />
             </a>
           </li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="food-title" className="card">
+        <h2 id="food-title">Bien manger, simplement</h2>
+        <ul className={styles.items}>
+          {program.nutrition.map((tip) => (
+            <li key={tip.title}>
+              <span>
+                <strong>{tip.title}</strong>
+                <span>{tip.text}</span>
+              </span>
+            </li>
+          ))}
         </ul>
       </section>
     </div>

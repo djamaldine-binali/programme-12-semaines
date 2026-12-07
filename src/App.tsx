@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
-import { BrandBar } from './components/BrandBar'
 import { TabBar } from './components/TabBar'
 import { useCycleBackgroundSync } from './lib/cycleSync'
 import { screenEnter, type ScreenEnter } from './lib/navigation'
@@ -11,13 +10,13 @@ import { Intervals } from './screens/Intervals'
 import { Library } from './screens/Library'
 import { LongWalk } from './screens/LongWalk'
 import { Meals } from './screens/Meals'
+import { Me } from './screens/Me'
 import { Program } from './screens/Program'
 import { Recipe } from './screens/Recipe'
 import { Routine } from './screens/Routine'
 import { Run } from './screens/Run'
 import { Settings } from './screens/Settings'
 import { Pantry, Shopping } from './screens/Shopping'
-import { Tips } from './screens/Tips'
 import { Today } from './screens/Today'
 import { Water } from './screens/Water'
 import { WaterReminder } from './screens/WaterReminder'
@@ -58,12 +57,12 @@ function screenFor(route: string): ReactNode {
       return <Library />
     case '/programme':
       return <Program />
+    case '/moi':
+      return <Me />
     case '/suivi':
       return <History />
     case '/bilan':
       return <CheckIn />
-    case '/conseils':
-      return <Tips />
     case '/eau':
       return <Water />
     case '/repas':
@@ -110,7 +109,6 @@ export function App() {
   return (
     <>
       <main key={route} className={styles.main} data-enter={visit.enter}>
-        <BrandBar />
         {screenFor(route)}
       </main>
       <TabBar route={route} />

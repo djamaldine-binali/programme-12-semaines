@@ -35,11 +35,7 @@ export function RoutineStep({ exercise, dose, note, timed, isFirst, isLast, ...a
           Lancer le minuteur
         </button>
       ) : (
-        <button
-          type="button"
-          className={`${cocon.button} ${cocon.primary} ${cocon.block}`}
-          onClick={actions.onDone}
-        >
+        <button type="button" className={`${cocon.button} ${cocon.primary} ${cocon.block}`} onClick={actions.onDone}>
           {isLast ? 'Fait, terminer' : 'Fait, suivant'}
         </button>
       )}

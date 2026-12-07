@@ -35,22 +35,14 @@ export function RunAdjustment({ finishedAt }: { finishedAt: string }) {
       {feeling === 'dur' && (
         <div className={styles.choice}>
           <p>Cette étape t'a paru dure. Tu veux la refaire la semaine prochaine avant d'avancer&nbsp;?</p>
-          <button
-            type="button"
-            className={`${cocon.button} ${cocon.block}`}
-            onClick={() => choose('repeat')}
-          >
+          <button type="button" className={`${cocon.button} ${cocon.block}`} onClick={() => choose('repeat')}>
             Refaire cette étape
           </button>
         </div>
       )}
       <div className={styles.choice}>
         <p className={styles.muted}>Douleur aux tibias ou aux genoux&nbsp;?</p>
-        <button
-          type="button"
-          className={`${cocon.button} ${cocon.block}`}
-          onClick={() => choose('step-back')}
-        >
+        <button type="button" className={`${cocon.button} ${cocon.block}`} onClick={() => choose('step-back')}>
           Revenir à l'étape d'avant
         </button>
       </div>

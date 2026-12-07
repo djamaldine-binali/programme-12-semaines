@@ -1,6 +1,6 @@
 import { adviceFor } from '../lib/checkIn'
 import type { CheckIn } from '../lib/storage'
-import styles from './CheckInCard.module.css'
+import cocon from './cocon.module.css'
 
 const titles = {
   good: 'Tout va bien',
@@ -13,20 +13,20 @@ export function CheckInCard({ checkIns, week }: { checkIns: CheckIn[]; week: num
   const advice = adviceFor(checkIns, week)
 
   return (
-    <section aria-labelledby="check-in-title" className="card">
-      <h2 id="check-in-title" className={styles.title}>
-        {advice ? titles[advice.tone] : `Bilan de la semaine ${week}`}
-      </h2>
+    <section aria-labelledby="check-in-title" className={`${cocon.section} ${cocon.stack}`}>
+      <h2 id="check-in-title">{advice ? titles[advice.tone] : `Bilan de la semaine ${week}`}</h2>
       {advice ? (
-        <ul className={styles.messages}>
+        <ul className={cocon.list}>
           {advice.messages.map((message) => (
-            <li key={message}>{message}</li>
+            <li key={message} className={cocon.row}>
+              {message}
+            </li>
           ))}
         </ul>
       ) : (
-        <p className={styles.muted}>Énergie, faim, sommeil, séances et récup : une minute pour faire le point.</p>
+        <p className={cocon.muted}>Énergie, faim, sommeil, séances et récup : une minute pour faire le point.</p>
       )}
-      <a href="#/bilan" className={styles.link}>
+      <a href="#/bilan" className={cocon.button}>
         {advice ? 'Modifier mon bilan' : 'Faire mon bilan'}
       </a>
     </section>

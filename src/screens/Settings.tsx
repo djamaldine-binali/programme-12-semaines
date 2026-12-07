@@ -2,7 +2,6 @@ import { ChevronLeft } from 'lucide-react'
 import { useState, type ChangeEvent } from 'react'
 import cocon from '../components/cocon.module.css'
 import { ConfirmDialog } from '../components/ConfirmDialog'
-import { CycleSettings } from '../components/CycleSettings'
 import { StartDateField } from '../components/StartDateField'
 import { navigate } from '../lib/router'
 import { isDayKey, mondayOf } from '../lib/schedule'
@@ -88,9 +87,9 @@ export function Settings() {
 
   return (
     <div className={styles.page}>
-      <a href="#/" className={styles.back}>
+      <a href="#/moi" className={styles.back}>
         <ChevronLeft size={20} aria-hidden="true" />
-        Aujourd'hui
+        Moi
       </a>
       <h1>Réglages</h1>
 
@@ -162,18 +161,12 @@ export function Settings() {
         </section>
       )}
 
-      <CycleSettings />
-
       <section className={`card ${styles.section}`} aria-labelledby="data-title">
         <h2 id="data-title">Ta progression</h2>
         <p className={styles.muted}>
           Elle reste sur ce téléphone. Exporte-la pour la garder ou la passer sur un autre appareil.
         </p>
-        <button
-          type="button"
-          className={cocon.button}
-          onClick={() => downloadProgress(state, today)}
-        >
+        <button type="button" className={cocon.button} onClick={() => downloadProgress(state, today)}>
           Exporter (fichier .json)
         </button>
         <label className={`${cocon.button} ${styles.fileButton}`}>

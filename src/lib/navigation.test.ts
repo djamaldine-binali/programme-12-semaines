@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { isSessionRoute, routeDepth, screenEnter } from './navigation'
+import { activeTab, isSessionRoute, routeDepth, screenEnter } from './navigation'
 
 describe('isSessionRoute', () => {
   it('covers the sessions and the water reminder', () => {
@@ -45,5 +45,20 @@ describe('screenEnter', () => {
     expect(screenEnter('/', '/eau/rappel/250')).toBe('sheet')
     expect(screenEnter('/seance/A', '/')).toBe('fade')
     expect(screenEnter('/seance/A', '/routine/etirements')).toBe('sheet')
+  })
+})
+
+describe('activeTab', () => {
+  it('keeps the parent tab active on its child screens', () => {
+    expect(activeTab('/')).toBe('today')
+    expect(activeTab('/bibliotheque/squat')).toBe('sessions')
+    expect(activeTab('/repas/recette/porridge')).toBe('kitchen')
+    expect(activeTab('/repas/courses')).toBe('kitchen')
+    expect(activeTab('/reglages')).toBe('me')
+    expect(activeTab('/bilan')).toBe('me')
+  })
+
+  it('falls back on Today, like the screen does', () => {
+    expect(activeTab('/conseils')).toBe('today')
   })
 })

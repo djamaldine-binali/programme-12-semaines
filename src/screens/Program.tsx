@@ -131,6 +131,14 @@ export function Program() {
         <p>Repos entre les séries&nbsp;: {program.rules.rest_between_sets_s.join(' à ')} s.</p>
       </section>
 
+      <section aria-labelledby="goals-title" className="card">
+        <h2 id="goals-title">Ce que vise le programme</h2>
+        <h3>Affiner</h3>
+        <p>{program.meta.goals.affiner}</p>
+        <h3>Muscler</h3>
+        <p>{program.meta.goals.muscler}</p>
+      </section>
+
       <nav aria-label="Routines et fiches" className={`card ${styles.links}`}>
         <a href="#/routine/posture">
           Routine posture <ChevronRight size={20} aria-hidden="true" />

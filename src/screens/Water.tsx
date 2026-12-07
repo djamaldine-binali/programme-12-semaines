@@ -78,9 +78,9 @@ export function Water() {
 
   return (
     <div className={styles.page}>
-      <a href="#/" className={styles.back}>
+      <a href="#/moi" className={styles.back}>
         <ChevronLeft size={20} aria-hidden="true" />
-        Aujourd'hui
+        Moi
       </a>
       <h1>Eau</h1>
 

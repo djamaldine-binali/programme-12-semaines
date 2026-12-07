@@ -81,7 +81,7 @@
   border-top: 1px solid var(--line);
 }
 
-.section > h2 {
+.section:not(.stack) > h2 {
   margin-bottom: 8px;
 }
 
@@ -128,6 +128,10 @@
   display: flex;
   flex-direction: column;
   gap: 12px;
+}
+
+.stack > .button:not(.block) {
+  align-self: flex-start;
 }
 
 .note {

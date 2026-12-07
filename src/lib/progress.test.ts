@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { addDays } from './schedule'
-import { plannedDaysDone, startedWeeks, weekProgress } from './progress'
+import { describeCompleteWeeks, plannedDaysDone, startedWeeks, weekProgress } from './progress'
 import type { LogEntry, SessionKind } from './storage'
 
 const START = '2027-01-04'
@@ -70,5 +70,15 @@ describe('plannedDaysDone', () => {
 
   it('ignores sessions from another week', () => {
     expect(plannedDaysDone(START, 1, week1, [entry(7, 'course')]).some(Boolean)).toBe(false)
+  })
+})
+
+describe('describeCompleteWeeks', () => {
+  it('counts only the complete weeks, with the right plural', () => {
+    const today = addDays(START, 15)
+    expect(describeCompleteWeeks(startedWeeks(START, today, []))).toBe('0 semaine complète sur 12')
+    expect(describeCompleteWeeks(startedWeeks(START, today, fullWeek))).toBe('1 semaine complète sur 12')
+    const twoWeeks = [...fullWeek, ...fullWeek.map((logged) => ({ ...logged, day: addDays(logged.day, 7) }))]
+    expect(describeCompleteWeeks(startedWeeks(START, today, twoWeeks))).toBe('2 semaines complètes sur 12')
   })
 })

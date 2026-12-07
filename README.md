@@ -57,7 +57,7 @@ src/
   lib/          logique sans interface : planning, minuteur, sons, stockage, dosages, suivi
   state/        état de l'app (contexte React) relié au stockage local
   components/   briques d'interface : schéma, vidéo, minuteurs, barre d'onglets…
-  screens/      un écran par route : Aujourd'hui, séances, Programme, Suivi, Conseils, Réglages
+  screens/      un écran par route, sous quatre onglets : Aujourd'hui, Séances, Cuisine, Moi ; les séances en plein écran
 docs/           brief et fiches de décision
 reference/      version web et PDF d'origine du programme
 ```
@@ -72,4 +72,4 @@ Les rappels passent par un projet Supabase (`supabase/`). Sans les variables `VI
 
 ## Dates de règles (Apple Santé)
 
-Un raccourci iOS lit les jours de règles dans Apple Santé et les envoie au même projet Supabase (fonction `cycle-save`), l'app les relit (fonction `cycle-days`). Les deux demandent le code `CYCLE_TOKEN`, secret des fonctions, que l'on colle aussi dans Réglages, Cycle. Mise en place et raccourci : `docs/decisions/2026-12-07-cycle-sante.md`.
+Un raccourci iOS lit les jours de règles dans Apple Santé et les envoie au même projet Supabase (fonction `cycle-save`), l'app les relit (fonction `cycle-days`). Les deux demandent le code `CYCLE_TOKEN`, secret des fonctions, que l'on colle aussi dans Moi, Mon cycle. Mise en place et raccourci : `docs/decisions/2026-12-07-cycle-sante.md`.

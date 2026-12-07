@@ -22,14 +22,14 @@ export function CheckIn() {
     const { energy, hunger, sleep, sessions, recovery } = answers
     if (!energy || !hunger || !sleep || !sessions || !recovery) return
     update((current) => withCheckIn(current, { week, day: today, energy, hunger, sleep, sessions, recovery }))
-    navigate('/suivi', { replace: true })
+    navigate('/moi', { replace: true })
   }
 
   return (
     <div className={styles.page}>
-      <a href="#/suivi" className={styles.back}>
+      <a href="#/moi" className={styles.back}>
         <ChevronLeft size={20} aria-hidden="true" />
-        Suivi
+        Moi
       </a>
       <h1>Bilan de la semaine {week}</h1>
       <p className={styles.muted}>
