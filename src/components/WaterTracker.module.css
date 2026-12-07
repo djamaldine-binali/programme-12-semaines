@@ -6,15 +6,36 @@
   gap: 4px;
 }
 
-.glasses path {
+/* The glasses keep their 30 px row; the padding only gives the thumb a 44 px target. */
+.glass {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  margin-block: -7px;
+  padding: 7px 0;
+  border: 0;
+  background: none;
+}
+
+.outline {
   fill: var(--surface);
   stroke: var(--ink);
   stroke-width: 1.6;
   stroke-linejoin: round;
 }
 
-.glasses svg[data-full] path {
+.water {
   fill: var(--ink);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  button.glass {
+    transition: transform var(--duration-press) ease-out;
+  }
+
+  button.glass:active {
+    transform: scale(0.92);
+  }
 }
 
 .add > button {

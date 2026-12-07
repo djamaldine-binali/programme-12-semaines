@@ -12,6 +12,17 @@ function statusText(goalMl: number, totalMl: number, now: Date): string {
   return `À cette heure, vise ${formatLitres(expectedMl(goalMl, now))}. Bois ${formatCentilitres(sip)} maintenant.`
 }
 
+const GLASS_PATH = 'M3 2h20l-2.6 26H5.6z'
+
+function Glass({ full }: { full: boolean }) {
+  return (
+    <svg viewBox="0 0 26 30" width="26" height="30" aria-hidden="true">
+      <path className={styles.outline} d={GLASS_PATH} />
+      {full && <path className={styles.water} d={GLASS_PATH} />}
+    </svg>
+  )
+}
+
 export function WaterTracker({ water, now }: { water: WaterDay; now: Date }) {
   const { totalMl, goalMl } = water
   const glassButton = useRef<HTMLButtonElement>(null)
@@ -33,11 +44,25 @@ export function WaterTracker({ water, now }: { water: WaterDay; now: Date }) {
         aria-valuenow={totalMl}
         aria-valuetext={`${formatLitres(totalMl)} sur ${formatLitres(goalMl)}`}
       >
-        {glasses(totalMl, goalMl).map((full, index) => (
-          <svg key={index} viewBox="0 0 26 30" width="26" height="30" aria-hidden="true" data-full={full || undefined}>
-            <path d="M3 2h20l-2.6 26H5.6z" />
-          </svg>
-        ))}
+        {glasses(totalMl, goalMl).map((full, index) =>
+          full ? (
+            <span key={index} className={styles.glass}>
+              <Glass full />
+            </span>
+          ) : (
+            // A shortcut for the thumb: the "Un verre" button below does the same for the keyboard and screen readers.
+            <button
+              key={index}
+              type="button"
+              tabIndex={-1}
+              aria-hidden="true"
+              className={styles.glass}
+              onClick={() => water.drink(GLASS_ML)}
+            >
+              <Glass full={false} />
+            </button>
+          ),
+        )}
       </div>
       <p className={styles.status} aria-live="polite">
         {statusText(goalMl, totalMl, now)}
