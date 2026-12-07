@@ -1,5 +1,6 @@
 import { z } from 'npm:zod@4.6.7'
 import { corsHeaders, db } from '../_shared/db.ts'
+import { drinkTimeAccepted } from '../_shared/reminder.ts'
 
 // Sent by the phone after each change to the day's water, so that send-reminders knows when she falls behind.
 // Only for a phone already subscribed: it updates a row, never creates one.
@@ -8,7 +9,10 @@ const body = z.object({
   day: z.iso.date(),
   totalMl: z.number().int().min(0).max(20_000),
   goalMl: z.number().int().min(250).max(10_000),
-  lastDrinkAt: z.iso.datetime().nullable(),
+  lastDrinkAt: z.iso
+    .datetime()
+    .refine((at) => drinkTimeAccepted(at, new Date()))
+    .nullable(),
 })
 
 Deno.serve(async (request) => {

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { reminderDue, type ReminderRow } from './reminder.ts'
+import { drinkTimeAccepted, reminderDue, type ReminderRow } from './reminder.ts'
 
 // Nothing drunk yet on Monday 4 January 2027, as the phone said when the app opened.
 const fresh: ReminderRow = {
@@ -14,6 +14,7 @@ const fresh: ReminderRow = {
 // Monday 4 January 2027 in Paris (UTC+1).
 const paris = (time: string) => new Date(`2027-01-04T${time}:00+01:00`)
 const minutesBefore = (date: Date, minutes: number) => new Date(date.getTime() - minutes * 60_000).toISOString()
+const minutesAfter = (date: Date, minutes: number) => minutesBefore(date, -minutes)
 
 function row(changes: Partial<ReminderRow>): ReminderRow {
   return { ...fresh, ...changes }
@@ -220,5 +221,22 @@ describe('reminderDue', () => {
       expect(gapMinutes).toBeGreaterThanOrEqual(45)
       expect(gapMinutes).toBeLessThanOrEqual(150)
     }
+  })
+
+  it('ignores a glass far in the future, and takes one a few minutes ahead as drunk just now', () => {
+    const now = paris('15:00')
+    const halfway = { water_day: '2027-01-04', water_ml: 1000, water_goal_ml: 2000 }
+    expect(reminderDue(row({ ...halfway, last_drink_at: minutesAfter(now, 180) }), now)).toBe(true)
+    expect(reminderDue(row({ ...halfway, last_drink_at: minutesAfter(now, 3) }), now)).toBe(false)
+  })
+})
+
+describe('drinkTimeAccepted', () => {
+  it('accepts a phone clock up to 5 minutes ahead, not more', () => {
+    const now = paris('15:00')
+    expect(drinkTimeAccepted(minutesBefore(now, 600), now)).toBe(true)
+    expect(drinkTimeAccepted(now.toISOString(), now)).toBe(true)
+    expect(drinkTimeAccepted(minutesAfter(now, 5), now)).toBe(true)
+    expect(drinkTimeAccepted(minutesAfter(now, 6), now)).toBe(false)
   })
 })

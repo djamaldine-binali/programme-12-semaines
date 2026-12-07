@@ -9,6 +9,8 @@ const MIN_GAP = 45
 const MAX_GAP = 150
 // pg_cron calls every 15 minutes, a few seconds late: without this slack a reminder due at 12:00 would wait until 12:15.
 const SLACK = 2
+// A phone clock a few minutes ahead is common; further ahead, the time of a glass cannot be trusted.
+const CLOCK_AHEAD = 5
 
 /** The columns of push_subscriptions that decide a reminder. */
 export interface ReminderRow {
@@ -37,6 +39,21 @@ function localClock(timezone: string, now: Date): { day: string; minutes: number
   }
 }
 
+function minutesSince(at: string, now: Date): number {
+  return (now.getTime() - Date.parse(at)) / 60_000
+}
+
+/** water-status refuses a glass further in the future than a phone clock running a little ahead. */
+export function drinkTimeAccepted(at: string, now: Date): boolean {
+  return minutesSince(at, now) >= -CLOCK_AHEAD
+}
+
+function minutesSinceDrink(at: string | null, now: Date): number {
+  if (at === null || !drinkTimeAccepted(at, now)) return Infinity
+  // Slightly in the future: a phone clock ahead, the glass was drunk just now.
+  return Math.max(0, minutesSince(at, now))
+}
+
 /**
  * Between 9 am and 9 pm in her time zone, until the goal is reached: the time left until 9 pm is shared
  * between the glasses left, 45 min to 2 h 30 apart, counted from the last glass or reminder.
@@ -54,9 +71,7 @@ export function reminderDue(row: ReminderRow, now: Date): boolean {
   const gap =
     row.water_day === null ? MAX_GAP : Math.min(MAX_GAP, Math.max(MIN_GAP, (WINDOW_END - minutes) / glassesLeft))
   // Nothing before 9 am counts: the morning's first reminder comes one gap after the window opens.
-  const sinceLast = [row.last_drink_at, row.last_reminder_at]
-    .filter((at) => at !== null)
-    .map((at) => (now.getTime() - Date.parse(at)) / 60_000)
-  const elapsed = Math.min(minutes - WINDOW_START, ...sinceLast)
+  const sinceReminder = row.last_reminder_at === null ? Infinity : minutesSince(row.last_reminder_at, now)
+  const elapsed = Math.min(minutes - WINDOW_START, minutesSinceDrink(row.last_drink_at, now), sinceReminder)
   return elapsed >= gap - SLACK
 }
