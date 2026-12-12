@@ -1,4 +1,5 @@
 import { program } from '../data/program'
+import type { SessionId } from '../data/types'
 import { formatDuration } from './format'
 import { monthOfWeek, runStepFor, type Activity } from './schedule'
 import type { SessionKind } from './storage'
@@ -31,7 +32,7 @@ export function describeIntervals(month: number): string {
   return `En courant : ${intervals.reps} × ${formatDuration(intervals.work_s)} vite / ${formatDuration(intervals.rest_s)} de marche`
 }
 
-function sessionSummary(id: 'A' | 'B'): string {
+function sessionSummary(id: SessionId): string {
   const session = program.sessions[id]
   const [min, max] = session.duration_min
   return `${session.focus}, ${min} à ${max} min`
@@ -41,7 +42,7 @@ export function activityInfo(activity: Activity, week: number, runShift: number)
   switch (activity) {
     case 'renfo_A':
     case 'renfo_B': {
-      const id = activity === 'renfo_A' ? 'A' : 'B'
+      const id = activity === 'renfo_A' ? 'bas' : 'haut'
       return {
         title: program.sessions[id].title,
         summary: sessionSummary(id),
@@ -86,8 +87,8 @@ export function activityInfo(activity: Activity, week: number, runShift: number)
 }
 
 export const sessionKindLabels: Record<SessionKind, string> = {
-  renfo_A: 'Séance A',
-  renfo_B: 'Séance B',
+  renfo_A: program.sessions.bas.title,
+  renfo_B: program.sessions.haut.title,
   course: 'Course',
   fractionne: 'Fractionné',
   marche_longue: `Marche de ${LONG_WALK_S / 60} min`,

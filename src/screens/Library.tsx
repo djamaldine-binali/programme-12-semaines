@@ -30,7 +30,7 @@ export function Library() {
                         <span className={cocon.rowDetail}>
                           {appearancesOf(id)
                             .map((appearance) => `${appearance.place}, ${describeMonths(appearance.months)}`)
-                            .join(' · ') || 'Version plus dure'}
+                            .join(' · ') || 'Hors programme'}
                         </span>
                       </span>
                       <ChevronRight size={18} aria-hidden="true" className={cocon.chevron} />

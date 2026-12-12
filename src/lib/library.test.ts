@@ -4,7 +4,12 @@ import { appearancesOf, describeMonths, exercisesByGroup } from './library'
 describe('appearancesOf', () => {
   it('lists the months and doses of a session exercise', () => {
     expect(appearancesOf('squat_chaise')).toEqual([
-      { place: 'Séance A', months: [1, 2], doses: ['Mois 1\u00a0: 2 × 10', 'Mois 2\u00a0: 3 × 12'] },
+      { place: 'Renfo bas du corps', months: [1, 2], doses: ['Mois 1\u00a0: 2 × 10', 'Mois 2\u00a0: 3 × 12'] },
+      {
+        place: 'Circuit corps entier',
+        months: [1, 2],
+        doses: ['Mois 1\u00a0: 2 tours × 10', 'Mois 2\u00a0: 3 tours × 12'],
+      },
     ])
   })
 
@@ -21,17 +26,17 @@ describe('exercisesByGroup', () => {
     expect(new Set(all).size).toBe(37)
   })
 
-  it('keeps the harder versions that left the sessions in a last group', () => {
-    const later = exercisesByGroup().find((group) => group.group === 'Pour plus tard')
-    expect(later?.ids).toEqual([
+  it('keeps the exercises that left the sessions in a last group', () => {
+    const others = exercisesByGroup().find((group) => group.group === 'Autres exercices')
+    expect(others?.ids).toEqual([
       'pont_1j',
       'bulgares',
       'pompes',
       'planche_touches',
+      'sdt_1j',
+      'montees',
       'dips_tendues',
-      'rowing_sac',
-      'ytw',
-      'superman',
+      'y',
     ])
   })
 })

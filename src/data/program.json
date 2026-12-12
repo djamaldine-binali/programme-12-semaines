@@ -5,10 +5,10 @@
     "audience": "Une femme de 22 ans, débutante, qui s'entraîne à la maison avec une chaise et court dehors.",
     "goals": {
       "affiner": "Ventre, haut du dos, bras, mollets. Le corps choisit seul d'où part le gras : il part partout à la fois, petit à petit. Ce qui affine, c'est la course, les pas, l'assiette et le sommeil. Les exercices du haut du corps tonifient sans faire grossir les bras, et aucun exercice ne cible les mollets.",
-      "muscler": "Fessiers et cuisses. Ils sont au cœur des deux séances, avec des doses qui montent chaque mois."
+      "muscler": "Fessiers et cuisses. Ils ont leur séance à eux et reviennent dans le circuit, avec des doses qui montent chaque mois."
     },
     "equipment": [
-      "une chaise solide (calée contre un mur pour les dips et les montées)",
+      "une chaise solide (calée contre un mur pour les pompes et les dips)",
       "un sac à dos (avec des livres ou des bouteilles d'eau)",
       "des baskets de course"
     ],
@@ -372,12 +372,12 @@
     }
   },
   "sessions": {
-    "A": {
-      "title": "Séance A",
-      "focus": "Fessiers, cuisses, gainage",
+    "bas": {
+      "title": "Renfo bas du corps",
+      "focus": "Fessiers et cuisses",
       "duration_min": [
         25,
-        40
+        35
       ],
       "items": [
         {
@@ -544,216 +544,6 @@
           "months": [
             {
               "month": 1,
-              "exercise": "pompes_chaise",
-              "dose": {
-                "text": "2 × 6–10",
-                "sets": 2,
-                "target": "6–10",
-                "unit": "reps",
-                "per_side": false,
-                "note": null
-              }
-            },
-            {
-              "month": 2,
-              "exercise": "pompes_chaise",
-              "dose": {
-                "text": "3 × 10–12",
-                "sets": 3,
-                "target": "10–12",
-                "unit": "reps",
-                "per_side": false,
-                "note": null
-              }
-            },
-            {
-              "month": 3,
-              "exercise": "pompes_genoux",
-              "dose": {
-                "text": "3 × 5–8",
-                "sets": 3,
-                "target": "5–8",
-                "unit": "reps",
-                "per_side": false,
-                "note": null
-              }
-            }
-          ]
-        },
-        {
-          "months": [
-            {
-              "month": 1,
-              "exercise": "planche",
-              "dose": {
-                "text": "2 × 15–20 s",
-                "sets": 2,
-                "target": "15–20",
-                "unit": "seconds",
-                "per_side": false,
-                "note": null
-              }
-            },
-            {
-              "month": 2,
-              "exercise": "planche",
-              "dose": {
-                "text": "3 × 20–30 s",
-                "sets": 3,
-                "target": "20–30",
-                "unit": "seconds",
-                "per_side": false,
-                "note": null
-              }
-            },
-            {
-              "month": 3,
-              "exercise": "planche",
-              "dose": {
-                "text": "3 × 30–45 s",
-                "sets": 3,
-                "target": "30–45",
-                "unit": "seconds",
-                "per_side": false,
-                "note": null
-              }
-            }
-          ]
-        },
-        {
-          "months": [
-            {
-              "month": 1,
-              "exercise": "dead_bug",
-              "dose": {
-                "text": "2 × 8 / côté",
-                "sets": 2,
-                "target": "8",
-                "unit": "reps",
-                "per_side": true,
-                "note": null
-              }
-            },
-            {
-              "month": 2,
-              "exercise": "dead_bug",
-              "dose": {
-                "text": "3 × 10 / côté",
-                "sets": 3,
-                "target": "10",
-                "unit": "reps",
-                "per_side": true,
-                "note": null
-              }
-            },
-            {
-              "month": 3,
-              "exercise": "dead_bug",
-              "dose": {
-                "text": "3 × 12 / côté",
-                "sets": 3,
-                "target": "12",
-                "unit": "reps",
-                "per_side": true,
-                "note": null
-              }
-            }
-          ]
-        }
-      ]
-    },
-    "B": {
-      "title": "Séance B",
-      "focus": "Fessiers, cuisses, bras, dos",
-      "duration_min": [
-        25,
-        40
-      ],
-      "items": [
-        {
-          "months": [
-            {
-              "month": 1,
-              "exercise": "sdt_1j",
-              "dose": {
-                "text": "2 × 8 / jambe",
-                "sets": 2,
-                "target": "8",
-                "unit": "reps",
-                "per_side": true,
-                "note": null
-              }
-            },
-            {
-              "month": 2,
-              "exercise": "sdt_1j",
-              "dose": {
-                "text": "3 × 8 / jambe",
-                "sets": 3,
-                "target": "8",
-                "unit": "reps",
-                "per_side": true,
-                "note": null
-              }
-            },
-            {
-              "month": 3,
-              "exercise": "sdt_1j",
-              "dose": {
-                "text": "3 × 10 / jambe",
-                "sets": 3,
-                "target": "10",
-                "unit": "reps",
-                "per_side": true,
-                "note": null
-              }
-            }
-          ]
-        },
-        {
-          "months": [
-            {
-              "month": 1,
-              "exercise": "montees",
-              "dose": {
-                "text": "2 × 8 / jambe",
-                "sets": 2,
-                "target": "8",
-                "unit": "reps",
-                "per_side": true,
-                "note": null
-              }
-            },
-            {
-              "month": 2,
-              "exercise": "montees",
-              "dose": {
-                "text": "3 × 10 / jambe",
-                "sets": 3,
-                "target": "10",
-                "unit": "reps",
-                "per_side": true,
-                "note": null
-              }
-            },
-            {
-              "month": 3,
-              "exercise": "montees",
-              "dose": {
-                "text": "3 × 12 / jambe",
-                "sets": 3,
-                "target": "12",
-                "unit": "reps",
-                "per_side": true,
-                "note": null
-              }
-            }
-          ]
-        },
-        {
-          "months": [
-            {
-              "month": 1,
               "exercise": "kickback",
               "dose": {
                 "text": "2 × 12 / côté",
@@ -829,6 +619,96 @@
               }
             }
           ]
+        }
+      ]
+    },
+    "haut": {
+      "title": "Renfo haut du corps et dos",
+      "focus": "Dos, bras, gainage",
+      "duration_min": [
+        20,
+        30
+      ],
+      "items": [
+        {
+          "months": [
+            {
+              "month": 1,
+              "exercise": "pompes_chaise",
+              "dose": {
+                "text": "2 × 6–10",
+                "sets": 2,
+                "target": "6–10",
+                "unit": "reps",
+                "per_side": false,
+                "note": null
+              }
+            },
+            {
+              "month": 2,
+              "exercise": "pompes_chaise",
+              "dose": {
+                "text": "3 × 10–12",
+                "sets": 3,
+                "target": "10–12",
+                "unit": "reps",
+                "per_side": false,
+                "note": null
+              }
+            },
+            {
+              "month": 3,
+              "exercise": "pompes_genoux",
+              "dose": {
+                "text": "3 × 5–8",
+                "sets": 3,
+                "target": "5–8",
+                "unit": "reps",
+                "per_side": false,
+                "note": null
+              }
+            }
+          ]
+        },
+        {
+          "months": [
+            {
+              "month": 1,
+              "exercise": "rowing_sac",
+              "dose": {
+                "text": "2 × 10",
+                "sets": 2,
+                "target": "10",
+                "unit": "reps",
+                "per_side": false,
+                "note": null
+              }
+            },
+            {
+              "month": 2,
+              "exercise": "rowing_sac",
+              "dose": {
+                "text": "3 × 12",
+                "sets": 3,
+                "target": "12",
+                "unit": "reps",
+                "per_side": false,
+                "note": null
+              }
+            },
+            {
+              "month": 3,
+              "exercise": "rowing_sac",
+              "dose": {
+                "text": "3 × 15",
+                "sets": 3,
+                "target": "15",
+                "unit": "reps",
+                "per_side": false,
+                "note": null
+              }
+            }
+          ]
         },
         {
           "months": [
@@ -874,11 +754,51 @@
           "months": [
             {
               "month": 1,
-              "exercise": "y",
+              "exercise": "ytw",
               "dose": {
-                "text": "2 × 10",
+                "text": "2 × 5 par lettre",
                 "sets": 2,
-                "target": "10",
+                "target": "5",
+                "unit": "reps",
+                "per_side": false,
+                "note": "par lettre"
+              }
+            },
+            {
+              "month": 2,
+              "exercise": "ytw",
+              "dose": {
+                "text": "3 × 6 par lettre",
+                "sets": 3,
+                "target": "6",
+                "unit": "reps",
+                "per_side": false,
+                "note": "par lettre"
+              }
+            },
+            {
+              "month": 3,
+              "exercise": "ytw",
+              "dose": {
+                "text": "3 × 8 par lettre",
+                "sets": 3,
+                "target": "8",
+                "unit": "reps",
+                "per_side": false,
+                "note": "par lettre"
+              }
+            }
+          ]
+        },
+        {
+          "months": [
+            {
+              "month": 1,
+              "exercise": "superman",
+              "dose": {
+                "text": "2 × 8",
+                "sets": 2,
+                "target": "8",
                 "unit": "reps",
                 "per_side": false,
                 "note": null
@@ -886,11 +806,11 @@
             },
             {
               "month": 2,
-              "exercise": "y",
+              "exercise": "superman",
               "dose": {
-                "text": "3 × 12",
+                "text": "3 × 10",
                 "sets": 3,
-                "target": "12",
+                "target": "10",
                 "unit": "reps",
                 "per_side": false,
                 "note": null
@@ -898,11 +818,11 @@
             },
             {
               "month": 3,
-              "exercise": "y",
+              "exercise": "superman",
               "dose": {
-                "text": "3 × 14",
+                "text": "3 × 12",
                 "sets": 3,
-                "target": "14",
+                "target": "12",
                 "unit": "reps",
                 "per_side": false,
                 "note": null
@@ -914,9 +834,260 @@
           "months": [
             {
               "month": 1,
+              "exercise": "planche",
+              "dose": {
+                "text": "2 × 15–20 s",
+                "sets": 2,
+                "target": "15–20",
+                "unit": "seconds",
+                "per_side": false,
+                "note": null
+              }
+            },
+            {
+              "month": 2,
+              "exercise": "planche",
+              "dose": {
+                "text": "3 × 20–30 s",
+                "sets": 3,
+                "target": "20–30",
+                "unit": "seconds",
+                "per_side": false,
+                "note": null
+              }
+            },
+            {
+              "month": 3,
+              "exercise": "planche",
+              "dose": {
+                "text": "3 × 30–45 s",
+                "sets": 3,
+                "target": "30–45",
+                "unit": "seconds",
+                "per_side": false,
+                "note": null
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "circuit": {
+      "title": "Circuit corps entier",
+      "focus": "Tout le corps, tour par tour",
+      "duration_min": [
+        20,
+        30
+      ],
+      "circuit": true,
+      "items": [
+        {
+          "months": [
+            {
+              "month": 1,
+              "exercise": "squat_chaise",
+              "dose": {
+                "text": "2 tours × 10",
+                "sets": 2,
+                "target": "10",
+                "unit": "reps",
+                "per_side": false,
+                "note": null
+              }
+            },
+            {
+              "month": 2,
+              "exercise": "squat_chaise",
+              "dose": {
+                "text": "3 tours × 12",
+                "sets": 3,
+                "target": "12",
+                "unit": "reps",
+                "per_side": false,
+                "note": null
+              }
+            },
+            {
+              "month": 3,
+              "exercise": "squat",
+              "dose": {
+                "text": "3 tours × 12",
+                "sets": 3,
+                "target": "12",
+                "unit": "reps",
+                "per_side": false,
+                "note": null
+              }
+            }
+          ]
+        },
+        {
+          "months": [
+            {
+              "month": 1,
+              "exercise": "pompes_chaise",
+              "dose": {
+                "text": "2 tours × 8",
+                "sets": 2,
+                "target": "8",
+                "unit": "reps",
+                "per_side": false,
+                "note": null
+              }
+            },
+            {
+              "month": 2,
+              "exercise": "pompes_chaise",
+              "dose": {
+                "text": "3 tours × 10",
+                "sets": 3,
+                "target": "10",
+                "unit": "reps",
+                "per_side": false,
+                "note": null
+              }
+            },
+            {
+              "month": 3,
+              "exercise": "pompes_genoux",
+              "dose": {
+                "text": "3 tours × 6",
+                "sets": 3,
+                "target": "6",
+                "unit": "reps",
+                "per_side": false,
+                "note": null
+              }
+            }
+          ]
+        },
+        {
+          "months": [
+            {
+              "month": 1,
+              "exercise": "pont",
+              "dose": {
+                "text": "2 tours × 12",
+                "sets": 2,
+                "target": "12",
+                "unit": "reps",
+                "per_side": false,
+                "note": null
+              }
+            },
+            {
+              "month": 2,
+              "exercise": "pont",
+              "dose": {
+                "text": "3 tours × 15",
+                "sets": 3,
+                "target": "15",
+                "unit": "reps",
+                "per_side": false,
+                "note": null
+              }
+            },
+            {
+              "month": 3,
+              "exercise": "pont_chaise",
+              "dose": {
+                "text": "3 tours × 12",
+                "sets": 3,
+                "target": "12",
+                "unit": "reps",
+                "per_side": false,
+                "note": null
+              }
+            }
+          ]
+        },
+        {
+          "months": [
+            {
+              "month": 1,
+              "exercise": "rowing_sac",
+              "dose": {
+                "text": "2 tours × 10",
+                "sets": 2,
+                "target": "10",
+                "unit": "reps",
+                "per_side": false,
+                "note": null
+              }
+            },
+            {
+              "month": 2,
+              "exercise": "rowing_sac",
+              "dose": {
+                "text": "3 tours × 12",
+                "sets": 3,
+                "target": "12",
+                "unit": "reps",
+                "per_side": false,
+                "note": null
+              }
+            },
+            {
+              "month": 3,
+              "exercise": "rowing_sac",
+              "dose": {
+                "text": "3 tours × 15",
+                "sets": 3,
+                "target": "15",
+                "unit": "reps",
+                "per_side": false,
+                "note": null
+              }
+            }
+          ]
+        },
+        {
+          "months": [
+            {
+              "month": 1,
+              "exercise": "dead_bug",
+              "dose": {
+                "text": "2 tours × 8 / côté",
+                "sets": 2,
+                "target": "8",
+                "unit": "reps",
+                "per_side": true,
+                "note": null
+              }
+            },
+            {
+              "month": 2,
+              "exercise": "dead_bug",
+              "dose": {
+                "text": "3 tours × 10 / côté",
+                "sets": 3,
+                "target": "10",
+                "unit": "reps",
+                "per_side": true,
+                "note": null
+              }
+            },
+            {
+              "month": 3,
+              "exercise": "dead_bug",
+              "dose": {
+                "text": "3 tours × 12 / côté",
+                "sets": 3,
+                "target": "12",
+                "unit": "reps",
+                "per_side": true,
+                "note": null
+              }
+            }
+          ]
+        },
+        {
+          "months": [
+            {
+              "month": 1,
               "exercise": "gainage_lat",
               "dose": {
-                "text": "2 × 10–20 s / côté, genoux au sol",
+                "text": "2 tours × 10–20 s / côté, genoux au sol",
                 "sets": 2,
                 "target": "10–20",
                 "unit": "seconds",
@@ -928,7 +1099,7 @@
               "month": 2,
               "exercise": "gainage_lat",
               "dose": {
-                "text": "3 × 20–30 s / côté",
+                "text": "3 tours × 20–30 s / côté",
                 "sets": 3,
                 "target": "20–30",
                 "unit": "seconds",
@@ -940,7 +1111,7 @@
               "month": 3,
               "exercise": "gainage_lat",
               "dose": {
-                "text": "3 × 30–40 s / côté",
+                "text": "3 tours × 30–40 s / côté",
                 "sets": 3,
                 "target": "30–40",
                 "unit": "seconds",

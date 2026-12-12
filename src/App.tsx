@@ -29,10 +29,10 @@ function sessionFor(route: string): ReactNode | null {
   const reminder = route.match(/^\/eau\/rappel\/(\d+)$/)
   if (reminder) return <WaterReminder sipMl={Number(reminder[1])} />
   switch (route) {
-    case '/seance/A':
-      return <Workout key="A" sessionId="A" />
-    case '/seance/B':
-      return <Workout key="B" sessionId="B" />
+    case '/seance/bas':
+      return <Workout key="bas" sessionId="bas" />
+    case '/seance/haut':
+      return <Workout key="haut" sessionId="haut" />
     case '/course':
       return <Run />
     case '/fractionne':

@@ -64,8 +64,12 @@ export interface Session {
   title: string
   focus: string
   duration_min: number[]
+  /** One set of each exercise in a row, then a rest: `dose.sets` counts the rounds. */
+  circuit?: boolean
   items: SessionItem[]
 }
+
+export type SessionId = 'bas' | 'haut' | 'circuit'
 
 export interface RoutineItem {
   exercise: string
@@ -134,7 +138,7 @@ export interface Program {
   week_template: WeekTemplateDay[]
   rules: Rules
   exercises: Record<string, Exercise>
-  sessions: { A: Session; B: Session }
+  sessions: Record<SessionId, Session>
   posture_routine: PostureRoutine
   stretch_routine: StretchRoutine
   running: Running

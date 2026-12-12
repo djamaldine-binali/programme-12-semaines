@@ -29,7 +29,7 @@ describe('program.json matches the types', () => {
   })
 
   it('gives every session item three months of known exercises and units', () => {
-    for (const session of [program.sessions.A, program.sessions.B]) {
+    for (const session of Object.values(program.sessions)) {
       for (const item of session.items) {
         expect(item.months.map((version) => version.month)).toEqual([1, 2, 3])
         for (const { exercise, dose } of item.months) {
@@ -38,6 +38,14 @@ describe('program.json matches the types', () => {
           expect(dose.target).toMatch(/^(\d+(–\d+)?|max)$/)
         }
       }
+    }
+  })
+
+  it('gives every exercise of the circuit the same number of rounds each month', () => {
+    const { items } = program.sessions.circuit
+    expect(program.sessions.circuit.circuit).toBe(true)
+    for (const month of [0, 1, 2]) {
+      expect(new Set(items.map((item) => item.months[month].dose.sets)).size).toBe(1)
     }
   })
 

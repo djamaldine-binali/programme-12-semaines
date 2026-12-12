@@ -18,7 +18,7 @@ import layout from '../components/sessionLayout.module.css'
 
 type Stage = 'ready' | 'holding' | 'resting' | 'finished'
 
-export function Workout({ sessionId }: { sessionId: 'A' | 'B' }) {
+export function Workout({ sessionId }: { sessionId: 'bas' | 'haut' }) {
   const { state } = useAppState()
   const logSession = useLogSession()
   const today = useToday()
@@ -44,7 +44,7 @@ export function Workout({ sessionId }: { sessionId: 'A' | 'B' }) {
       navigate('/', { replace: true })
       return
     }
-    setFinishedAt(logSession(`renfo_${sessionId}`))
+    setFinishedAt(logSession(sessionId === 'bas' ? 'renfo_A' : 'renfo_B'))
     setStage('finished')
   }
 
@@ -65,7 +65,7 @@ export function Workout({ sessionId }: { sessionId: 'A' | 'B' }) {
   }
 
   if (stage === 'finished' && finishedAt) {
-    return <FinishPanel title={`${session.title} terminée`} finishedAt={finishedAt} offerStretch />
+    return <FinishPanel title="Séance terminée" finishedAt={finishedAt} offerStretch />
   }
 
   return (

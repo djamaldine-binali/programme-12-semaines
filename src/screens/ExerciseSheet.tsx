@@ -43,7 +43,8 @@ export function ExerciseSheet({ id }: { id: string }) {
           <h2 id="where-title">Dans le programme</h2>
           {appearances.length === 0 ? (
             <p className={cocon.soft}>
-              Pas pour l'instant. C'est une version plus dure, pour quand les autres deviennent faciles.
+              Pas pour l'instant. Tu peux le faire en plus si tu en as envie, ou quand un exercice du programme devient
+              facile.
             </p>
           ) : (
             <ul className={cocon.list}>
