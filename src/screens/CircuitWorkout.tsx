@@ -7,7 +7,7 @@ import { SessionHeader } from '../components/SessionHeader'
 import layout from '../components/sessionLayout.module.css'
 import { program } from '../data/program'
 import type { SessionId } from '../data/types'
-import { sessionKinds } from '../lib/activities'
+import { sessionKindOf } from '../lib/activities'
 import { nextInCircuit, type CircuitPosition } from '../lib/circuit'
 import { parseTarget, setGoal, setsFor, sideLabel } from '../lib/dose'
 import { holdSteps } from '../lib/holdSteps'
@@ -63,7 +63,7 @@ export function CircuitWorkout({ sessionId }: { sessionId: SessionId }) {
       navigate('/', { replace: true })
       return
     }
-    setFinishedAt(logSession(sessionKinds[sessionId]))
+    setFinishedAt(logSession(sessionKindOf[sessionId]))
     setStage('finished')
   }
 

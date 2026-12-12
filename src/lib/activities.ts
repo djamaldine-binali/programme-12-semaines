@@ -1,7 +1,7 @@
 import { program } from '../data/program'
-import type { SessionId } from '../data/types'
+import type { SessionId, TemplateActivity } from '../data/types'
 import { formatDuration } from './format'
-import { easyRunStep, runStepFor, type Activity } from './schedule'
+import { easyRunStep, runStepFor } from './schedule'
 import type { SessionKind } from './storage'
 
 export type Tone = 'course' | 'recup'
@@ -15,7 +15,7 @@ export interface ActivityInfo {
 
 export const LONG_WALK_S = program.running.long_walk_s
 
-export const sessionKinds: Record<SessionId, SessionKind> = {
+export const sessionKindOf: Record<SessionId, SessionKind> = {
   bas: 'renfo_bas',
   haut: 'renfo_haut',
   circuit: 'circuit',
@@ -36,11 +36,11 @@ function sessionInfo(id: SessionId): ActivityInfo {
     title: session.title,
     summary: `${session.focus}, ${min} à ${max} min`,
     path: `/seance/${id}`,
-    kind: sessionKinds[id],
+    kind: sessionKindOf[id],
   }
 }
 
-export function activityInfo(activity: Activity, week: number, runShift: number): ActivityInfo {
+export function activityInfo(activity: TemplateActivity, week: number, runShift: number): ActivityInfo {
   switch (activity) {
     case 'renfo_bas':
       return sessionInfo('bas')

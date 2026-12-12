@@ -4,14 +4,12 @@ import type { TemplateActivity } from '../data/types'
 /** A calendar day in local time, written YYYY-MM-DD. */
 export type DayKey = string
 
-export type Activity = TemplateActivity
-
 export const TOTAL_WEEKS = 12
 
 export type ProgramDay =
   | { phase: 'before'; daysUntilStart: number }
   | { phase: 'after' }
-  | { phase: 'during'; week: number; month: number; weekday: number; activity: Activity; deload: boolean }
+  | { phase: 'during'; week: number; month: number; weekday: number; activity: TemplateActivity; deload: boolean }
 
 export function toDayKey(date: Date): DayKey {
   const month = String(date.getMonth() + 1).padStart(2, '0')
@@ -68,7 +66,7 @@ export function isDeloadWeek(week: number): boolean {
   return program.rules.deload_weeks.includes(week)
 }
 
-export function weekPlan(): Activity[] {
+export function weekPlan(): TemplateActivity[] {
   return program.week_template.map((day) => day.activity)
 }
 
@@ -94,7 +92,7 @@ export function programDay(startDate: DayKey, today: DayKey): ProgramDay {
     week,
     month: monthOfWeek(week),
     weekday,
-    activity: program.week_template[weekday].activity,
+    activity: weekPlan()[weekday],
     deload: isDeloadWeek(week),
   }
 }

@@ -5,7 +5,7 @@ import { RestTimer } from '../components/RestTimer'
 import { SessionHeader } from '../components/SessionHeader'
 import { program } from '../data/program'
 import type { SessionId } from '../data/types'
-import { sessionKinds } from '../lib/activities'
+import { sessionKindOf } from '../lib/activities'
 import { holdSteps } from '../lib/holdSteps'
 import { parseTarget, setsFor } from '../lib/dose'
 import { sessionContext } from '../lib/schedule'
@@ -53,7 +53,7 @@ function SetsWorkout({ sessionId }: { sessionId: SessionId }) {
       navigate('/', { replace: true })
       return
     }
-    setFinishedAt(logSession(sessionKinds[sessionId]))
+    setFinishedAt(logSession(sessionKindOf[sessionId]))
     setStage('finished')
   }
 
