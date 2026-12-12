@@ -4,13 +4,13 @@ import { OtterMark } from '../components/OtterMark'
 import { ScreenHeader } from '../components/ScreenHeader'
 import { StartDateField } from '../components/StartDateField'
 import { program } from '../data/program'
-import { isDayKey, mondayOf, type DayKey } from '../lib/schedule'
+import { isDayKey, mondayOf, upcomingMonday, type DayKey } from '../lib/schedule'
 import { useAppState } from '../state/appStateContext'
 import styles from './Today.module.css'
 
 export function StartDatePicker({ today }: { today: DayKey }) {
   const { update } = useAppState()
-  const [startDate, setStartDate] = useState(today)
+  const [startDate, setStartDate] = useState(() => upcomingMonday(today))
 
   return (
     <>
