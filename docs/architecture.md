@@ -47,7 +47,7 @@ Demandé le 2026-12-13 pour repartir de zéro le lundi 14 décembre. Doses de d�
    Ajouter « un sac à dos (avec des livres ou des bouteilles d'eau) » au matériel.
 4. [x] Code : types de séance (`renfo_bas`, `renfo_haut`, `circuit`, `course`, `course_facile`, `marche_longue`, `posture`, `etirements`), planning, écran de séance pour toute séance de `program.sessions` (routes `/seance/bas`, `/seance/haut`, `/seance/circuit`), mode circuit (tour par tour, compteur « Tour 1 sur 2 »), course facile (`/course/facile`), semaine complète = 3 renfos et 2 courses, écrans Aujourd'hui et Séances, bibliothèque.
 5. [x] Repartir de zéro : état version 2. Un état version 1 (téléphone ou fichier importé) garde réglages et cycle, et repart sans date de début, séances, bilans ni décalage de course ; l'eau (IndexedDB) et le code du raccourci Santé ne bougent pas. L'app montre alors l'écran de départ, qui propose le lundi qui vient.
-6. Fiche `docs/decisions/2026-12-13-programme-7-jours.md` ; brief et CLAUDE.md mis à jour là où ils décrivent l'ancienne semaine.
+6. [x] Fiche `docs/decisions/2026-12-13-programme-7-jours.md` ; brief et CLAUDE.md mis à jour là où ils décrivent l'ancienne semaine.
 
 ## Lot 4 : cuisine en deux modes (`cuisine-panier`)
 

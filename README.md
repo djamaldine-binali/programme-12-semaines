@@ -1,6 +1,6 @@
 # Amélia
 
-Application web (PWA) qui guide un programme sportif de 12 semaines à la maison : séances de renfo A et B, course du mardi, fractionné du samedi, routines de posture et d'étirements, conseils, repas de la semaine et liste de courses. La progression reste sur le téléphone, sans compte. Seuls les rappels d'eau et les dates de règles passent par un petit serveur Supabase.
+Application web (PWA) qui guide un programme sportif de 12 semaines à la maison : une séance par jour (trois renfos, deux courses, deux marches), routines de posture et d'étirements, conseils, repas de la semaine et liste de courses. La progression reste sur le téléphone, sans compte. Seuls les rappels d'eau et les dates de règles passent par un petit serveur Supabase.
 
 Le contenu du programme est dans `src/data/program.json` et fait foi. Le brief complet est dans `docs/brief.md`.
 
