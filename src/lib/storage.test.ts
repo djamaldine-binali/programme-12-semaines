@@ -1,5 +1,5 @@
-import { describe, expect, it } from 'vitest'
-import { defaultState, parseState } from './storage'
+import { afterEach, describe, expect, it, vi } from 'vitest'
+import { defaultState, loadState, parseState } from './storage'
 
 describe('parseState', () => {
   it('reads back a saved state', () => {
@@ -99,5 +99,45 @@ describe('parseState', () => {
       }),
     )
     expect(parsed).toEqual({ ...defaultState, version: 2, settings, cycle })
+  })
+
+  it('migrates a broken or bare version 1 file to the default settings', () => {
+    expect(parseState('{"version":1}')).toEqual(defaultState)
+    expect(parseState(JSON.stringify({ version: 1, settings: { restSeconds: 30 }, cycle: 'x' }))).toEqual(defaultState)
+    expect(parseState('{"version":"1"}')).toBeNull()
+  })
+
+  it('reads back the migrated state as version 2', () => {
+    const migrated = parseState(JSON.stringify({ version: 1, settings: { sound: false }, log: [] }))
+    expect(parseState(JSON.stringify(migrated))).toEqual(migrated)
+  })
+
+  it('drops the old session kinds from a version 2 file', () => {
+    const old = [
+      { day: '2027-01-04', kind: 'renfo_A', finishedAt: '2027-01-04T18:00:00.000Z' },
+      { day: '2027-01-09', kind: 'fractionne', finishedAt: '2027-01-09T18:00:00.000Z' },
+    ]
+    const kept = { day: '2027-01-08', kind: 'circuit', finishedAt: '2027-01-08T18:00:00.000Z' }
+    expect(parseState(JSON.stringify({ version: 2, log: [...old, kept] }))?.log).toEqual([kept])
+  })
+})
+
+describe('loadState', () => {
+  afterEach(() => {
+    vi.unstubAllGlobals()
+  })
+
+  it('starts a version 1 progress saved on the phone over', () => {
+    const saved = {
+      version: 1,
+      startDate: '2026-11-23',
+      settings: { ...defaultState.settings, theme: 'dark' },
+      log: [{ day: '2026-11-24', kind: 'renfo_A', finishedAt: '2026-11-24T18:00:00.000Z' }],
+      runShift: 1,
+      checkIns: [],
+      cycle: defaultState.cycle,
+    }
+    vi.stubGlobal('localStorage', { getItem: () => JSON.stringify(saved) })
+    expect(loadState()).toEqual({ ...defaultState, settings: saved.settings })
   })
 })
