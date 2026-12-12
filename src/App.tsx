@@ -3,6 +3,7 @@ import { TabBar } from './components/TabBar'
 import { useCycleBackgroundSync } from './lib/cycleSync'
 import { screenEnter, type ScreenEnter } from './lib/navigation'
 import { useRoute } from './lib/router'
+import { useWaterStatusSync } from './lib/useWater'
 import { CheckIn } from './screens/CheckIn'
 import { History } from './screens/History'
 import { ExerciseSheet } from './screens/ExerciseSheet'
@@ -81,6 +82,7 @@ function screenFor(route: string): ReactNode {
 export function App() {
   const route = useRoute()
   useCycleBackgroundSync()
+  useWaterStatusSync()
 
   // The animation depends on where she comes from; nothing plays on the first load.
   const [visit, setVisit] = useState<{ route: string; enter?: ScreenEnter }>({ route })

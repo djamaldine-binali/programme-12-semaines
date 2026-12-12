@@ -67,3 +67,8 @@ export async function saveGoalMl(ml: number): Promise<void> {
   await run('settings', 'readwrite', (store) => store.put(ml, 'waterGoalMl'))
   announceChange()
 }
+
+// The service worker sends the water status itself when she answers a notification: it needs the address.
+export async function saveFunctionsUrl(url: string): Promise<void> {
+  await run('settings', 'readwrite', (store) => store.put(url, 'functionsUrl'))
+}

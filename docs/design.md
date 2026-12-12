@@ -558,7 +558,7 @@ Ton cycle, ton bilan, tes rappels      --mute
  ( Faire mon bilan )                  secondaire (« Modifier mon bilan » s'il existe)
  ─────────────────────────────────
  Suivi des séances                  ›  détail : « 2 semaines complètes sur 12 »
- Eau                                ›  détail : « 2 L par jour, rappels de 10 h à 20 h »
+ Eau                                ›  détail : « 2 L par jour, rappels de 9 h à 21 h »
  Réglages                           ›  détail : « Repos, sons, thème, sauvegarde »
  ─────────────────────────────────
  Au quotidien                         h2 ; daily_life en liste à filets : titre 600 + texte
