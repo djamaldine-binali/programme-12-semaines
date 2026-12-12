@@ -1,22 +1,67 @@
 .screen {
   display: flex;
   flex-direction: column;
-  gap: 16px;
   min-height: 100dvh;
-  max-width: 36rem;
+  max-width: var(--content-max);
   margin: 0 auto;
-  padding: env(safe-area-inset-top) var(--gutter) 0;
+}
+
+/* Diagram zone on the lilac background, taking the free height above the sheet. */
+.picture {
+  display: grid;
+  flex: 1;
+  place-items: center;
+  min-height: 180px;
+  padding: 16px var(--gutter);
+}
+
+.picture > [role='img'] {
+  width: 100%;
+}
+
+.screen:has(> .picture) > .sheet {
+  flex-grow: 0;
+}
+
+/* Title zone on the lilac background, for the intros. */
+.lead {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px var(--gutter) 24px;
+}
+
+.lead h1 {
+  font-size: 1.75rem;
+  line-height: 1.15;
+}
+
+.plan {
+  color: var(--ink-soft);
+  font-size: 1.0625rem;
+  font-weight: 600;
+}
+
+.sheet {
+  /* Hook for the :has() rule above; the look comes from the Cocon sheet. */
+  min-width: 0;
 }
 
 /* The main action stays under the thumb, even when the video pushes the content down. */
 .actions {
+  --raised: var(--fill);
   position: sticky;
   bottom: 0;
   display: flex;
   flex-direction: column;
   gap: 12px;
-  margin: 0 calc(var(--gutter) * -1);
-  padding: 16px var(--gutter) calc(env(safe-area-inset-bottom) + 12px);
-  background: var(--bg);
+  margin: auto calc(var(--gutter) * -1) 0;
+  padding: 12px var(--gutter) calc(env(safe-area-inset-bottom) + 12px);
   border-top: 1px solid var(--line);
+  background: var(--surface);
+}
+
+.nav {
+  display: flex;
+  justify-content: space-between;
 }

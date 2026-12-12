@@ -37,15 +37,15 @@ export function GuidedRunner({ phases, markMessage, onDone, children }: GuidedRu
   const showMark = markReached && markMessage !== undefined
 
   return (
-    <div className={styles.hold}>
+    <div className={styles.running}>
       <TimerDisplay
         remainingMs={remainingMs}
         phase={phase.label}
         detail={phase.detail}
         next={next?.label}
-        tone={phase.tone}
+        effort={phase.tone === 'course'}
       />
-      <p className={styles.mark}>
+      <p className={styles.ending}>
         <span aria-live="polite">{showMark && markMessage}</span>
         {!showMark && `Fin dans ${formatDuration(totalLeftS)} environ`}
       </p>

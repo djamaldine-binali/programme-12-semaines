@@ -59,3 +59,9 @@ export function startedWeeks(startDate: DayKey, today: DayKey, log: LogEntry[]):
   const currentWeek = Math.min(TOTAL_WEEKS, Math.floor(elapsed / 7) + 1)
   return Array.from({ length: currentWeek }, (_, index) => weekProgress(startDate, currentWeek - index, log))
 }
+
+/** "2 semaines complètes sur 12" */
+export function describeCompleteWeeks(weeks: WeekProgress[]): string {
+  const count = weeks.filter((week) => week.complete).length
+  return `${count} ${count > 1 ? 'semaines complètes' : 'semaine complète'} sur ${TOTAL_WEEKS}`
+}

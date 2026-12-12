@@ -54,3 +54,9 @@ export function locate(phases: TimedPhase[], elapsed: number): Position {
 export function displaySeconds(remainingMs: number): number {
   return Math.ceil(remainingMs / 1000)
 }
+
+/** Share of the phase still to go, for the ring: 1 at the start, 0 at the end. */
+export function remainingShare(remainingMs: number, durationMs: number): number {
+  if (durationMs <= 0) return 0
+  return Math.min(1, Math.max(0, remainingMs / durationMs))
+}

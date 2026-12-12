@@ -1,18 +1,13 @@
 import { useState } from 'react'
+import type { HoldStep } from '../lib/holdSteps'
 import { useCue } from '../lib/useCue'
 import { useSequenceTimer } from '../lib/useSequenceTimer'
-import type { HoldStep } from '../lib/holdSteps'
+import { SessionSheet } from './SessionSheet'
 import styles from './timerLayout.module.css'
 import { TimerControls } from './TimerControls'
-import { TimerDisplay } from './TimerDisplay'
+import { TimerRing } from './TimerRing'
 
-interface HoldTimerProps {
-  steps: HoldStep[]
-  tone: 'renfo' | 'recup'
-  onDone: () => void
-}
-
-export function HoldTimer({ steps, tone, onDone }: HoldTimerProps) {
+export function HoldTimer({ steps, onDone }: { steps: HoldStep[]; onDone: () => void }) {
   const cue = useCue()
   const [markedStep, setMarkedStep] = useState(-1)
   const timer = useSequenceTimer(steps, {
@@ -27,15 +22,19 @@ export function HoldTimer({ steps, tone, onDone }: HoldTimerProps) {
     },
   })
   const { index, remainingMs } = timer.position
+  const step = steps[index]
   const isLast = index === steps.length - 1
 
   return (
-    <div className={styles.hold}>
-      <TimerDisplay remainingMs={remainingMs} phase={steps[index].label} next={steps[index + 1]?.label} tone={tone} />
-      <p className={styles.mark} aria-live="polite">
-        {markedStep === index ? 'Tu as fait le minimum : continue si tu peux, ou arrête-toi.' : ''}
-      </p>
+    <SessionSheet>
+      <div className={styles.timer}>
+        <TimerRing remainingMs={remainingMs} durationMs={step.durationMs} label={step.label} />
+        {steps[index + 1] && <p className={styles.next}>Ensuite&nbsp;: {steps[index + 1].label}</p>}
+        <p className={styles.mark} aria-live="polite">
+          {markedStep === index ? 'Tu as fait le minimum : continue si tu peux, ou arrête-toi.' : ''}
+        </p>
+      </div>
       <TimerControls timer={timer} skipLabel={isLast ? 'Terminer' : 'Passer'} />
-    </div>
+    </SessionSheet>
   )
 }

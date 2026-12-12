@@ -4,6 +4,7 @@ import { activityInfo } from '../lib/activities'
 import { plannedDaysDone } from '../lib/progress'
 import { addDays, weekPlan, weekStart, type DayKey } from '../lib/schedule'
 import { useAppState } from '../state/appStateContext'
+import cocon from './cocon.module.css'
 import styles from './WeekList.module.css'
 
 const shortDays = ['Lun', 'Mar', 'Mer', 'Jeu', 'Ven', 'Sam', 'Dim']
@@ -26,30 +27,31 @@ export function WeekList({ startDate, week, today }: WeekListProps) {
   )
 
   return (
-    <section aria-labelledby="week-title">
-      <h2 id="week-title" className={styles.title}>
-        Ta semaine
-      </h2>
-      <p className={styles.hint}>Touche un jour pour faire sa séance, même si ce n'est pas le bon jour.</p>
-      <ol className={styles.list}>
+    <section className={cocon.section} aria-labelledby="week-title">
+      <h2 id="week-title">Cette semaine</h2>
+      <p className={`${cocon.help} ${styles.hint}`}>
+        Touche un jour pour faire sa séance, même si ce n'est pas le bon jour.
+      </p>
+      <ol className={cocon.list}>
         {days.map((info, weekday) => {
           const day = addDays(monday, weekday)
-          const isToday = day === today
           return (
             <li key={day}>
-              <a href={`#${info.path}`} className={styles.row} aria-current={isToday ? 'date' : undefined}>
+              <a href={`#${info.path}`} className={cocon.rowLink} aria-current={day === today ? 'date' : undefined}>
                 <span className={styles.day}>
                   <abbr title={program.week_template[weekday].day}>{shortDays[weekday]}</abbr>
                 </span>
-                <span className={`${styles.chip} ${styles[info.tone]}`} aria-hidden="true" />
-                <span className={styles.label}>{info.title}</span>
+                <span className={cocon.rowText}>
+                  <span className={cocon.rowTitle}>{info.title}</span>
+                  <span className={cocon.rowDetail}>{info.summary}</span>
+                </span>
                 {done[weekday] ? (
-                  <span className={styles.done}>
+                  <span className={cocon.rowDone}>
                     <Check size={20} aria-hidden="true" />
                     Fait
                   </span>
                 ) : (
-                  <ChevronRight size={18} aria-hidden="true" className={styles.chevron} />
+                  <ChevronRight size={18} aria-hidden="true" className={cocon.chevron} />
                 )}
               </a>
             </li>

@@ -1,0 +1,20 @@
+.walk {
+  --raised: var(--surface);
+}
+
+.demo summary {
+  list-style: none;
+  cursor: pointer;
+}
+
+.demo summary::-webkit-details-marker {
+  display: none;
+}
+
+.demo[open] summary svg {
+  rotate: 180deg;
+}
+
+.demo > div {
+  padding: 8px 0 4px;
+}

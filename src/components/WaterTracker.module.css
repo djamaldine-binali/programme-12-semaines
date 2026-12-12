@@ -1,93 +1,118 @@
-.tracker {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-.amount {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  color: var(--water);
-  font-weight: 600;
-}
-
-.amount span {
-  color: var(--mute);
-}
-
-.amount strong {
-  color: var(--ink);
-  font-family: var(--font-title);
-  font-size: 1.75rem;
-  font-weight: 850;
-}
-
-.bar {
-  height: 12px;
-  overflow: hidden;
-  border-radius: 6px;
-  background: var(--water-soft);
-}
-
-.bar span {
-  display: block;
-  height: 100%;
-  border-radius: 6px;
-  background: var(--water);
-  transition: width 0.3s ease-out;
-}
-
-.status {
-  color: var(--mute);
-}
-
-.actions {
+.glasses {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 8px;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+  justify-items: center;
+  gap: 4px;
 }
 
-.add {
-  display: inline-flex;
-  justify-content: center;
-  align-items: center;
-  gap: 6px;
-  min-height: 56px;
-  border: 0;
-  border-radius: var(--radius-small);
-  background: var(--water-soft);
-  color: var(--water);
-  font-weight: 700;
-  transition: transform 0.1s ease-out;
-}
-
-.add:active {
-  transform: scale(0.97);
-}
-
-.label {
+/* The glasses keep their 30 px row; the padding only gives the thumb a 44 px target. */
+.glass {
+  position: relative;
   display: flex;
-  flex-direction: column;
-  align-items: flex-start;
+  justify-content: center;
+  width: 100%;
+  margin-block: -7px;
+  padding: 7px 0;
+  border: 0;
+  background: none;
+}
+
+.outline {
+  fill: var(--surface);
+  stroke: var(--ink);
+  stroke-width: 1.6;
+  stroke-linejoin: round;
+}
+
+.water {
+  fill: var(--ink);
+  transform-origin: bottom;
+  transform-box: fill-box;
+}
+
+/* Shown only with the animation: without motion, the status line already says the new amount. */
+.gain {
+  display: none;
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  translate: -50% 0;
+  color: var(--ink);
+  font-family: var(--font-numbers);
+  font-size: 0.875rem;
+  font-weight: 700;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  button.glass {
+    transition: transform var(--duration-press) ease-out;
+  }
+
+  button.glass:active {
+    transform: scale(0.92);
+  }
+
+  .glass[data-filling] .water {
+    animation: water-rise 600ms var(--ease-out) calc(var(--order, 0) * 150ms) both;
+  }
+
+  .gain {
+    display: block;
+    animation: gain-float 1200ms var(--ease-out) forwards;
+  }
+}
+
+/* The water overshoots a little, then settles. */
+@keyframes water-rise {
+  from {
+    transform: scaleY(0);
+  }
+  60% {
+    transform: scaleY(1);
+  }
+  80% {
+    transform: scaleY(0.9);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes gain-float {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  20% {
+    opacity: 1;
+  }
+  70% {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+}
+
+.add > button {
+  gap: 6px;
+  padding-inline: 12px;
   line-height: 1.2;
 }
 
-.small {
-  font-size: 0.875rem;
-  font-weight: 500;
+.amount {
+  white-space: nowrap;
+}
+
+.status {
+  color: var(--ink-soft);
+  font-size: 0.9375rem;
 }
 
 .undo {
-  display: inline-flex;
-  align-items: center;
   align-self: flex-start;
-  gap: 6px;
-  min-height: 40px;
-  padding: 0;
-  border: 0;
-  background: none;
-  color: var(--mute);
-  font-size: 0.9375rem;
-  font-weight: 600;
 }

@@ -1,0 +1,13 @@
+.item {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+}
+
+.item > :last-child {
+  flex: none;
+  max-width: 50%;
+  text-align: right;
+  white-space: normal;
+}

@@ -1,10 +1,10 @@
 import { useState } from 'react'
-import buttons from '../components/buttons.module.css'
+import cocon from '../components/cocon.module.css'
 import { FinishPanel } from '../components/FinishPanel'
-import guided from '../components/GuidedSession.module.css'
 import { HoldTimer } from '../components/HoldTimer'
 import { SessionHeader } from '../components/SessionHeader'
 import layout from '../components/sessionLayout.module.css'
+import { SessionSheet } from '../components/SessionSheet'
 import { program } from '../data/program'
 import { routineHoldSteps } from '../lib/holdSteps'
 import { parseRoutineHold } from '../lib/routineDose'
@@ -12,6 +12,7 @@ import { unlockAudio } from '../lib/sound'
 import { navigate } from '../lib/router'
 import { useWakeLock } from '../lib/useWakeLock'
 import { useLogSession } from '../state/useLogSession'
+import styles from './Routine.module.css'
 import { RoutineStep } from './RoutineStep'
 
 type Stage = 'intro' | 'step' | 'holding' | 'finished'
@@ -65,46 +66,42 @@ export function Routine({ kind }: { kind: 'posture' | 'etirements' }) {
   }
 
   if (stage === 'finished' && finishedAt) {
-    return (
-      <div className={layout.screen}>
-        <FinishPanel title={`${title}\u00a0: c'est fait`} finishedAt={finishedAt} offerStretch={false} />
-      </div>
-    )
+    return <FinishPanel title={`${title}\u00a0: c'est fait`} finishedAt={finishedAt} offerStretch={false} />
   }
 
   if (stage === 'intro') {
     return (
       <div className={layout.screen}>
         <SessionHeader title={title} confirmQuit={false} />
-        <div className={guided.intro}>
-          <div>
-            <h1>{title}</h1>
-            <p className={guided.muted}>
-              {durationText}, {routine.when}.
-            </p>
-          </div>
-          {holdNote && <p>{holdNote}</p>}
-          <ol className={guided.steps}>
+        <div className={layout.lead}>
+          <h1>{title}</h1>
+          <p className={cocon.muted}>
+            {durationText}, {routine.when}.
+          </p>
+        </div>
+        <SessionSheet>
+          {holdNote && <p className={cocon.soft}>{holdNote}</p>}
+          <ol className={cocon.list}>
             {routine.items.map((routineItem) => (
-              <li key={routineItem.exercise}>
-                <span>{program.exercises[routineItem.exercise].name}</span>
-                <span className={guided.muted}>{routineItem.dose}</span>
+              <li key={routineItem.exercise} className={`${cocon.row} ${styles.item}`}>
+                <span className={cocon.rowTitle}>{program.exercises[routineItem.exercise].name}</span>
+                <span className={cocon.rowValue}>{routineItem.dose}</span>
               </li>
             ))}
           </ol>
-        </div>
-        <div className={layout.actions}>
-          <button
-            type="button"
-            className={`${buttons.button} ${buttons.recup} ${buttons.block}`}
-            onClick={() => {
-              unlockAudio()
-              setStage('step')
-            }}
-          >
-            Démarrer
-          </button>
-        </div>
+          <div className={layout.actions}>
+            <button
+              type="button"
+              className={`${cocon.button} ${cocon.primary} ${cocon.block}`}
+              onClick={() => {
+                unlockAudio()
+                setStage('step')
+              }}
+            >
+              Démarrer
+            </button>
+          </div>
+        </SessionSheet>
       </div>
     )
   }
@@ -115,9 +112,10 @@ export function Routine({ kind }: { kind: 'posture' | 'etirements' }) {
         title={title}
         progress={`${index + 1} sur ${routine.items.length}`}
         confirmQuit={index > 0 || stage === 'holding'}
+        segments={{ count: routine.items.length, current: index }}
       />
       {stage === 'holding' && hold ? (
-        <HoldTimer steps={routineHoldSteps(hold)} tone="recup" onDone={() => advance(true)} />
+        <HoldTimer steps={routineHoldSteps(hold)} onDone={() => advance(true)} />
       ) : (
         <RoutineStep
           key={index}

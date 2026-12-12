@@ -1,4 +1,4 @@
-import styles from './Settings.module.css'
+import cocon from '../components/cocon.module.css'
 
 interface ChoiceGroupProps<T extends string | number> {
   legend: string
@@ -16,22 +16,31 @@ export function ChoiceGroup<T extends string | number>({
   onChange,
   stacked = false,
 }: ChoiceGroupProps<T>) {
+  const radios = options.map((option) => (
+    <label key={option.value} className={stacked ? cocon.radioRow : cocon.segment}>
+      <input
+        type="radio"
+        name={legend}
+        className={stacked ? undefined : 'visually-hidden'}
+        checked={option.value === value}
+        onChange={() => onChange(option.value)}
+      />
+      {option.label}
+    </label>
+  ))
+
   return (
-    <fieldset className={styles.choices}>
+    <fieldset className={cocon.choices}>
       <legend>{legend}</legend>
-      <div className={stacked ? styles.choiceStack : styles.choiceRow}>
-        {options.map((option) => (
-          <label key={option.value} className={styles.choice}>
-            <input
-              type="radio"
-              name={legend}
-              checked={option.value === value}
-              onChange={() => onChange(option.value)}
-            />
-            {option.label}
-          </label>
-        ))}
-      </div>
+      {stacked ? (
+        <ul className={cocon.list}>
+          {radios.map((radio) => (
+            <li key={radio.key}>{radio}</li>
+          ))}
+        </ul>
+      ) : (
+        <div className={cocon.segmented}>{radios}</div>
+      )}
     </fieldset>
   )
 }

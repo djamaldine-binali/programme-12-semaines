@@ -65,27 +65,20 @@ export function Workout({ sessionId }: { sessionId: 'A' | 'B' }) {
   }
 
   if (stage === 'finished' && finishedAt) {
-    return (
-      <div className={layout.screen}>
-        <FinishPanel title={`${session.title} terminée`} finishedAt={finishedAt} offerStretch />
-      </div>
-    )
+    return <FinishPanel title={`${session.title} terminée`} finishedAt={finishedAt} offerStretch />
   }
 
   return (
     <div className={layout.screen}>
       <SessionHeader
         title={session.title}
-        progress={`Exercice ${index + 1} sur ${steps.length}`}
+        progress={`${index + 1} sur ${steps.length}`}
         confirmQuit={index > 0 || doneSets > 0 || stage !== 'ready'}
+        segments={{ count: steps.length, current: index }}
       />
 
       {stage === 'holding' && holdTarget && (
-        <HoldTimer
-          steps={holdSteps(holdTarget.min, holdTarget.max, step.dose.per_side)}
-          tone="renfo"
-          onDone={completeSet}
-        />
+        <HoldTimer steps={holdSteps(holdTarget.min, holdTarget.max, step.dose.per_side)} onDone={completeSet} />
       )}
 
       {stage === 'resting' && (

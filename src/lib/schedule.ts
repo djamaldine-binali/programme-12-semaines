@@ -107,6 +107,13 @@ export function programDay(startDate: DayKey, today: DayKey): ProgramDay {
   }
 }
 
+/** Weeks started so far: none before the start, all of them after week 12. */
+export function weeksReached(day: ProgramDay): number {
+  if (day.phase === 'before') return 0
+  if (day.phase === 'after') return TOTAL_WEEKS
+  return day.week
+}
+
 export interface SessionContext {
   week: number
   month: number

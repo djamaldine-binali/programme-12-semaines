@@ -4,8 +4,8 @@ import { defineConfig } from 'vite'
 import { VitePWA } from 'vite-plugin-pwa'
 
 export default defineConfig({
-  // GitHub Pages serves the app from /<repository>/; dev and preview use the same path.
-  base: '/programme-12-semaines/',
+  // Relative paths: the same build runs under /<repository>/ on GitHub Pages and at the root of any other server.
+  base: './',
   plugins: [
     react(),
     VitePWA({
@@ -22,8 +22,8 @@ export default defineConfig({
         scope: '.',
         display: 'standalone',
         orientation: 'portrait',
-        background_color: '#fffaf3',
-        theme_color: '#fffaf3',
+        background_color: '#f3f0f7',
+        theme_color: '#f3f0f7',
         icons: [
           { src: 'pwa-192.png', sizes: '192x192', type: 'image/png' },
           { src: 'pwa-512.png', sizes: '512x512', type: 'image/png' },
@@ -31,8 +31,7 @@ export default defineConfig({
         ],
       },
       workbox: {
-        // Only the Latin font subsets are used; the others never load.
-        globPatterns: ['**/*.{js,css,html}', 'assets/*-latin-*.woff2'],
+        globPatterns: ['**/*.{js,css,html}'],
         // Push and notification click handlers for the water reminders.
         importScripts: ['push-sw.js'],
       },

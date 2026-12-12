@@ -1,56 +1,13 @@
-.page {
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
-}
-
-.page h2 {
-  margin-bottom: 12px;
-}
-
-.muted {
-  color: var(--mute);
-}
-
-.summary {
-  font-family: var(--font-title);
-  font-size: 1.75rem;
-  font-stretch: 85%;
-  font-weight: 800;
-  line-height: 1.1;
-}
-
-.weeks {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
 .weekHeader {
   display: flex;
   justify-content: space-between;
-  margin-bottom: 6px;
-}
-
-.weekName {
-  font-weight: 650;
-}
-
-.complete {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  color: var(--ink);
-  font-weight: 600;
+  align-items: baseline;
+  margin-bottom: 8px;
 }
 
 .days {
-  display: grid;
-  grid-template-columns: repeat(7, 1fr);
-  gap: 4px;
+  display: flex;
+  gap: 6px;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -59,47 +16,18 @@
 .days li {
   display: grid;
   place-items: center;
-  height: 36px;
-  border-radius: 6px;
-  box-shadow: inset 0 0 0 1px var(--line);
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--fill);
   color: var(--mute);
-  font-size: 1rem;
-}
-
-.days li.renfo {
-  background: var(--coral-strong);
-  box-shadow: none;
-  color: var(--on-accent);
-}
-
-.days li.course {
-  background: var(--blue);
-  box-shadow: none;
-  color: var(--on-accent);
-}
-
-.days li.recup {
-  background: var(--sand);
-  box-shadow: none;
-  color: var(--ink);
-}
-
-.log {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  border-top: 1px solid var(--line);
-}
-
-.log li {
-  display: flex;
-  flex-direction: column;
-  padding: 10px 0;
-  border-bottom: 1px solid var(--line);
-}
-
-.logName {
+  font-size: 0.75rem;
   font-weight: 600;
+}
+
+.days li[data-done] {
+  background: var(--ink);
+  color: var(--surface);
 }
 
 .empty {
@@ -107,6 +35,9 @@
   flex-direction: column;
   align-items: center;
   gap: 16px;
-  padding: 28px 20px;
   text-align: center;
+}
+
+.empty p {
+  max-width: 32ch;
 }

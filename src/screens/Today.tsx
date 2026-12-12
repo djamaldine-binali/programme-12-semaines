@@ -15,5 +15,5 @@ export function Today() {
   const day = programDay(state.startDate, today)
   if (day.phase === 'before') return <WaitingScreen startDate={state.startDate} daysUntilStart={day.daysUntilStart} />
   if (day.phase === 'after') return <FinishedScreen startDate={state.startDate} today={today} />
-  return <TodayPlan startDate={state.startDate} day={day} today={today} />
+  return <TodayPlan day={day} today={today} />
 }

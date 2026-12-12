@@ -1,5 +1,14 @@
 import { describe, expect, it } from 'vitest'
-import { advanceClock, displaySeconds, elapsedMs, idleClock, locate, pauseClock, startClock } from './timer'
+import {
+  advanceClock,
+  displaySeconds,
+  elapsedMs,
+  idleClock,
+  locate,
+  pauseClock,
+  remainingShare,
+  startClock,
+} from './timer'
 
 const phases = [{ durationMs: 60_000 }, { durationMs: 120_000 }, { durationMs: 60_000 }]
 
@@ -52,5 +61,19 @@ describe('displaySeconds', () => {
     expect(displaySeconds(4_200)).toBe(5)
     expect(displaySeconds(1)).toBe(1)
     expect(displaySeconds(0)).toBe(0)
+  })
+})
+
+describe('remainingShare', () => {
+  it('goes from a full ring to an empty one', () => {
+    expect(remainingShare(60_000, 60_000)).toBe(1)
+    expect(remainingShare(15_000, 60_000)).toBe(0.25)
+    expect(remainingShare(0, 60_000)).toBe(0)
+  })
+
+  it('stays inside the ring when the clock overshoots', () => {
+    expect(remainingShare(-200, 60_000)).toBe(0)
+    expect(remainingShare(61_000, 60_000)).toBe(1)
+    expect(remainingShare(0, 0)).toBe(0)
   })
 })
