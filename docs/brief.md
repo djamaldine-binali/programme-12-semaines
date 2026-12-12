@@ -17,7 +17,7 @@ Commence par lire `program.json` en entier, puis ouvre `reference/version-web-ac
   - courir 25 à 30 minutes sans s'arrêter à la fin du programme.
 - **Le programme** :
   - 3 séances de renfo (bas du corps le lundi, haut du corps et dos le mercredi, circuit corps entier le vendredi) qui évoluent chaque mois ;
-  - une course le mardi, avec un plan semaine par semaine, et une course facile le samedi (l'étape de la semaine d'avant) ;
+  - une course le mardi, avec un plan semaine par semaine, et une course facile le samedi (l'étape juste avant celle du mardi, l'étape 1 en semaine 1) ;
   - une marche et la routine de posture le jeudi, une marche longue de 30 min le dimanche ;
   - des étirements après chaque séance ;
   - des conseils d'alimentation et de vie quotidienne.
@@ -97,7 +97,7 @@ Crée des types TypeScript qui décrivent exactement ce JSON, et importe-le tel 
 - À la fin, elle donne son ressenti (facile, ok ou dur). Si elle répond « dur », l'app propose de refaire cette étape la semaine suivante. Elle choisit, rien ne change automatiquement.
 
 ### Course facile du samedi et marche du dimanche
-- Le samedi, le même minuteur que le mardi, avec l'étape de la semaine d'avant (l'étape 1 en semaine 1), sans proposition de refaire ou de reculer une étape.
+- Le samedi, le même minuteur que le mardi, avec l'étape juste avant celle du mardi (l'étape 1 en semaine 1), sans proposition de refaire ou de reculer une étape.
 - Le dimanche, une marche guidée de 30 min, puis les étirements.
 
 ### Posture et étirements

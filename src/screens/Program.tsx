@@ -123,8 +123,7 @@ export function Program() {
             <div>
               <h3>Course facile du samedi</h3>
               <p className={`${cocon.soft} ${styles.paragraph}`}>
-                L'étape du mardi de la semaine d'avant, sans chercher à aller plus loin. En semaine 1, celle de la
-                semaine 1.
+                L'étape juste avant celle du mardi (l'étape 1 en semaine 1), sans chercher à aller plus loin.
               </p>
             </div>
 
