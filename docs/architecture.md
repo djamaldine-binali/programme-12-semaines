@@ -33,7 +33,7 @@ Demandé le 2026-12-13 pour repartir de zéro le lundi 14 décembre. Doses de d�
    - mercredi `renfo_haut` : Renfo haut du corps et dos (dos, bras, gainage, 20 à 30 min)
    - jeudi `marche_mobilite` : Marche et mobilité (marche rapide puis routine posture de 10 min, comme l'actuel `marche_posture`)
    - vendredi `circuit` : Circuit corps entier (20 à 30 min)
-   - samedi `course_facile` : Course facile, l'étape de course de la semaine précédente (semaine 1 : celle de la semaine 1), sans proposition de refaire ou reculer une étape
+   - samedi `course_facile` : Course facile, l'étape juste avant celle du mardi (l'étape 1 en semaine 1), sans proposition de refaire ou reculer une étape
    - dimanche `marche_longue` : Marche longue de 30 min puis étirements
    Le fractionné disparaît (activité, `saturday_intervals`, écran, textes). Plus de `renfo_A_ou_B` ni de remplacement du samedi en semaine allégée.
 2. [x] Séances (doses mois 1 / 2 / 3) :
