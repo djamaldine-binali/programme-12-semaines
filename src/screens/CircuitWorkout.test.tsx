@@ -169,10 +169,21 @@ describe('CircuitWorkout', () => {
     expect(rests).toBe(1)
   })
 
+  it('goes straight to the next round, without a rest, when the whole round was skipped', () => {
+    for (let index = 0; index < 6; index++) finishStep('skip')
+    expect(findType(render(), RestTimer)).toBeUndefined()
+    expect(textOf(step().props.dose as Element)).toBe('Tour 2 sur 2')
+    expect(step().props.exercise).toMatchObject({ name: exerciseName('squat_chaise') })
+  })
+
+  it('still rests after a round where only one exercise was done', () => {
+    finishStep('do')
+    for (let index = 0; index < 5; index++) finishStep('skip')
+    expect(findType(render(), RestTimer)).toBeDefined()
+  })
+
   it('records nothing and leaves when every exercise of every round was skipped', () => {
-    for (let index = 0; index < 6; index++) finishStep('skip')
-    endRest()
-    for (let index = 0; index < 6; index++) finishStep('skip')
+    for (let index = 0; index < 12; index++) finishStep('skip')
 
     expect(app.navigate).toHaveBeenCalledWith('/', { replace: true })
     expect(app.state.log).toEqual([])
@@ -180,9 +191,7 @@ describe('CircuitWorkout', () => {
   })
 
   it('records the circuit when only one exercise of the last round was done', () => {
-    for (let index = 0; index < 6; index++) finishStep('skip')
-    endRest()
-    for (let index = 0; index < 5; index++) finishStep('skip')
+    for (let index = 0; index < 11; index++) finishStep('skip')
     finishStep('do')
 
     expect(app.navigate).not.toHaveBeenCalled()

@@ -36,6 +36,7 @@ export function CircuitWorkout({ sessionId }: { sessionId: SessionId }) {
 
   const [position, setPosition] = useState<CircuitPosition>({ round: 1, index: 0 })
   const [exercisesDone, setExercisesDone] = useState(0)
+  const [doneBeforeRound, setDoneBeforeRound] = useState(0)
   const [stage, setStage] = useState<Stage>('ready')
   const [finishedAt, setFinishedAt] = useState<string | null>(null)
   useWakeLock(stage !== 'finished')
@@ -51,7 +52,10 @@ export function CircuitWorkout({ sessionId }: { sessionId: SessionId }) {
     setExercisesDone(count)
     if (next) {
       setPosition(next.position)
-      setStage(next.rest ? 'resting' : 'ready')
+      // A round where everything was skipped needs no rest.
+      const rest = next.rest && count > doneBeforeRound
+      if (next.rest) setDoneBeforeRound(count)
+      setStage(rest ? 'resting' : 'ready')
       return
     }
     // Skipping every exercise is not a session done.
