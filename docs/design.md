@@ -226,8 +226,8 @@ Même structure ; l'en-tête commence par un bouton retour rond.
 
 ```
 ┌──────────────────────────────┐ fond --bg
-│ (✕)      Séance A     2 sur 7│ barre de séance
-│ ▬▬ ▬▬ ▬▬ ▬▬ ▬▬ ▬▬ ▬▬         │ segments, un par exercice
+│(✕) Renfo bas du corps 2 sur 6│ barre de séance
+│ ▬▬ ▬▬ ▬▬ ▬▬ ▬▬ ▬▬            │ segments, un par exercice
 │                              │
 │       ┌────────────────┐     │ schéma sur --pic, coins 20
 │       │    schéma      │     │
@@ -367,7 +367,7 @@ Les chemins existants ne changent pas (rappels d'eau et favoris continuent de ma
 | Cuisine     | `CookingPot`      | `/repas`                                     | `/repas`, `/repas/courses`, `/repas/placard`, `/repas/recette/:id` |
 | Moi         | `CircleUserRound` | `/moi` (nouvel écran, composé de l'existant) | `/moi`, `/suivi`, `/bilan`, `/eau`, `/reglages`                    |
 
-Sans barre d'onglets : `/seance/A`, `/seance/B`, `/course`, `/fractionne`, `/marche`, `/routine/posture`, `/routine/etirements`, et désormais `/eau/rappel/:ml` (écran d'une seule action, ouvert depuis une notification).
+Sans barre d'onglets : `/seance/bas`, `/seance/haut`, `/seance/circuit` (toute séance de `program.sessions`), `/course`, `/course/facile`, `/marche`, `/routine/posture`, `/routine/etirements`, et désormais `/eau/rappel/:ml` (écran d'une seule action, ouvert depuis une notification).
 
 `/conseils` disparaît : son `case` est retiré de `screenFor`, la route tombe sur Aujourd'hui par défaut.
 
@@ -408,10 +408,10 @@ Semaine 2 sur 12, mois 1                 qui déborde de 14 px sur la feuille
 [ligne cycle, seulement si les règles ont commencé il y a peu]
 ╭───────────────────────────────────╮
  Ta séance du jour                    étiquette
- Séance A                             h2 1.875rem
- 7 exercices en 2 séries…             summary, --ink-soft
+ Renfo bas du corps                   h2 1.875rem
+ Fessiers et cuisses, 25 à 35 min     summary, --ink-soft
  Semaine allégée : …                  seulement si deload, 0.875rem --mute
- (          Commencer             )   PRINCIPAL ; « Faire la routine posture » le dimanche
+ (          Commencer             )   PRINCIPAL
  ─────────────────────────────────
  Eau                   0,75 L sur 2 L h2 + quantité (valeur en 600 --ink)
  ▯▯▯▮▮▮▮▮                             un verre par 25 cl de l'objectif, aria-hidden
@@ -450,24 +450,25 @@ Semaine 2 sur 12, mois 1                 --mute (+ « , semaine allégée »)
 ╭───────────────────────────────────╮
  Cette semaine                        h2
  Touche un jour pour faire sa séance…  aide 0.875rem --mute
- Lun  Séance A                   ✓ Fait     WeekList, lignes cliquables vers la séance
-      7 exercices en 2 séries               titre + summary de activityInfo
+ Lun  Renfo bas du corps         ✓ Fait     WeekList, lignes cliquables vers la séance
+      Fessiers et cuisses, 25 à 35 min      titre + summary de activityInfo
  Mar  Course                        ›       ligne d'aujourd'hui : fond --fill,
  …                                          jour en 700 --ink (sinon 500 --mute)
  ─────────────────────────────────
  En plus                              h2
  Étirements                 5 à 8 min ›
- Les 34 fiches d'exercices          ›    vers /bibliotheque
+ Les 37 fiches d'exercices          ›    vers /bibliotheque
  ─────────────────────────────────
  Le programme                          h2
  [ Mois 1 | Mois 2 | Mois 3 ]          segmenté, mois en cours par défaut
  Semaines 1 à 4 · 8 000 pas par jour   --mute
- Séance A                             h3 + focus en --mute
+ Renfo bas du corps                   h3 + focus en --mute
    Squat sur chaise          2 × 10 ›  lignes vers la fiche ; « Nouvelle version » en
    …                                   étiquette 0.8125rem 600 --ink-soft sous le nom ;
- Séance B …                            ancienne dose en --mute sous la nouvelle
+ Renfo haut du corps et dos, Circuit … ancienne dose en --mute sous la nouvelle
  Course du mardi                      h3, liste non cliquable : Semaine n / description
- Fractionné du samedi                 h3, texte (+ marche de la semaine allégée)
+ Course facile du samedi              h3, texte
+ Marche longue du dimanche            h3, texte
  ─────────────────────────────────
  Les règles                           h2, liste à filets de 4 textes
  ─────────────────────────────────
@@ -485,19 +486,21 @@ Semaine 2 sur 12, mois 1                 --mute (+ « , semaine allégée »)
 
 ### Écrans de séance (sans onglets, entrée `sheet-up`)
 
-**`Workout` (`/seance/A`, `/seance/B`), étape `ExerciseStep`** : schéma 2.3. Feuille : h1 nom, dose 1.0625rem 600 `--ink-soft` (+ « · semaine allégée » en `--mute`), consigne, vidéo. Barre collante : `SetCounter` (« Série 1 sur 2 » 600 à gauche, barres 28 × 8 rayon 4 à droite, faites `--ink`, à faire `--track`), objectif (« 10 répétitions par jambe ») en `--ink-soft`, puis **Série faite** / **Lancer la série** (tenue) / **Exercice suivant** / **Terminer la séance**, puis la rangée « ‹ Précédent » et « Passer › » en boutons texte (Précédent désactivé au premier exercice, en `--mute` à 50 % d'opacité).
+**`Workout` (`/seance/bas`, `/seance/haut`), étape `ExerciseStep`** : schéma 2.3. Feuille : h1 nom, dose 1.0625rem 600 `--ink-soft` (+ « · semaine allégée » en `--mute`), consigne, vidéo. Barre collante : `SetCounter` (« Série 1 sur 2 » 600 à gauche, barres 28 × 8 rayon 4 à droite, faites `--ink`, à faire `--track`), objectif (« 10 répétitions par jambe ») en `--ink-soft`, puis **Série faite** / **Lancer la série** (tenue) / **Exercice suivant** / **Terminer la séance**, puis la rangée « ‹ Précédent » et « Passer › » en boutons texte (Précédent désactivé au premier exercice, en `--mute` à 50 % d'opacité).
+
+**`CircuitWorkout` (`/seance/circuit`, toute séance avec `circuit: true`)** : même étape (`StepLayout`), une série de chaque exercice à la suite. Dose : « Tour 1 sur 2 » (+ « · semaine allégée » en `--mute`), note de la dose en `--mute` (« genoux au sol »). Barre collante : objectif du tour en `--ink-soft`, puis **Exercice suivant** / **Fin du tour** / **Terminer la séance**, ou **Lancer la série** pour une tenue, puis Précédent (dans le tour seulement) et Passer. Pas de repos entre les exercices ; `RestTimer` entre les tours (« Ensuite : tour 2 sur 2, Squat sur chaise »), sauté si tout le tour a été passé.
 
 **Repos (`RestTimer`)** : la feuille remplace l'étape. Anneau centré de 200 px : piste `--line` 10 px, progression `--ink` 10 px `stroke-linecap: round`, qui part de midi ; au centre « Repos » 0.9375rem `--mute` et le temps en chiffres de l'anneau. La progression suit le temps restant à chaque tic du minuteur, sans transition CSS. Sous l'anneau : « Ensuite : **série 2 sur 3, Squat sur chaise** ». Barre collante : **Passer le repos**, puis le bouton texte « Pause » / « Reprendre ».
 
 **Tenue chronométrée (`HoldTimer`)** : même anneau ; au centre le libellé de la phase (« Tiens », « Change de côté ») et le temps. Message « Tu as fait le minimum… » en `--ink-soft`, `aria-live`. Barre collante : deux secondaires côte à côte, « Pause » et « Passer » / « Terminer ». Pas de bouton principal pendant la tenue.
 
-**`Run`, `Intervals`, `LongWalk` : intro (`GuidedSession`)** : barre de séance sans segments. Zone lilas : h1 (« Course de la semaine 2 »), plan en 1.0625rem 600 `--ink-soft` (« 6 × 1 min de course, 1 min 30 de marche »). Feuille : durée totale et allure en texte ; « Trop dur ou douloureux » dans un bloc de note (fond `--fill`, rayon `--radius`, `padding: 16px`, titre 600 `--ink` puis texte `--ink-soft`) ; fractionné maison : fiche de démonstration dans un `details` dont le `summary` est une ligne de liste à chevron vers le bas. Semaine allégée du fractionné : bloc de note avec un secondaire « Faire la marche ». Barre collante : **Démarrer**.
+**`Run` (`/course`, `/course/facile`), `LongWalk` : intro (`GuidedSession`)** : barre de séance sans segments. Zone lilas : h1 (« Course de la semaine 2 », « Course facile », « Marche longue »), plan en 1.0625rem 600 `--ink-soft` (« 6 × 1 min de course, 1 min 30 de marche »). Feuille : durée totale et allure en texte ; « Trop dur ou douloureux » dans un bloc de note (fond `--fill`, rayon `--radius`, `padding: 16px`, titre 600 `--ink` puis texte `--ink-soft`). Barre collante : **Démarrer**.
 
 **Pendant la séance guidée (`GuidedRunner`)** : grand panneau qui prend la hauteur libre (`flex: 1`, rayon `--radius-sheet`, `margin: 8px var(--gutter)`, contenu centré). Phase d'effort (`tone: course`) : fond `--ink`, texte `--surface`. Phase de marche ou de récup : fond `--surface`, texte `--ink`. Dans le panneau : la phase en Fraunces 2rem 600, les chiffres en grand, le détail (« 2 sur 6 ») 1.25rem 600, « Ensuite : marche » en 1.0625rem à 75 % d'opacité. Le contraste fort d'un panneau à l'autre se lit à bout de bras en courant. Sous le panneau : « Fin dans 18 min environ » ou le message d'objectif en `--ink-soft`. Barre collante : deux secondaires « Pause » et « Phase suivante » / « Terminer ».
 
 **`Routine` (`/routine/posture`, `/routine/etirements`)** : intro comme la séance guidée : h1 « Posture », « 10 min, le soir. » en `--mute`, note de tenue en texte, exercices en liste à filets (nom 600, dose à droite en `--ink-soft`), **Démarrer** en barre collante. Étape (`RoutineStep`) comme `ExerciseStep`, avec **Fait, suivant** / **Fait, terminer** ou **Lancer le minuteur**, puis Précédent et Passer.
 
-**Fin de séance (`FinishPanel`)** : zone lilas avec la loutre de 150 px centrée, à la place de la grande coche. Feuille : h1 « Séance A terminée », « C'est noté dans ton suivi. » en `--ink-soft`. Ressenti : légende « Comment tu l'as vécue ? » + segmenté Facile / Ok / Dur. Puis les ajouts éventuels (`RunAdjustment`), puis « Écoute ton corps » en bloc de note. Barre collante : avec étirements, texte `stretch_after` puis **Enchaîner les étirements** et un secondaire « Retour à l'accueil » ; sans étirements, **Retour à l'accueil**.
+**Fin de séance (`FinishPanel`)** : zone lilas avec la loutre de 150 px centrée, à la place de la grande coche. Feuille : h1 « Séance terminée » (« Course terminée », « Marche terminée »…), « C'est noté dans ton suivi. » en `--ink-soft`. Ressenti : légende « Comment tu l'as vécue ? » + segmenté Facile / Ok / Dur. Puis les ajouts éventuels (`RunAdjustment`), puis « Écoute ton corps » en bloc de note. Barre collante : avec étirements, texte `stretch_after` puis **Enchaîner les étirements** et un secondaire « Retour à l'accueil » ; sans étirements, **Retour à l'accueil**.
 
 **`RunAdjustment`** : deux blocs séparés par un filet : la question en texte, puis un secondaire (« Refaire cette étape », « Revenir à l'étape d'avant »). Après le choix : la confirmation dans un bloc de note.
 
