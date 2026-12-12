@@ -110,6 +110,16 @@ describe('CircuitWorkout', () => {
     ])
   })
 
+  it('says to keep the knees down for the side plank in month 1 only', () => {
+    for (let index = 0; index < 5; index++) finishStep('do')
+    expect(step().props).toMatchObject({ exercise: { name: exerciseName('gainage_lat') }, note: 'genoux au sol' })
+
+    startCircuit(5)
+    for (let index = 0; index < 5; index++) finishStep('do')
+    expect(step().props.exercise).toMatchObject({ name: exerciseName('gainage_lat') })
+    expect(step().props.note).toBeUndefined()
+  })
+
   it('rests with the chosen time after the last exercise of a round, then starts the next round', () => {
     for (let index = 0; index < 6; index++) finishStep('do')
     const rest = findType(render(), RestTimer)

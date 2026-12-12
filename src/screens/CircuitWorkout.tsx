@@ -103,6 +103,7 @@ export function CircuitWorkout({ sessionId }: { sessionId: SessionId }) {
               {context.deload && <span> · semaine allégée</span>}
             </p>
           }
+          note={step.dose.note ?? undefined}
           isFirst={position.index === 0}
           onPrevious={() => setPosition({ ...position, index: position.index - 1 })}
           onSkip={() => advance(false)}
