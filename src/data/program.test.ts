@@ -4,11 +4,13 @@ import { program } from './program'
 const exerciseIds = new Set(Object.keys(program.exercises))
 
 describe('program.json matches the types', () => {
-  it('has 34 exercises keyed by their own id', () => {
-    expect(exerciseIds.size).toBe(34)
+  it('has 37 exercises keyed by their own id', () => {
+    expect(exerciseIds.size).toBe(37)
     for (const [key, exercise] of Object.entries(program.exercises)) {
       expect(exercise.id).toBe(key)
       expect(exercise.diagram_svg.startsWith('<svg')).toBe(true)
+      expect(exercise.youtube_id).toMatch(/^[\w-]{11}$/)
+      expect(exercise.youtube_url).toBe(`https://www.youtube.com/watch?v=${exercise.youtube_id}`)
     }
   })
 

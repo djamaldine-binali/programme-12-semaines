@@ -15,15 +15,24 @@ describe('appearancesOf', () => {
 })
 
 describe('exercisesByGroup', () => {
-  it('puts each of the 34 exercises in exactly one group', () => {
+  it('puts each of the 37 exercises in exactly one group', () => {
     const all = exercisesByGroup().flatMap((group) => group.ids)
-    expect(all).toHaveLength(34)
-    expect(new Set(all).size).toBe(34)
+    expect(all).toHaveLength(37)
+    expect(new Set(all).size).toBe(37)
   })
 
   it('keeps the harder versions that left the sessions in a last group', () => {
     const later = exercisesByGroup().find((group) => group.group === 'Pour plus tard')
-    expect(later?.ids).toEqual(['pont_1j', 'bulgares', 'pompes', 'planche_touches', 'dips_tendues'])
+    expect(later?.ids).toEqual([
+      'pont_1j',
+      'bulgares',
+      'pompes',
+      'planche_touches',
+      'dips_tendues',
+      'rowing_sac',
+      'ytw',
+      'superman',
+    ])
   })
 })
 

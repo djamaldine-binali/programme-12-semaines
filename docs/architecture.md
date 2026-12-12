@@ -40,7 +40,7 @@ Demandé le 2026-12-13 pour repartir de zéro le lundi 14 décembre. Doses de d�
    - `bas` : squat_chaise 2×10, 3×12, puis squat 3×12 ; pont 2×12, 3×15, puis pont_chaise 3×12 ; fentes 2×8, 3×10, 3×12 / jambe ; abduction 2×12, 3×15, 3×20 / côté ; kickback 2×12, 3×15, 3×20 / côté ; chaise_mur 2×20–30 s, 3×30–40 s, 3×45–60 s.
    - `haut` : pompes_chaise 2×6–10, 3×10–12, puis pompes_genoux 3×5–8 ; rowing_sac 2×10, 3×12, 3×15 ; dips 2×5–8, 3×8, 3×10 ; ytw 2×5, 3×6, 3×8 (chaque lettre) ; superman 2×8, 3×10, 3×12 ; planche 2×15–20 s, 3×20–30 s, 3×30–45 s.
    - `circuit` (une série de chaque exercice à la suite, puis repos, et on recommence ; 2 tours au mois 1, 3 ensuite) : squat_chaise 10, 12, puis squat 12 ; pompes_chaise 8, 10, puis pompes_genoux 6 ; pont 12, 15, puis pont_chaise 12 ; rowing_sac 10, 12, 15 ; dead_bug 8, 10, 12 / côté ; gainage_lat 10–20 s genoux au sol, 20–30 s, 30–40 s / côté.
-3. Trois exercices nouveaux, sans élastique, avec schéma SVG dans le style des autres et vidéo YouTube vérifiée (titre et chaîne lus, le mouvement montré est bien celui-là) :
+3. [x] Trois exercices nouveaux, sans élastique, avec schéma SVG dans le style des autres et vidéo YouTube vérifiée (titre et chaîne lus, le mouvement montré est bien celui-là) :
    - `rowing_sac`, « Rowing avec sac à dos » : sac à dos chargé (livres, bouteilles), tenu par les bretelles ; buste penché, dos plat, genoux fléchis ; on tire le sac vers le ventre en serrant les omoplates.
    - `ytw`, « Y-T-W au sol » : sur le ventre, front posé ; bras en Y, puis en T, puis en W, on décolle les bras en serrant les omoplates.
    - `superman`, « Superman » : sur le ventre, bras devant ; on décolle bras et jambes 2 s, regard vers le sol.
