@@ -1,7 +1,7 @@
 import { program } from '../data/program'
 
 export interface Appearance {
-  /** "Renfo bas du corps", "Posture", "Étirements", "Fractionné" */
+  /** "Renfo bas du corps", "Posture", "Étirements" */
   place: string
   months: number[]
   doses: string[]
@@ -11,13 +11,7 @@ const sessions = Object.values(program.sessions)
 
 const OTHER_EXERCISES = 'Autres exercices'
 
-export const libraryGroups = [
-  ...sessions.map((session) => session.title),
-  'Posture',
-  'Étirements',
-  'Fractionné',
-  OTHER_EXERCISES,
-]
+export const libraryGroups = [...sessions.map((session) => session.title), 'Posture', 'Étirements', OTHER_EXERCISES]
 
 function sessionAppearances(): Map<string, Appearance[]> {
   const byExercise = new Map<string, Appearance[]>()
@@ -45,15 +39,6 @@ export function appearancesOf(exerciseId: string): Appearance[] {
   if (posture) appearances.push({ place: 'Posture', months: [1, 2, 3], doses: [posture.dose] })
   const stretch = program.stretch_routine.items.find((item) => item.exercise === exerciseId)
   if (stretch) appearances.push({ place: 'Étirements', months: [1, 2, 3], doses: [stretch.dose] })
-  for (const intervals of program.running.saturday_intervals) {
-    if (intervals.mode === 'maison' && intervals.demo_exercise === exerciseId) {
-      appearances.push({
-        place: 'Fractionné',
-        months: [intervals.month],
-        doses: [`Mois ${intervals.month}\u00a0: ${intervals.work_s}\u00a0s à fond`],
-      })
-    }
-  }
   return appearances
 }
 

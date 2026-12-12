@@ -43,8 +43,8 @@ export function History() {
 
       <div className={cocon.sheet}>
         <p className={`${cocon.muted} ${cocon.section}`}>
-          Une semaine est complète avec ses {SESSIONS_PER_WEEK} séances principales&nbsp;: 3 renfo, la course et le
-          fractionné (ou la marche). La posture et les étirements sont en plus.
+          Une semaine est complète avec ses {SESSIONS_PER_WEEK} séances principales&nbsp;: les 3 renfos et les 2
+          courses. Les marches, la posture et les étirements sont en plus.
         </p>
 
         {weeks.length > 0 && (

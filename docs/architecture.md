@@ -27,7 +27,7 @@ Aucune nouvelle fonctionnalité : on réorganise et on restyle l'existant.
 
 Demandé le 2026-12-13 pour repartir de zéro le lundi 14 décembre. Doses de débutante : on part des doses actuelles des séances A et B. Les semaines 4 et 8 restent allégées (2 séries ou 2 tours, course identique à la semaine d'avant).
 
-1. Semaine type dans `program.json` :
+1. [x] Semaine type dans `program.json` :
    - lundi `renfo_bas` : Renfo bas du corps (fessiers et cuisses, 25 à 35 min)
    - mardi `course` : la progression actuelle (`tuesday_runs`)
    - mercredi `renfo_haut` : Renfo haut du corps et dos (dos, bras, gainage, 20 à 30 min)

@@ -13,9 +13,8 @@ describe('appearancesOf', () => {
     ])
   })
 
-  it('knows the routines and the month 1 intervals', () => {
+  it('knows the routines', () => {
     expect(appearancesOf('menton')).toEqual([{ place: 'Posture', months: [1, 2, 3], doses: ['10 × 5 s'] }])
-    expect(appearancesOf('mountain')[0]).toMatchObject({ place: 'Fractionné', months: [1] })
   })
 })
 
@@ -37,6 +36,7 @@ describe('exercisesByGroup', () => {
       'montees',
       'dips_tendues',
       'y',
+      'mountain',
     ])
   })
 })

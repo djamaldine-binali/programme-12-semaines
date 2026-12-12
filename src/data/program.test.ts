@@ -16,13 +16,13 @@ describe('program.json matches the types', () => {
 
   it('has one known activity per weekday', () => {
     const activities = [
-      'renfo_A',
-      'renfo_B',
-      'renfo_A_ou_B',
+      'renfo_bas',
       'course',
-      'marche_posture',
-      'fractionne',
-      'posture_ou_repos',
+      'renfo_haut',
+      'marche_mobilite',
+      'circuit',
+      'course_facile',
+      'marche_longue',
     ]
     expect(program.week_template).toHaveLength(7)
     for (const day of program.week_template) expect(activities).toContain(day.activity)
@@ -49,16 +49,12 @@ describe('program.json matches the types', () => {
     }
   })
 
-  it('only references known exercises in routines and intervals', () => {
+  it('only references known exercises in routines', () => {
     const routineItems = [...program.posture_routine.items, ...program.stretch_routine.items]
     for (const item of routineItems) expect(exerciseIds).toContain(item.exercise)
-    const homeIntervals = program.running.saturday_intervals[0]
-    expect(homeIntervals.mode).toBe('maison')
-    if (homeIntervals.mode === 'maison') expect(exerciseIds).toContain(homeIntervals.demo_exercise)
   })
 
-  it('has a Tuesday run for each of the 12 weeks and intervals for each month', () => {
+  it('has a Tuesday run for each of the 12 weeks', () => {
     expect(program.running.tuesday_runs.map((run) => run.week)).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12])
-    expect(program.running.saturday_intervals.map((intervals) => intervals.month)).toEqual([1, 2, 3])
   })
 })

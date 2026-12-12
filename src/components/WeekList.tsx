@@ -18,7 +18,7 @@ interface WeekListProps {
 export function WeekList({ startDate, week, today }: WeekListProps) {
   const { state } = useAppState()
   const monday = weekStart(startDate, week)
-  const days = weekPlan(week).map((activity) => activityInfo(activity, week, state.runShift))
+  const days = weekPlan().map((activity) => activityInfo(activity, week, state.runShift))
   const done = plannedDaysDone(
     startDate,
     week,

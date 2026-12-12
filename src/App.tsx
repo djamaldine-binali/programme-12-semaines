@@ -7,7 +7,6 @@ import { useWaterStatusSync } from './lib/useWater'
 import { CheckIn } from './screens/CheckIn'
 import { History } from './screens/History'
 import { ExerciseSheet } from './screens/ExerciseSheet'
-import { Intervals } from './screens/Intervals'
 import { Library } from './screens/Library'
 import { LongWalk } from './screens/LongWalk'
 import { Meals } from './screens/Meals'
@@ -33,10 +32,12 @@ function sessionFor(route: string): ReactNode | null {
       return <Workout key="bas" sessionId="bas" />
     case '/seance/haut':
       return <Workout key="haut" sessionId="haut" />
+    case '/seance/circuit':
+      return <Workout key="circuit" sessionId="circuit" />
     case '/course':
-      return <Run />
-    case '/fractionne':
-      return <Intervals />
+      return <Run key="course" />
+    case '/course/facile':
+      return <Run key="facile" easy />
     case '/marche':
       return <LongWalk />
     case '/routine/posture':

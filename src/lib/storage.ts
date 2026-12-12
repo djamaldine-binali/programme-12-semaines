@@ -1,6 +1,7 @@
 import { isDayKey, isValidStartDate, type DayKey } from './schedule'
 
-export type SessionKind = 'renfo_A' | 'renfo_B' | 'course' | 'fractionne' | 'marche_longue' | 'posture' | 'etirements'
+export type SessionKind =
+  'renfo_bas' | 'renfo_haut' | 'circuit' | 'course' | 'course_facile' | 'marche_longue' | 'posture' | 'etirements'
 
 export type Feeling = 'facile' | 'ok' | 'dur'
 
@@ -72,10 +73,11 @@ export const defaultState: SavedState = {
 }
 
 const sessionKinds: SessionKind[] = [
-  'renfo_A',
-  'renfo_B',
+  'renfo_bas',
+  'renfo_haut',
+  'circuit',
   'course',
-  'fractionne',
+  'course_facile',
   'marche_longue',
   'posture',
   'etirements',

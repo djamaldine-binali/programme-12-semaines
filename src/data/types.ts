@@ -1,7 +1,7 @@
 export type DayName = 'lundi' | 'mardi' | 'mercredi' | 'jeudi' | 'vendredi' | 'samedi' | 'dimanche'
 
 export type TemplateActivity =
-  'renfo_A' | 'renfo_B' | 'renfo_A_ou_B' | 'course' | 'marche_posture' | 'fractionne' | 'posture_ou_repos'
+  'renfo_bas' | 'course' | 'renfo_haut' | 'marche_mobilite' | 'circuit' | 'course_facile' | 'marche_longue'
 
 export interface Meta {
   title: string
@@ -99,33 +99,12 @@ export interface TuesdayRun {
   continuous?: boolean
 }
 
-export interface HomeIntervals {
-  month: 1
-  mode: 'maison'
-  reps: number
-  work_s: number
-  rest_s: number
-  moves: string[]
-  demo_exercise: string
-}
-
-export interface RunningIntervals {
-  month: 2 | 3
-  mode: 'course'
-  reps: number
-  work_s: number
-  rest_s: number
-  rest_mode: 'marche'
-}
-
-export type SaturdayIntervals = HomeIntervals | RunningIntervals
-
 export interface Running {
   warmup_walk_s: number
   cooldown_walk_s: number
+  long_walk_s: number
   pace_note: string
   tuesday_runs: TuesdayRun[]
-  saturday_intervals: SaturdayIntervals[]
 }
 
 export interface Tip {

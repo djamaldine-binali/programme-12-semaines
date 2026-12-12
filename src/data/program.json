@@ -24,7 +24,7 @@
   "week_template": [
     {
       "day": "lundi",
-      "activity": "renfo_A"
+      "activity": "renfo_bas"
     },
     {
       "day": "mardi",
@@ -32,25 +32,24 @@
     },
     {
       "day": "mercredi",
-      "activity": "renfo_B"
+      "activity": "renfo_haut"
     },
     {
       "day": "jeudi",
-      "activity": "marche_posture",
-      "detail": "Marche rapide + routine posture (10 min)"
+      "activity": "marche_mobilite",
+      "detail": "Marche rapide puis routine posture (10 min)"
     },
     {
       "day": "vendredi",
-      "activity": "renfo_A_ou_B",
-      "detail": "A les semaines impaires, B les semaines paires"
+      "activity": "circuit"
     },
     {
       "day": "samedi",
-      "activity": "fractionne"
+      "activity": "course_facile"
     },
     {
       "day": "dimanche",
-      "activity": "posture_ou_repos"
+      "activity": "marche_longue"
     }
   ],
   "rules": {
@@ -62,9 +61,9 @@
       4,
       8
     ],
-    "deload_rule": "Semaines 4 et 8 : 2 séries seulement en renfo, course identique à la semaine précédente, marche de 30 min à la place du fractionné.",
+    "deload_rule": "Semaines 4 et 8 : 2 séries seulement en renfo (2 tours pour le circuit), course identique à la semaine précédente.",
     "progression_rule": "Passer à la version suivante seulement quand la précédente est propre.",
-    "stretch_after": "5 à 8 min d'étirements après chaque séance de renfo et chaque course.",
+    "stretch_after": "5 à 8 min d'étirements après chaque renfo, chaque course et la marche longue.",
     "steps_per_day_by_month": [
       8000,
       10000,
@@ -1125,7 +1124,7 @@
     }
   },
   "posture_routine": {
-    "when": "jeudi (après la marche) et dimanche",
+    "when": "jeudi, après la marche",
     "duration_min": 10,
     "items": [
       {
@@ -1151,7 +1150,7 @@
     ]
   },
   "stretch_routine": {
-    "when": "après chaque séance de renfo et chaque course",
+    "when": "après chaque renfo, chaque course et la marche longue",
     "duration_min": [
       5,
       8
@@ -1187,6 +1186,7 @@
   "running": {
     "warmup_walk_s": 300,
     "cooldown_walk_s": 300,
+    "long_walk_s": 1800,
     "pace_note": "Allure où l'on peut parler.",
     "tuesday_runs": [
       {
@@ -1276,38 +1276,6 @@
         "run_s_max": 1500,
         "continuous": true,
         "deload": false
-      }
-    ],
-    "saturday_intervals": [
-      {
-        "month": 1,
-        "mode": "maison",
-        "reps": 6,
-        "work_s": 20,
-        "rest_s": 90,
-        "moves": [
-          "montées de genoux",
-          "jumping jacks",
-          "squats rapides",
-          "mountain climbers"
-        ],
-        "demo_exercise": "mountain"
-      },
-      {
-        "month": 2,
-        "mode": "course",
-        "reps": 6,
-        "work_s": 30,
-        "rest_s": 90,
-        "rest_mode": "marche"
-      },
-      {
-        "month": 3,
-        "mode": "course",
-        "reps": 8,
-        "work_s": 30,
-        "rest_s": 75,
-        "rest_mode": "marche"
       }
     ]
   },

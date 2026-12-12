@@ -3,8 +3,9 @@ export type ScreenEnter = 'fade' | 'push' | 'back' | 'sheet'
 const sessionRoutes = [
   '/seance/bas',
   '/seance/haut',
+  '/seance/circuit',
   '/course',
-  '/fractionne',
+  '/course/facile',
   '/marche',
   '/routine/posture',
   '/routine/etirements',

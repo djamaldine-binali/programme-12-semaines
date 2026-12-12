@@ -4,6 +4,8 @@ import { HoldTimer } from '../components/HoldTimer'
 import { RestTimer } from '../components/RestTimer'
 import { SessionHeader } from '../components/SessionHeader'
 import { program } from '../data/program'
+import type { SessionId } from '../data/types'
+import { sessionKinds } from '../lib/activities'
 import { holdSteps } from '../lib/holdSteps'
 import { parseTarget, setsFor } from '../lib/dose'
 import { sessionContext } from '../lib/schedule'
@@ -18,7 +20,7 @@ import layout from '../components/sessionLayout.module.css'
 
 type Stage = 'ready' | 'holding' | 'resting' | 'finished'
 
-export function Workout({ sessionId }: { sessionId: 'bas' | 'haut' }) {
+export function Workout({ sessionId }: { sessionId: SessionId }) {
   const { state } = useAppState()
   const logSession = useLogSession()
   const today = useToday()
@@ -44,7 +46,7 @@ export function Workout({ sessionId }: { sessionId: 'bas' | 'haut' }) {
       navigate('/', { replace: true })
       return
     }
-    setFinishedAt(logSession(sessionId === 'bas' ? 'renfo_A' : 'renfo_B'))
+    setFinishedAt(logSession(sessionKinds[sessionId]))
     setStage('finished')
   }
 

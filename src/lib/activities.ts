@@ -1,7 +1,7 @@
 import { program } from '../data/program'
 import type { SessionId } from '../data/types'
 import { formatDuration } from './format'
-import { monthOfWeek, runStepFor, type Activity } from './schedule'
+import { easyRunStep, runStepFor, type Activity } from './schedule'
 import type { SessionKind } from './storage'
 
 export type Tone = 'course' | 'recup'
@@ -13,8 +13,13 @@ export interface ActivityInfo {
   kind: SessionKind
 }
 
-// The deload rule says "marche de 30 min" but the JSON has no number for it.
-export const LONG_WALK_S = 30 * 60
+export const LONG_WALK_S = program.running.long_walk_s
+
+export const sessionKinds: Record<SessionId, SessionKind> = {
+  bas: 'renfo_bas',
+  haut: 'renfo_haut',
+  circuit: 'circuit',
+}
 
 export function describeRun(step: number): string {
   const run = program.running.tuesday_runs[step - 1]
@@ -24,74 +29,63 @@ export function describeRun(step: number): string {
   return `${run.reps} × (${formatDuration(run.run_s)} de course + ${formatDuration(run.walk_s)} de marche)`
 }
 
-export function describeIntervals(month: number): string {
-  const intervals = program.running.saturday_intervals[month - 1]
-  if (intervals.mode === 'maison') {
-    return `À la maison : ${intervals.reps} × ${formatDuration(intervals.work_s)} à fond / ${formatDuration(intervals.rest_s)} tranquille`
-  }
-  return `En courant : ${intervals.reps} × ${formatDuration(intervals.work_s)} vite / ${formatDuration(intervals.rest_s)} de marche`
-}
-
-function sessionSummary(id: SessionId): string {
+function sessionInfo(id: SessionId): ActivityInfo {
   const session = program.sessions[id]
   const [min, max] = session.duration_min
-  return `${session.focus}, ${min} à ${max} min`
+  return {
+    title: session.title,
+    summary: `${session.focus}, ${min} à ${max} min`,
+    path: `/seance/${id}`,
+    kind: sessionKinds[id],
+  }
 }
 
 export function activityInfo(activity: Activity, week: number, runShift: number): ActivityInfo {
   switch (activity) {
-    case 'renfo_A':
-    case 'renfo_B': {
-      const id = activity === 'renfo_A' ? 'bas' : 'haut'
-      return {
-        title: program.sessions[id].title,
-        summary: sessionSummary(id),
-        path: `/seance/${id}`,
-        kind: activity,
-      }
-    }
+    case 'renfo_bas':
+      return sessionInfo('bas')
+    case 'renfo_haut':
+      return sessionInfo('haut')
+    case 'circuit':
+      return sessionInfo('circuit')
     case 'course': {
       const step = runStepFor(week, runShift)
-      const summary = step === week ? describeRun(step) : `Étape de la semaine ${step} : ${describeRun(step)}`
+      const summary = step === week ? describeRun(step) : `Étape de la semaine ${step} : ${describeRun(step)}`
       return { title: 'Course', summary, path: '/course', kind: 'course' }
     }
-    case 'fractionne':
+    case 'course_facile': {
+      const step = easyRunStep(runStepFor(week, runShift))
       return {
-        title: 'Fractionné',
-        summary: describeIntervals(monthOfWeek(week)),
-        path: '/fractionne',
-        kind: 'fractionne',
+        title: 'Course facile',
+        summary: `Étape de la semaine ${step} : ${describeRun(step)}`,
+        path: '/course/facile',
+        kind: 'course_facile',
+      }
+    }
+    case 'marche_mobilite':
+      return {
+        title: 'Marche et mobilité',
+        summary: program.week_template.find((day) => day.activity === 'marche_mobilite')?.detail ?? '',
+        path: '/routine/posture',
+        kind: 'posture',
       }
     case 'marche_longue':
       return {
-        title: `Marche de ${LONG_WALK_S / 60} min`,
-        summary: 'Semaine allégée : la marche remplace le fractionné.',
+        title: 'Marche longue',
+        summary: `${LONG_WALK_S / 60} min à ton rythme, puis les étirements`,
         path: '/marche',
         kind: 'marche_longue',
-      }
-    case 'marche_posture':
-      return {
-        title: 'Marche et posture',
-        summary: program.week_template.find((day) => day.activity === 'marche_posture')?.detail ?? '',
-        path: '/routine/posture',
-        kind: 'posture',
-      }
-    case 'posture_ou_repos':
-      return {
-        title: 'Posture ou repos',
-        summary: `Routine posture de ${program.posture_routine.duration_min} min, ou une vraie journée de repos.`,
-        path: '/routine/posture',
-        kind: 'posture',
       }
   }
 }
 
 export const sessionKindLabels: Record<SessionKind, string> = {
-  renfo_A: program.sessions.bas.title,
-  renfo_B: program.sessions.haut.title,
+  renfo_bas: program.sessions.bas.title,
+  renfo_haut: program.sessions.haut.title,
+  circuit: program.sessions.circuit.title,
   course: 'Course',
-  fractionne: 'Fractionné',
-  marche_longue: `Marche de ${LONG_WALK_S / 60} min`,
+  course_facile: 'Course facile',
+  marche_longue: 'Marche longue',
   posture: 'Posture',
   etirements: 'Étirements',
 }

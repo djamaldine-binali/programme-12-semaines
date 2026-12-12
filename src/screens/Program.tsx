@@ -4,7 +4,7 @@ import cocon from '../components/cocon.module.css'
 import { ScreenHeader } from '../components/ScreenHeader'
 import { WeekList } from '../components/WeekList'
 import { program } from '../data/program'
-import { describeIntervals, describeRun, LONG_WALK_S } from '../lib/activities'
+import { describeRun, LONG_WALK_S } from '../lib/activities'
 import { formatLongDate, formatNumber } from '../lib/format'
 import {
   isDeloadWeek,
@@ -40,7 +40,6 @@ export function Program() {
   const day = state.startDate ? programDay(state.startDate, today) : null
   const [month, setMonth] = useState(day?.phase === 'during' ? day.month : 1)
   const monthWeeks = weeksOfMonth(month)
-  const deloadWeek = monthWeeks.find(isDeloadWeek)
   const fichesCount = Object.keys(program.exercises).length
   const stretchMinutes = program.stretch_routine.duration_min.join(' à ')
 
@@ -122,13 +121,18 @@ export function Program() {
             </div>
 
             <div>
-              <h3>Fractionné du samedi</h3>
-              <p className={`${cocon.soft} ${styles.paragraph}`}>{describeIntervals(month)}</p>
-              {deloadWeek !== undefined && (
-                <p className={cocon.muted}>
-                  Semaine {deloadWeek}&nbsp;: marche de {LONG_WALK_S / 60} min à la place.
-                </p>
-              )}
+              <h3>Course facile du samedi</h3>
+              <p className={`${cocon.soft} ${styles.paragraph}`}>
+                L'étape du mardi de la semaine d'avant, sans chercher à aller plus loin. En semaine 1, celle de la
+                semaine 1.
+              </p>
+            </div>
+
+            <div>
+              <h3>Marche longue du dimanche</h3>
+              <p className={`${cocon.soft} ${styles.paragraph}`}>
+                {LONG_WALK_S / 60} min à ton rythme, puis les étirements.
+              </p>
             </div>
           </div>
         </section>

@@ -6,36 +6,42 @@ import { program } from '../data/program'
 import { describeRun } from '../lib/activities'
 import { formatDuration } from '../lib/format'
 import { runPhases, totalDurationMs } from '../lib/guidedPhases'
-import { currentRunStep, elapsedWeek } from '../lib/schedule'
+import { currentRunStep, easyRunStep, elapsedWeek } from '../lib/schedule'
 import { useToday } from '../lib/useToday'
 import { useAppState } from '../state/appStateContext'
 import { RunAdjustment } from './RunAdjustment'
 
-export function Run() {
+/** Tuesday's run, or with `easy` Saturday's easy run: the step before, with no step to adjust afterwards. */
+export function Run({ easy = false }: { easy?: boolean }) {
   const { state } = useAppState()
   const today = useToday()
-  const [step] = useState(() => currentRunStep(state.startDate, today, state.runShift))
+  const [step] = useState(() => {
+    const tuesdayStep = currentRunStep(state.startDate, today, state.runShift)
+    return easy ? easyRunStep(tuesdayStep) : tuesdayStep
+  })
   const run = program.running.tuesday_runs[step - 1]
   const phases = runPhases(run)
-  const isRepeat = state.startDate !== null && step < elapsedWeek(state.startDate, today)
+  const isRepeat = !easy && state.startDate !== null && step < elapsedWeek(state.startDate, today)
+  const title = easy ? 'Course facile' : 'Course'
 
   return (
     <GuidedSession
-      title="Course"
-      finishedTitle="Course terminée"
-      kind="course"
+      title={title}
+      finishedTitle={`${title} terminée`}
+      kind={easy ? 'course_facile' : 'course'}
       phases={phases}
       markMessage={
         run.run_s_max
-          ? `${run.run_s / 60} min : objectif atteint. Continue jusqu'à ${run.run_s_max / 60} si tu te sens bien.`
+          ? `${run.run_s / 60} min : objectif atteint. Continue jusqu'à ${run.run_s_max / 60} si tu te sens bien.`
           : undefined
       }
       offerStretch
-      finishExtras={(finishedAt) => <RunAdjustment finishedAt={finishedAt} />}
+      finishExtras={easy ? undefined : (finishedAt) => <RunAdjustment finishedAt={finishedAt} />}
       heading={
         <>
-          <h1>Course de la semaine {step}</h1>
+          <h1>{easy ? 'Course facile' : `Course de la semaine ${step}`}</h1>
           <p className={layout.plan}>{describeRun(step)}</p>
+          {easy && <p className={cocon.muted}>L'étape de la semaine {step}, sans chercher à aller plus loin.</p>}
           {isRepeat && <p className={cocon.muted}>Tu refais une étape, c'est prévu par le programme.</p>}
         </>
       }
