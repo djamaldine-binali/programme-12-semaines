@@ -4,6 +4,8 @@ import { activeTab, isSessionRoute, routeDepth, screenEnter, tabs } from './navi
 describe('isSessionRoute', () => {
   it('covers the sessions and the water reminder', () => {
     expect(isSessionRoute('/seance/bas')).toBe(true)
+    expect(isSessionRoute('/seance/circuit')).toBe(true)
+    expect(isSessionRoute('/course/facile')).toBe(true)
     expect(isSessionRoute('/routine/etirements')).toBe(true)
     expect(isSessionRoute('/eau/rappel/250')).toBe(true)
     expect(isSessionRoute('/eau')).toBe(false)
@@ -17,7 +19,7 @@ describe('isSessionRoute', () => {
   })
 
   it('does not take a tab screen or an unknown session for a session', () => {
-    expect(isSessionRoute('/seance/C')).toBe(false)
+    expect(isSessionRoute('/seance/A')).toBe(false)
     expect(isSessionRoute('/routine')).toBe(false)
     expect(isSessionRoute('/programme')).toBe(false)
     expect(isSessionRoute('/moi')).toBe(false)

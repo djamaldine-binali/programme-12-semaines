@@ -1,9 +1,9 @@
+import { program } from '../data/program'
+
 export type ScreenEnter = 'fade' | 'push' | 'back' | 'sheet'
 
 const sessionRoutes = [
-  '/seance/bas',
-  '/seance/haut',
-  '/seance/circuit',
+  ...Object.keys(program.sessions).map((id) => `/seance/${id}`),
   '/course',
   '/course/facile',
   '/marche',

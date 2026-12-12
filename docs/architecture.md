@@ -45,7 +45,7 @@ Demandé le 2026-12-13 pour repartir de zéro le lundi 14 décembre. Doses de d�
    - `ytw`, « Y-T-W au sol » : sur le ventre, front posé ; bras en Y, puis en T, puis en W, on décolle les bras en serrant les omoplates.
    - `superman`, « Superman » : sur le ventre, bras devant ; on décolle bras et jambes 2 s, regard vers le sol.
    Ajouter « un sac à dos (avec des livres ou des bouteilles d'eau) » au matériel.
-4. Code : types de séance (`renfo_bas`, `renfo_haut`, `circuit`, `course`, `course_facile`, `marche_longue`, `posture`, `etirements`), planning, écran de séance pour toute séance de `program.sessions` (routes `/seance/bas`, `/seance/haut`, `/seance/circuit`), mode circuit (tour par tour, compteur « Tour 1 sur 2 »), course facile (`/course/facile`), semaine complète = 3 renfos et 2 courses, écrans Aujourd'hui et Séances, bibliothèque.
+4. [x] Code : types de séance (`renfo_bas`, `renfo_haut`, `circuit`, `course`, `course_facile`, `marche_longue`, `posture`, `etirements`), planning, écran de séance pour toute séance de `program.sessions` (routes `/seance/bas`, `/seance/haut`, `/seance/circuit`), mode circuit (tour par tour, compteur « Tour 1 sur 2 »), course facile (`/course/facile`), semaine complète = 3 renfos et 2 courses, écrans Aujourd'hui et Séances, bibliothèque.
 5. Repartir de zéro : état version 2. Un état version 1 (téléphone ou fichier importé) garde réglages et cycle, et repart sans date de début, séances, bilans ni décalage de course ; l'eau (IndexedDB) et le code du raccourci Santé ne bougent pas. L'app montre alors l'écran de départ, qui propose le lundi qui vient.
 6. Fiche `docs/decisions/2026-12-13-programme-7-jours.md` ; brief et CLAUDE.md mis à jour là où ils décrivent l'ancienne semaine.
 

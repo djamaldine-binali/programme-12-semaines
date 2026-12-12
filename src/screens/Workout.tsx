@@ -15,12 +15,19 @@ import { useToday } from '../lib/useToday'
 import { useWakeLock } from '../lib/useWakeLock'
 import { useAppState } from '../state/appStateContext'
 import { useLogSession } from '../state/useLogSession'
+import { CircuitWorkout } from './CircuitWorkout'
 import { ExerciseStep } from './ExerciseStep'
 import layout from '../components/sessionLayout.module.css'
 
 type Stage = 'ready' | 'holding' | 'resting' | 'finished'
 
 export function Workout({ sessionId }: { sessionId: SessionId }) {
+  if (program.sessions[sessionId].circuit) return <CircuitWorkout sessionId={sessionId} />
+  return <SetsWorkout sessionId={sessionId} />
+}
+
+/** All the sets of an exercise, with a rest between them, before the next exercise. */
+function SetsWorkout({ sessionId }: { sessionId: SessionId }) {
   const { state } = useAppState()
   const logSession = useLogSession()
   const today = useToday()

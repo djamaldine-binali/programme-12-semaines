@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { TabBar } from './components/TabBar'
+import { program } from './data/program'
+import type { SessionId } from './data/types'
 import { useCycleBackgroundSync } from './lib/cycleSync'
 import { screenEnter, type ScreenEnter } from './lib/navigation'
 import { useRoute } from './lib/router'
@@ -27,13 +29,12 @@ import styles from './App.module.css'
 function sessionFor(route: string): ReactNode | null {
   const reminder = route.match(/^\/eau\/rappel\/(\d+)$/)
   if (reminder) return <WaterReminder sipMl={Number(reminder[1])} />
+  const workout = route.match(/^\/seance\/(\w+)$/)
+  if (workout && Object.hasOwn(program.sessions, workout[1])) {
+    const sessionId = workout[1] as SessionId
+    return <Workout key={sessionId} sessionId={sessionId} />
+  }
   switch (route) {
-    case '/seance/bas':
-      return <Workout key="bas" sessionId="bas" />
-    case '/seance/haut':
-      return <Workout key="haut" sessionId="haut" />
-    case '/seance/circuit':
-      return <Workout key="circuit" sessionId="circuit" />
     case '/course':
       return <Run key="course" />
     case '/course/facile':
