@@ -8,7 +8,14 @@ import { saveCycleToken } from '../lib/cycleSync'
 import { navigate } from '../lib/router'
 import { isDayKey, mondayOf } from '../lib/schedule'
 import { playCue, unlockAudio } from '../lib/sound'
-import { defaultState, parseState, type RestSeconds, type SavedState, type Theme } from '../lib/storage'
+import {
+  defaultState,
+  isOldProgramFile,
+  parseState,
+  type RestSeconds,
+  type SavedState,
+  type Theme,
+} from '../lib/storage'
 import { useToday } from '../lib/useToday'
 import { useAppState } from '../state/appStateContext'
 import { ChoiceGroup } from './ChoiceGroup'
@@ -65,7 +72,7 @@ export function Settings() {
   const { state, update } = useAppState()
   const today = useToday()
   const { settings } = state
-  const [pendingImport, setPendingImport] = useState<SavedState | null>(null)
+  const [pendingImport, setPendingImport] = useState<{ state: SavedState; fromOldProgram: boolean } | null>(null)
   const [importError, setImportError] = useState('')
   const [askingReset, setAskingReset] = useState(false)
   const canVibrate = 'vibrate' in navigator
@@ -78,10 +85,11 @@ export function Settings() {
     const file = event.target.files?.[0]
     event.target.value = ''
     if (!file) return
-    const imported = parseState(await file.text())
+    const text = await file.text()
+    const imported = parseState(text)
     if (imported) {
       setImportError('')
-      setPendingImport(imported)
+      setPendingImport({ state: imported, fromOldProgram: isOldProgramFile(text) })
     } else {
       setImportError("Ce fichier n'est pas une sauvegarde du programme. Choisis le fichier .json exporté depuis l'app.")
     }
@@ -199,11 +207,15 @@ export function Settings() {
       <ConfirmDialog
         open={pendingImport !== null}
         title="Remplacer ta progression ?"
-        message="Les séances et réglages de ce fichier remplaceront ceux de ce téléphone."
+        message={
+          pendingImport?.fromOldProgram
+            ? "Ce fichier vient de l'ancien programme : seuls tes réglages et ton cycle seront repris. Ta date de début, tes séances et tes bilans sur ce téléphone seront effacés."
+            : 'Les séances et réglages de ce fichier remplaceront ceux de ce téléphone.'
+        }
         confirmLabel="Remplacer"
         cancelLabel="Annuler"
         onConfirm={() => {
-          if (pendingImport) update(() => pendingImport)
+          if (pendingImport) update(() => pendingImport.state)
           setPendingImport(null)
         }}
         onCancel={() => setPendingImport(null)}

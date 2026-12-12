@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { defaultState, loadState, parseState } from './storage'
+import { defaultState, isOldProgramFile, loadState, parseState } from './storage'
 
 describe('parseState', () => {
   it('reads back a saved state', () => {
@@ -139,5 +139,13 @@ describe('loadState', () => {
     }
     vi.stubGlobal('localStorage', { getItem: () => JSON.stringify(saved) })
     expect(loadState()).toEqual({ ...defaultState, settings: saved.settings })
+  })
+})
+
+describe('isOldProgramFile', () => {
+  it('only flags version 1 files', () => {
+    expect(isOldProgramFile('{"version":1}')).toBe(true)
+    expect(isOldProgramFile(JSON.stringify(defaultState))).toBe(false)
+    expect(isOldProgramFile('not json')).toBe(false)
   })
 })

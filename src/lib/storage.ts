@@ -179,6 +179,16 @@ export function parseState(raw: string): SavedState | null {
   }
 }
 
+/** A version 1 file follows the old week: importing it starts the program over. */
+export function isOldProgramFile(raw: string): boolean {
+  try {
+    const data: unknown = JSON.parse(raw)
+    return isRecord(data) && data.version === 1
+  } catch {
+    return false
+  }
+}
+
 // Storage can throw (private browsing, quota, disabled site data): the app then simply forgets on reload.
 export function loadState(): SavedState {
   try {

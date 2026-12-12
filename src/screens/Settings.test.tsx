@@ -63,6 +63,9 @@ describe('Settings import', () => {
   it('asks before replacing, then keeps only the settings and the cycle of a version 1 file', async () => {
     await importFile(versionOneExport)
     expect(replaceDialog().props.open).toBe(true)
+    expect(replaceDialog().props.message).toBe(
+      "Ce fichier vient de l'ancien programme : seuls tes réglages et ton cycle seront repris. Ta date de début, tes séances et tes bilans sur ce téléphone seront effacés.",
+    )
     expect(app.state).toBe(current)
 
     ;(replaceDialog().props.onConfirm as () => void)()
@@ -72,6 +75,15 @@ describe('Settings import', () => {
       cycle: { healthDays: [], manualStarts: ['2026-12-01'], syncedAt: null, sentAt: null },
     })
     expect(replaceDialog().props.open).toBe(false)
+  })
+
+  it('keeps the usual message for a file of the 7-day program', async () => {
+    await importFile(JSON.stringify(current))
+    expect(replaceDialog().props.message).toBe(
+      'Les séances et réglages de ce fichier remplaceront ceux de ce téléphone.',
+    )
+    ;(replaceDialog().props.onConfirm as () => void)()
+    expect(app.state).toEqual(current)
   })
 
   it('leaves the progress alone when the import is cancelled', async () => {
