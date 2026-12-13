@@ -8,6 +8,7 @@ describe('parseRoutineHold', () => {
     expect(parseRoutineHold('30 s / côté')).toEqual({ seconds: 30, sets: 1, perSide: true })
     expect(parseRoutineHold('2 × 30 s / côté')).toEqual({ seconds: 30, sets: 2, perSide: true })
     expect(parseRoutineHold('1 min')).toEqual({ seconds: 60, sets: 1, perSide: false })
+    expect(parseRoutineHold('45 s')).toEqual({ seconds: 45, sets: 1, perSide: false })
   })
 
   it('leaves counted doses to a "done" button', () => {
@@ -18,6 +19,15 @@ describe('parseRoutineHold', () => {
 
   it('times every stretch of the program', () => {
     for (const item of program.stretch_routine.items) expect(parseRoutineHold(item.dose)).not.toBeNull()
+  })
+
+  it('times every morning stretch but the leg swings, which are counted', () => {
+    for (const { items } of program.morning_routine.months) {
+      for (const item of items) {
+        if (item.exercise === 'balancier_lateral') expect(parseRoutineHold(item.dose)).toBeNull()
+        else expect(parseRoutineHold(item.dose)).not.toBeNull()
+      }
+    }
   })
 })
 

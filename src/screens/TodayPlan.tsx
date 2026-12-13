@@ -32,6 +32,7 @@ export function TodayPlan({ day, today }: TodayPlanProps) {
   const { state } = useAppState()
   const info = activityInfo(day.activity, day.week, state.runShift)
   const doneToday = state.log.some((entry) => entry.day === today && entry.kind === info.kind)
+  const morningDone = state.log.some((entry) => entry.day === today && entry.kind === 'souplesse')
   const todayMeals = meals.days[weekdayOf(today)].meals
   const checkInDue = day.weekday >= 5 && !state.checkIns.some((checkIn) => checkIn.week === day.week)
   const now = useNow()
@@ -71,6 +72,26 @@ export function TodayPlan({ day, today }: TodayPlanProps) {
             </a>
           )}
         </section>
+
+        <div className={cocon.section}>
+          <a href="#/routine/souplesse" className={cocon.rowLink}>
+            <span className={cocon.rowText}>
+              <span className={cocon.rowTitle}>Souplesse du matin</span>
+              <span className={cocon.rowDetail}>
+                {morningDone
+                  ? "C'est fait pour ce matin"
+                  : `${program.morning_routine.duration_min} min, vers le grand écart facial`}
+              </span>
+            </span>
+            {morningDone ? (
+              <span className={cocon.rowDone}>
+                <Check size={18} aria-hidden="true" />
+              </span>
+            ) : (
+              <ChevronRight size={18} aria-hidden="true" className={cocon.chevron} />
+            )}
+          </a>
+        </div>
 
         <section className={cocon.section} aria-labelledby="water-title">
           <div className={cocon.sectionHead}>

@@ -13,6 +13,7 @@ vi.mock('./lib/useWater', () => ({ useWaterStatusSync: () => {} }))
 vi.mock('./screens/Today', () => ({ Today: () => 'Today screen' }))
 vi.mock('./screens/Workout', () => ({ Workout: ({ sessionId }: { sessionId: string }) => `Workout ${sessionId}` }))
 vi.mock('./screens/Run', () => ({ Run: ({ easy }: { easy?: boolean }) => (easy ? 'Easy run' : 'Run') }))
+vi.mock('./screens/Routine', () => ({ Routine: ({ kind }: { kind: string }) => `Routine ${kind}` }))
 
 function open(path: string): string {
   route.current = path
@@ -26,6 +27,12 @@ describe('App routes', () => {
       expect(markup).toContain(`Workout ${id}`)
       expect(markup).not.toContain('<nav')
     }
+  })
+
+  it('opens the morning routine full screen', () => {
+    const markup = open('/routine/souplesse')
+    expect(markup).toContain('Routine souplesse')
+    expect(markup).not.toContain('<nav')
   })
 
   it('opens the easy run apart from the Tuesday run', () => {

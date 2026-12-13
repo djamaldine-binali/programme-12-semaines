@@ -10,37 +10,31 @@ import { routineHoldSteps } from '../lib/holdSteps'
 import { parseRoutineHold } from '../lib/routineDose'
 import { unlockAudio } from '../lib/sound'
 import { navigate } from '../lib/router'
+import { routineContent, type RoutineKind } from '../lib/routines'
+import { sessionContext } from '../lib/schedule'
+import { useToday } from '../lib/useToday'
 import { useWakeLock } from '../lib/useWakeLock'
+import { useAppState } from '../state/appStateContext'
 import { useLogSession } from '../state/useLogSession'
 import styles from './Routine.module.css'
 import { RoutineStep } from './RoutineStep'
 
 type Stage = 'intro' | 'step' | 'holding' | 'finished'
 
-const routines = {
-  posture: {
-    title: 'Posture',
-    routine: program.posture_routine,
-    durationText: `${program.posture_routine.duration_min} min`,
-  },
-  etirements: {
-    title: 'Étirements',
-    routine: program.stretch_routine,
-    durationText: `${program.stretch_routine.duration_min.join(' à ')} min`,
-  },
-}
-
-export function Routine({ kind }: { kind: 'posture' | 'etirements' }) {
+export function Routine({ kind }: { kind: RoutineKind }) {
+  const { state } = useAppState()
+  const today = useToday()
   const logSession = useLogSession()
-  const { title, routine, durationText } = routines[kind]
-  const holdNote = 'hold_note' in routine ? routine.hold_note : undefined
+  const [{ title, when, durationText, holdNote, items }] = useState(() =>
+    routineContent(kind, sessionContext(state.startDate, today).month),
+  )
   const [index, setIndex] = useState(0)
   const [doneCount, setDoneCount] = useState(0)
   const [stage, setStage] = useState<Stage>('intro')
   const [finishedAt, setFinishedAt] = useState<string | null>(null)
   useWakeLock(stage === 'step' || stage === 'holding')
 
-  const item = routine.items[index]
+  const item = items[index]
   const hold = parseRoutineHold(item.dose)
 
   function showStep(stepIndex: number) {
@@ -52,7 +46,7 @@ export function Routine({ kind }: { kind: 'posture' | 'etirements' }) {
   function advance(done: boolean) {
     const completed = doneCount + (done ? 1 : 0)
     setDoneCount(completed)
-    if (index + 1 < routine.items.length) {
+    if (index + 1 < items.length) {
       showStep(index + 1)
       return
     }
@@ -76,13 +70,13 @@ export function Routine({ kind }: { kind: 'posture' | 'etirements' }) {
         <div className={layout.lead}>
           <h1>{title}</h1>
           <p className={cocon.muted}>
-            {durationText}, {routine.when}.
+            {durationText}, {when}.
           </p>
         </div>
         <SessionSheet>
           {holdNote && <p className={cocon.soft}>{holdNote}</p>}
           <ol className={cocon.list}>
-            {routine.items.map((routineItem) => (
+            {items.map((routineItem) => (
               <li key={routineItem.exercise} className={`${cocon.row} ${styles.item}`}>
                 <span className={cocon.rowTitle}>{program.exercises[routineItem.exercise].name}</span>
                 <span className={cocon.rowValue}>{routineItem.dose}</span>
@@ -110,9 +104,9 @@ export function Routine({ kind }: { kind: 'posture' | 'etirements' }) {
     <div className={layout.screen}>
       <SessionHeader
         title={title}
-        progress={`${index + 1} sur ${routine.items.length}`}
+        progress={`${index + 1} sur ${items.length}`}
         confirmQuit={index > 0 || stage === 'holding'}
-        segments={{ count: routine.items.length, current: index }}
+        segments={{ count: items.length, current: index }}
       />
       {stage === 'holding' && hold ? (
         <HoldTimer steps={routineHoldSteps(hold)} onDone={() => advance(true)} />
@@ -124,7 +118,7 @@ export function Routine({ kind }: { kind: 'posture' | 'etirements' }) {
           note={holdNote}
           timed={hold !== null}
           isFirst={index === 0}
-          isLast={index === routine.items.length - 1}
+          isLast={index === items.length - 1}
           onStartHold={() => {
             unlockAudio()
             setStage('holding')

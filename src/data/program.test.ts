@@ -4,8 +4,8 @@ import { program } from './program'
 const exerciseIds = new Set(Object.keys(program.exercises))
 
 describe('program.json matches the types', () => {
-  it('has 37 exercises keyed by their own id', () => {
-    expect(exerciseIds.size).toBe(37)
+  it('has 43 exercises keyed by their own id', () => {
+    expect(exerciseIds.size).toBe(43)
     for (const [key, exercise] of Object.entries(program.exercises)) {
       expect(exercise.id).toBe(key)
       expect(exercise.diagram_svg.startsWith('<svg')).toBe(true)
@@ -49,8 +49,16 @@ describe('program.json matches the types', () => {
     }
   })
 
+  it('has a morning routine for each month, in order', () => {
+    expect(program.morning_routine.months.map(({ month }) => month)).toEqual([1, 2, 3])
+  })
+
   it('only references known exercises in routines', () => {
-    const routineItems = [...program.posture_routine.items, ...program.stretch_routine.items]
+    const routineItems = [
+      ...program.posture_routine.items,
+      ...program.stretch_routine.items,
+      ...program.morning_routine.months.flatMap(({ items }) => items),
+    ]
     for (const item of routineItems) expect(exerciseIds).toContain(item.exercise)
   })
 

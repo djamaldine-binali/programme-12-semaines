@@ -7,6 +7,9 @@ const weeklyTargets: { kinds: SessionKind[]; count: number }[] = [
   { kinds: ['course', 'course_facile'], count: 2 },
 ]
 
+/** Done on top of the day's session: they never stand for it. */
+export const extraKinds: SessionKind[] = ['etirements', 'souplesse']
+
 export const SESSIONS_PER_WEEK = weeklyTargets.reduce((total, target) => total + target.count, 0)
 
 export interface WeekProgress {

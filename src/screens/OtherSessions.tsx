@@ -12,6 +12,7 @@ export function OtherSessions({ week }: { week: number }) {
       const title = activity === 'marche_mobilite' ? 'Routine posture' : info.title
       return { title, path: info.path }
     }),
+    { title: 'Souplesse du matin', path: '/routine/souplesse' },
     { title: 'Étirements', path: '/routine/etirements' },
   ]
 

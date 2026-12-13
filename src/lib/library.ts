@@ -11,7 +11,15 @@ const sessions = Object.values(program.sessions)
 
 const OTHER_EXERCISES = 'Autres exercices'
 
-export const libraryGroups = [...sessions.map((session) => session.title), 'Posture', 'Étirements', OTHER_EXERCISES]
+const MORNING = 'Souplesse du matin'
+
+export const libraryGroups = [
+  ...sessions.map((session) => session.title),
+  'Posture',
+  'Étirements',
+  MORNING,
+  OTHER_EXERCISES,
+]
 
 function sessionAppearances(): Map<string, Appearance[]> {
   const byExercise = new Map<string, Appearance[]>()
@@ -39,6 +47,16 @@ export function appearancesOf(exerciseId: string): Appearance[] {
   if (posture) appearances.push({ place: 'Posture', months: [1, 2, 3], doses: [posture.dose] })
   const stretch = program.stretch_routine.items.find((item) => item.exercise === exerciseId)
   if (stretch) appearances.push({ place: 'Étirements', months: [1, 2, 3], doses: [stretch.dose] })
+  const morning = program.morning_routine.months.flatMap(({ month, items }) =>
+    items.filter((item) => item.exercise === exerciseId).map((item) => ({ month, dose: item.dose })),
+  )
+  if (morning.length > 0) {
+    appearances.push({
+      place: MORNING,
+      months: morning.map(({ month }) => month),
+      doses: morning.map(({ month, dose }) => `Mois ${month}\u00a0: ${dose}`),
+    })
+  }
   return appearances
 }
 

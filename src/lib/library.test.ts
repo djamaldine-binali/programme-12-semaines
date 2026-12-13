@@ -16,13 +16,23 @@ describe('appearancesOf', () => {
   it('knows the routines', () => {
     expect(appearancesOf('menton')).toEqual([{ place: 'Posture', months: [1, 2, 3], doses: ['10 × 5 s'] }])
   })
+
+  it('lists the doses of the morning routine month by month', () => {
+    expect(appearancesOf('grenouille')).toEqual([
+      {
+        place: 'Souplesse du matin',
+        months: [1, 2, 3],
+        doses: ['Mois 1\u00a0: 45 s', 'Mois 2\u00a0: 1 min', 'Mois 3\u00a0: 90 s'],
+      },
+    ])
+  })
 })
 
 describe('exercisesByGroup', () => {
-  it('puts each of the 37 exercises in exactly one group', () => {
+  it('puts each of the 43 exercises in exactly one group', () => {
     const all = exercisesByGroup().flatMap((group) => group.ids)
-    expect(all).toHaveLength(37)
-    expect(new Set(all).size).toBe(37)
+    expect(all).toHaveLength(43)
+    expect(new Set(all).size).toBe(43)
   })
 
   it('keeps the exercises that left the sessions in a last group', () => {

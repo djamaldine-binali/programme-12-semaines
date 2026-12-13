@@ -4,7 +4,7 @@ import { OtterMark } from '../components/OtterMark'
 import { ScreenHeader } from '../components/ScreenHeader'
 import { sessionKindLabels } from '../lib/activities'
 import { formatLongDate } from '../lib/format'
-import { describeCompleteWeeks, SESSIONS_PER_WEEK, startedWeeks } from '../lib/progress'
+import { describeCompleteWeeks, extraKinds, SESSIONS_PER_WEEK, startedWeeks } from '../lib/progress'
 import { useToday } from '../lib/useToday'
 import { useAppState } from '../state/appStateContext'
 import styles from './History.module.css'
@@ -44,7 +44,7 @@ export function History() {
       <div className={cocon.sheet}>
         <p className={`${cocon.muted} ${cocon.section}`}>
           Une semaine est complète avec ses {SESSIONS_PER_WEEK} séances principales&nbsp;: les 3 renfos et les 2
-          courses. Les marches, la posture et les étirements sont en plus.
+          courses. Les marches, la posture, les étirements et la souplesse du matin sont en plus.
         </p>
 
         {weeks.length > 0 && (
@@ -67,7 +67,7 @@ export function History() {
                   </div>
                   <ol className={styles.days}>
                     {week.days.map(({ day, entries: dayEntries }, index) => {
-                      const main = dayEntries.find((entry) => entry.kind !== 'etirements')
+                      const main = dayEntries.find((entry) => !extraKinds.includes(entry.kind))
                       return (
                         <li key={day} data-done={main ? true : undefined}>
                           <span aria-hidden="true">{dayLetters[index]}</span>

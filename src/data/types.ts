@@ -89,6 +89,14 @@ export interface StretchRoutine {
   items: RoutineItem[]
 }
 
+/** The same routine every morning, made a little harder each month. */
+export interface MorningRoutine {
+  when: string
+  duration_min: number
+  hold_note: string
+  months: { month: 1 | 2 | 3; items: RoutineItem[] }[]
+}
+
 export interface TuesdayRun {
   week: number
   reps: number
@@ -120,6 +128,7 @@ export interface Program {
   sessions: Record<SessionId, Session>
   posture_routine: PostureRoutine
   stretch_routine: StretchRoutine
+  morning_routine: MorningRoutine
   running: Running
   nutrition: Tip[]
   daily_life: Tip[]

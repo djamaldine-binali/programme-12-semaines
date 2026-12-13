@@ -88,4 +88,5 @@ export const sessionKindLabels: Record<SessionKind, string> = {
   marche_longue: 'Marche longue',
   posture: 'Posture',
   etirements: 'Étirements',
+  souplesse: 'Souplesse du matin',
 }

@@ -42,6 +42,7 @@ export function Program() {
   const monthWeeks = weeksOfMonth(month)
   const fichesCount = Object.keys(program.exercises).length
   const stretchMinutes = program.stretch_routine.duration_min.join(' à ')
+  const morningItems = program.morning_routine.months[month - 1].items
 
   return (
     <>
@@ -80,6 +81,13 @@ export function Program() {
           <h2 id="more-title">En plus</h2>
           <ul className={cocon.list}>
             <li>
+              <a href="#/routine/souplesse" className={cocon.rowLink}>
+                <span className={`${cocon.rowText} ${cocon.rowTitle}`}>Souplesse du matin</span>
+                <span className={cocon.rowValue}>{program.morning_routine.duration_min}&nbsp;min</span>
+                <ChevronRight size={18} aria-hidden="true" className={cocon.chevron} />
+              </a>
+            </li>
+            <li>
               <a href="#/routine/etirements" className={cocon.rowLink}>
                 <span className={`${cocon.rowText} ${cocon.rowTitle}`}>Étirements</span>
                 <span className={cocon.rowValue}>{stretchMinutes}&nbsp;min</span>
@@ -104,6 +112,24 @@ export function Program() {
             </p>
 
             <MonthSessions month={month} />
+
+            <div>
+              <h3>Souplesse du matin</h3>
+              <p className={cocon.muted}>Tous les jours, vers le grand écart facial</p>
+              <ul className={cocon.list}>
+                {morningItems.map((item) => (
+                  <li key={item.exercise}>
+                    <a href={`#/bibliotheque/${item.exercise}`} className={cocon.rowLink}>
+                      <span className={`${cocon.rowText} ${cocon.rowTitle}`}>
+                        {program.exercises[item.exercise].name}
+                      </span>
+                      <span className={cocon.rowValue}>{item.dose}</span>
+                      <ChevronRight size={18} aria-hidden="true" className={cocon.chevron} />
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
 
             <div>
               <h3>Course du mardi</h3>

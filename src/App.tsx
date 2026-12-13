@@ -45,6 +45,8 @@ function sessionFor(route: string): ReactNode | null {
       return <Routine key="posture" kind="posture" />
     case '/routine/etirements':
       return <Routine key="etirements" kind="etirements" />
+    case '/routine/souplesse':
+      return <Routine key="souplesse" kind="souplesse" />
     default:
       return null
   }

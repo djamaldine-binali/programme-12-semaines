@@ -1,13 +1,14 @@
 import cocon from '../components/cocon.module.css'
 import { ScreenHeader } from '../components/ScreenHeader'
 import { describeRun } from '../lib/activities'
+import { extraKinds } from '../lib/progress'
 import { elapsedWeek, TOTAL_WEEKS, type DayKey } from '../lib/schedule'
 import { useAppState } from '../state/appStateContext'
 import { OtherSessions } from './OtherSessions'
 
 export function FinishedScreen({ startDate, today }: { startDate: DayKey; today: DayKey }) {
   const { state } = useAppState()
-  const sessionsDone = state.log.filter((entry) => entry.kind !== 'etirements').length
+  const sessionsDone = state.log.filter((entry) => !extraKinds.includes(entry.kind)).length
   // Repeated steps push the run plan past week 12: it goes on until step 12 is done.
   const runStep = elapsedWeek(startDate, today) - state.runShift
 
