@@ -4,20 +4,21 @@ import { OtterMark } from '../components/OtterMark'
 import { ScreenHeader } from '../components/ScreenHeader'
 import { StartDateField } from '../components/StartDateField'
 import { program } from '../data/program'
-import { isDayKey, mondayOf, type DayKey } from '../lib/schedule'
+import { isDayKey, mondayOf, upcomingMonday, type DayKey } from '../lib/schedule'
 import { useAppState } from '../state/appStateContext'
 import styles from './Today.module.css'
 
 export function StartDatePicker({ today }: { today: DayKey }) {
   const { update } = useAppState()
-  const [startDate, setStartDate] = useState(today)
+  const [startDate, setStartDate] = useState(() => upcomingMonday(today))
 
   return (
     <>
       <ScreenHeader className={styles.welcome} title="Ton programme de 12 semaines">
         <p className={`${cocon.soft} ${styles.intro}`}>
-          Chaque semaine va du lundi au dimanche : renfo, course, fractionné et posture. Tu peux commencer n'importe
-          quel jour&nbsp;: l'app te dira chaque jour quoi faire, et tu pourras rattraper une séance quand tu veux.
+          Chaque semaine va du lundi au dimanche&nbsp;: trois renfos, deux courses et deux marches. Tu peux commencer
+          n'importe quel jour&nbsp;: l'app te dira chaque jour quoi faire, et tu pourras rattraper une séance quand tu
+          veux.
         </p>
         <OtterMark size={96} className={styles.welcomeOtter} />
       </ScreenHeader>

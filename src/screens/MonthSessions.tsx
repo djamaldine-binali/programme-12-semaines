@@ -1,12 +1,13 @@
 import { ChevronRight } from 'lucide-react'
 import cocon from '../components/cocon.module.css'
 import { program } from '../data/program'
+import type { SessionId } from '../data/types'
 import styles from './Program.module.css'
 
 export function MonthSessions({ month }: { month: number }) {
   return (
     <>
-      {(['A', 'B'] as const).map((id) => {
+      {(Object.keys(program.sessions) as SessionId[]).map((id) => {
         const session = program.sessions[id]
         return (
           <div key={id}>

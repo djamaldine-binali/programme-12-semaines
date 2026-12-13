@@ -1,18 +1,21 @@
 import { program } from '../data/program'
 
 export interface Appearance {
-  /** "Séance A", "Posture", "Étirements", "Fractionné" */
+  /** "Renfo bas du corps", "Posture", "Étirements" */
   place: string
   months: number[]
   doses: string[]
 }
 
-export const libraryGroups = ['Séance A', 'Séance B', 'Posture', 'Étirements', 'Fractionné', 'Pour plus tard'] as const
+const sessions = Object.values(program.sessions)
+
+const OTHER_EXERCISES = 'Autres exercices'
+
+export const libraryGroups = [...sessions.map((session) => session.title), 'Posture', 'Étirements', OTHER_EXERCISES]
 
 function sessionAppearances(): Map<string, Appearance[]> {
   const byExercise = new Map<string, Appearance[]>()
-  for (const id of ['A', 'B'] as const) {
-    const session = program.sessions[id]
+  for (const session of sessions) {
     for (const item of session.items) {
       for (const version of item.months) {
         const list = byExercise.get(version.exercise) ?? []
@@ -36,15 +39,6 @@ export function appearancesOf(exerciseId: string): Appearance[] {
   if (posture) appearances.push({ place: 'Posture', months: [1, 2, 3], doses: [posture.dose] })
   const stretch = program.stretch_routine.items.find((item) => item.exercise === exerciseId)
   if (stretch) appearances.push({ place: 'Étirements', months: [1, 2, 3], doses: [stretch.dose] })
-  for (const intervals of program.running.saturday_intervals) {
-    if (intervals.mode === 'maison' && intervals.demo_exercise === exerciseId) {
-      appearances.push({
-        place: 'Fractionné',
-        months: [intervals.month],
-        doses: [`Mois ${intervals.month}\u00a0: ${intervals.work_s}\u00a0s à fond`],
-      })
-    }
-  }
   return appearances
 }
 
@@ -55,11 +49,11 @@ export function describeMonths(months: number[]): string {
   return `mois ${months.slice(0, -1).join(', ')} et ${months.at(-1)}`
 }
 
-/** Exercises grouped by the first place they appear, in program order. Harder versions out of the program go last. */
-export function exercisesByGroup(): { group: (typeof libraryGroups)[number]; ids: string[] }[] {
+/** Exercises grouped by the first place they appear, in program order. Exercises out of the program go last. */
+export function exercisesByGroup(): { group: string; ids: string[] }[] {
   const ids = Object.keys(program.exercises)
   return libraryGroups.map((group) => ({
     group,
-    ids: ids.filter((id) => (appearancesOf(id)[0]?.place ?? 'Pour plus tard') === group),
+    ids: ids.filter((id) => (appearancesOf(id)[0]?.place ?? OTHER_EXERCISES) === group),
   }))
 }

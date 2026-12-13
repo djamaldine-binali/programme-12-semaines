@@ -2,22 +2,23 @@
 
 Tu vas créer une web app mobile (PWA) qui guide une personne dans un programme sportif de 12 semaines à la maison. Tout le contenu du programme existe déjà et se trouve dans ce dossier. Ton travail : en faire une app agréable et fiable à utiliser au quotidien sur téléphone, pendant les séances.
 
+> Mis à jour le 2026-12-13 pour le programme sur 7 jours sans élastique (voir `docs/decisions/2026-12-13-programme-7-jours.md`).
+
 Commence par lire `program.json` en entier, puis ouvre `reference/version-web-actuelle.html` et `reference/programme-12-semaines.pdf` pour comprendre le rendu actuel. Ensuite, propose-moi un plan court (architecture, écrans, étapes) avant d'écrire du code.
 
 ---
 
 ## 1. Contexte
 
-- **Utilisatrice** : une femme de 22 ans, débutante. Elle s'entraîne à la maison avec une chaise pour seul matériel, et court dehors.
+- **Utilisatrice** : une femme de 22 ans, débutante. Elle s'entraîne à la maison avec une chaise et un sac à dos chargé pour tout matériel, et court dehors.
 - **Ses objectifs** :
   - affiner le ventre, le haut du dos, les bras et les mollets ;
   - muscler les fessiers et les cuisses ;
   - courir 25 à 30 minutes sans s'arrêter à la fin du programme.
 - **Le programme** :
-  - 2 séances de renfo (A et B) qui évoluent chaque mois ;
-  - une course le mardi, avec un plan semaine par semaine ;
-  - du fractionné le samedi ;
-  - une routine de posture le jeudi et le dimanche ;
+  - 3 séances de renfo (bas du corps le lundi, haut du corps et dos le mercredi, circuit corps entier le vendredi) qui évoluent chaque mois ;
+  - une course le mardi, avec un plan semaine par semaine, et une course facile le samedi (l'étape juste avant celle du mardi, l'étape 1 en semaine 1) ;
+  - une marche et la routine de posture le jeudi, une marche longue de 30 min le dimanche ;
   - des étirements après chaque séance ;
   - des conseils d'alimentation et de vie quotidienne.
 - **Langue** : toute l'interface est en français. Le ton tutoie, encourage et reste simple, comme dans les textes de `program.json`.
@@ -32,7 +33,7 @@ Commence par lire `program.json` en entier, puis ouvre `reference/version-web-ac
 ## 3. Les données (`program.json`)
 
 - `meta` : titre, public, objectifs (`goals.affiner`, `goals.muscler`), matériel, éléments interdits.
-- `week_template` : l'activité de chaque jour de la semaine. Le vendredi, on fait la séance A les semaines impaires et la B les semaines paires.
+- `week_template` : l'activité de chaque jour de la semaine, la même toutes les semaines, allégées comprises.
 - `rules` :
   - repos entre les séries : 60 à 90 s ;
   - semaines allégées : 4 et 8, avec la règle qui va avec ;
@@ -40,11 +41,11 @@ Commence par lire `program.json` en entier, puis ouvre `reference/version-web-ac
   - étirements : à faire après chaque séance ;
   - pas par jour selon le mois ;
   - règles de sécurité.
-- `exercises` : 33 exercices, indexés par id. Chacun a :
+- `exercises` : 37 exercices, indexés par id. Chacun a :
   - `name` et `cue` (la consigne) ;
   - `youtube_id` et `youtube_url` ;
   - `diagram_svg` : un schéma en SVG inline. En gris la position de départ, en noir l'arrivée, avec une flèche entre les deux. Pour les exercices statiques, une seule position.
-- `sessions.A` / `sessions.B` : la liste ordonnée des exercices. Chaque item a 3 entrées `months` (mois 1, 2, 3), chacune avec l'id de l'exercice du mois et un `dose` structuré :
+- `sessions.bas` / `sessions.haut` / `sessions.circuit` : la liste ordonnée des exercices. Chaque item a 3 entrées `months` (mois 1, 2, 3), chacune avec l'id de l'exercice du mois et un `dose` structuré :
   - `sets` : nombre de séries ;
   - `target` : répétitions ou secondes ;
   - `unit` : `reps`, `seconds` ou `taps` ;
@@ -52,12 +53,12 @@ Commence par lire `program.json` en entier, puis ouvre `reference/version-web-ac
   - `note` : par exemple « pause 2 s en haut » ;
   - `text` : la version lisible du dosage.
 
-  L'exercice peut changer d'un mois à l'autre : par exemple, le pont fessier devient pieds sur chaise, puis sur une jambe.
+  L'exercice peut changer d'un mois à l'autre : par exemple, le pont fessier devient pieds sur chaise. Pour le circuit (`circuit: true`), `sets` compte les tours.
 - `posture_routine`, `stretch_routine` : listes d'exercices avec leur dosage en texte (par exemple « 30 s / côté » ou « 10 lents »).
 - `running` :
   - `tuesday_runs` : un objet par semaine (1 à 12), avec `reps`, `run_s`, `walk_s` et `deload`. Les semaines 11 et 12 sont en continu, de 25 à 30 min ;
   - échauffement et retour au calme : 5 min de marche chacun ;
-  - `saturday_intervals` : un objet par mois. Le mois 1, le fractionné se fait à la maison avec 4 mouvements en rotation. Les mois 2 et 3, il se fait en courant.
+  - `long_walk_s` : la durée de la marche longue du dimanche.
 - `nutrition`, `daily_life` : les conseils, en texte.
 
 Crée des types TypeScript qui décrivent exactement ce JSON, et importe-le tel quel.
@@ -81,6 +82,7 @@ Crée des types TypeScript qui décrivent exactement ce JSON, et importe-le tel 
   - le nom et le dosage du mois en cours (2 séries seulement en semaine allégée) ;
   - la consigne ;
   - la vidéo.
+- Le circuit se fait tour par tour : une série de chaque exercice à la suite, puis le repos, puis le tour suivant (2 tours en semaine allégée).
 - Un compteur de séries. Pour les exercices en secondes, un minuteur qui enchaîne les deux côtés quand l'exercice est « par côté ».
 - Un minuteur de repos entre les séries (60, 75 ou 90 s, à régler), avec un bip et une vibration à la fin.
 - Des boutons Suivant, Précédent et Passer.
@@ -94,17 +96,16 @@ Crée des types TypeScript qui décrivent exactement ce JSON, et importe-le tel 
 - Pause, reprise et arrêt. Le rappel « douleur aux tibias ou aux genoux » s'affiche avant de démarrer.
 - À la fin, elle donne son ressenti (facile, ok ou dur). Si elle répond « dur », l'app propose de refaire cette étape la semaine suivante. Elle choisit, rien ne change automatiquement.
 
-### Fractionné du samedi
-- Un minuteur effort/récupération adapté au mois.
-- Le mois 1, l'app affiche le mouvement à faire à chaque tour (rotation des 4 mouvements), avec la fiche « mountain climbers » accessible.
-- Les semaines 4 et 8, le fractionné est remplacé par une marche de 30 min.
+### Course facile du samedi et marche du dimanche
+- Le samedi, le même minuteur que le mardi, avec l'étape juste avant celle du mardi (l'étape 1 en semaine 1), sans proposition de refaire ou de reculer une étape.
+- Le dimanche, une marche guidée de 30 min, puis les étirements.
 
 ### Posture et étirements
 - Des routines guidées avec un minuteur pour les positions tenues. Pour « par côté », l'app enchaîne les deux côtés.
 
 ### Programme et bibliothèque
 - Une vue d'ensemble des 12 semaines et des 3 mois, avec ce qui change d'un mois à l'autre.
-- Une bibliothèque des 33 fiches : schéma, consigne, vidéo, et dans quelle séance et quel mois l'exercice apparaît.
+- Une bibliothèque des 37 fiches : schéma, consigne, vidéo, et dans quelle séance et quel mois l'exercice apparaît.
 
 ### Suivi
 - Un calendrier ou historique des séances faites, avec le ressenti.
@@ -123,7 +124,7 @@ Crée des types TypeScript qui décrivent exactement ce JSON, et importe-le tel 
 - La vidéo se lit **dans l'app**, sans ouvrir YouTube.
 - Utilise un lecteur « façade » : on affiche la miniature `https://i.ytimg.com/vi/<id>/hqdefault.jpg` avec un bouton lecture. Au tap seulement, on la remplace par l'iframe `https://www.youtube-nocookie.com/embed/<id>?autoplay=1&playsinline=1&rel=0`. Rien de YouTube ne se charge tant qu'elle ne clique pas.
 - Affiche toujours, en petit, un lien « Ouvrir sur YouTube » en solution de secours.
-- **Vérifie que chacune des 33 vidéos accepte l'intégration**, par exemple via `https://www.youtube.com/oembed?url=<youtube_url>&format=json` : une réponse 401 ou 404 veut dire que l'intégration est bloquée ou que la vidéo a disparu. Donne-moi la liste de celles qui posent problème au lieu de les remplacer toi-même.
+- **Vérifie que chacune des 37 vidéos accepte l'intégration**, par exemple via `https://www.youtube.com/oembed?url=<youtube_url>&format=json` : une réponse 401 ou 404 veut dire que l'intégration est bloquée ou que la vidéo a disparu. Donne-moi la liste de celles qui posent problème au lieu de les remplacer toi-même.
 - Note : les lecteurs intégrés ne marchent que si l'app est servie en http(s), pas en `file://`.
 
 ## 6. Stack et architecture
@@ -133,15 +134,15 @@ Crée des types TypeScript qui décrivent exactement ce JSON, et importe-le tel 
 - Le stockage local passe par un petit module unique (localStorage, avec try/catch), versionné pour pouvoir migrer plus tard.
 - Organisation suggérée, que tu peux ajuster si tu as mieux :
   - `src/data/program.json` et `src/data/types.ts` ;
-  - `src/lib/schedule.ts` : date de début → semaine, mois, jour, activité, semaine allégée, alternance A/B du vendredi ;
+  - `src/lib/schedule.ts` : date de début → semaine, mois, jour, activité, semaine allégée ;
   - `src/lib/timer.ts`, `src/lib/sound.ts`, `src/lib/storage.ts` ;
-  - `src/screens/` : Today, Workout, Run, Intervals, Routine, Program, Library, History, Tips, Settings ;
+  - `src/screens/` : Today, Workout, Run, Routine, Program, Library, History, Tips, Settings ;
   - `src/components/` : Diagram, VideoFacade, Timer, SetCounter, WeekStrip, etc.
 - La navigation se fait par une barre d'onglets en bas : Aujourd'hui, Programme, Suivi, Conseils. Les réglages sont accessibles depuis l'accueil.
 - Les tests (Vitest) portent au minimum sur `schedule.ts` :
   - calcul de la semaine et du mois ;
   - semaines 4 et 8 ;
-  - alternance A/B le vendredi ;
+  - semaine type ;
   - avant le début et après la semaine 12 ;
   - changement d'heure.
 - Le déploiement se fait sur GitHub Pages ou Netlify. Mets les étapes exactes dans le README.
@@ -170,13 +171,13 @@ Crée des types TypeScript qui décrivent exactement ce JSON, et importe-le tel 
 
 1. Lis tout le dossier, puis propose un plan : écrans, architecture et ordre de réalisation. Attends mon feu vert.
 2. Commence par le socle : types, `schedule.ts` avec ses tests, stockage, navigation.
-3. Ensuite, dans cet ordre : écran Aujourd'hui, séance guidée de renfo, course, fractionné, routines, bibliothèque, suivi, conseils, réglages, PWA.
+3. Ensuite, dans cet ordre : écran Aujourd'hui, séance guidée de renfo, course, routines, bibliothèque, suivi, conseils, réglages, PWA.
 4. Vérifie les vidéos (section 5) et donne-moi la liste de celles qui posent problème.
 5. Termine par une checklist de ce que je dois tester sur un vrai téléphone (iPhone et Android) : sons, vibrations, écran qui reste allumé, installation, hors ligne, vidéos.
 
 ## 10. Critères de réussite
 
-- Une séance complète (renfo, course, fractionné, posture, étirements) se fait du début à la fin sans quitter l'app.
+- Une séance complète (renfo, circuit, course, marche, posture, étirements) se fait du début à la fin sans quitter l'app.
 - Le dosage affiché correspond toujours au bon mois et à la bonne semaine, allégée ou non.
 - Les minuteurs restent justes même si l'écran se met en veille un instant : ils se basent sur des horodatages, pas sur un simple compteur incrémenté.
 - Aucune mention de poids, d'IMC, de mensurations ou de calories, nulle part.

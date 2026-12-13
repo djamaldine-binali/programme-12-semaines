@@ -1,11 +1,10 @@
 import { addDays, daysBetween, TOTAL_WEEKS, weekStart, type DayKey } from './schedule'
 import type { LogEntry, SessionKind } from './storage'
 
-/** The five sessions that make a full week: three strength sessions, the run and the Saturday session. */
+/** The five sessions that make a full week: three strength sessions and two runs. */
 const weeklyTargets: { kinds: SessionKind[]; count: number }[] = [
-  { kinds: ['renfo_A', 'renfo_B'], count: 3 },
-  { kinds: ['course'], count: 1 },
-  { kinds: ['fractionne', 'marche_longue'], count: 1 },
+  { kinds: ['renfo_bas', 'renfo_haut', 'circuit'], count: 3 },
+  { kinds: ['course', 'course_facile'], count: 2 },
 ]
 
 export const SESSIONS_PER_WEEK = weeklyTargets.reduce((total, target) => total + target.count, 0)

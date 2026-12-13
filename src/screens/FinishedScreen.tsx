@@ -40,8 +40,8 @@ export function FinishedScreen({ startDate, today }: { startDate: DayKey; today:
         <section className={cocon.section} aria-labelledby="next-title">
           <h2 id="next-title">Et maintenant</h2>
           <p className={cocon.soft}>
-            Garde les mêmes habitudes pendant 2 à 4 semaines&nbsp;: les séances du mois 3, la course du mardi, le
-            fractionné et tes pas.
+            Garde les mêmes habitudes pendant 2 à 4 semaines&nbsp;: les séances du mois 3, tes deux courses, la marche
+            du dimanche et tes pas.
           </p>
         </section>
 

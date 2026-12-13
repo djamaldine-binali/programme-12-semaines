@@ -4,26 +4,40 @@ import { appearancesOf, describeMonths, exercisesByGroup } from './library'
 describe('appearancesOf', () => {
   it('lists the months and doses of a session exercise', () => {
     expect(appearancesOf('squat_chaise')).toEqual([
-      { place: 'Séance A', months: [1, 2], doses: ['Mois 1\u00a0: 2 × 10', 'Mois 2\u00a0: 3 × 12'] },
+      { place: 'Renfo bas du corps', months: [1, 2], doses: ['Mois 1\u00a0: 2 × 10', 'Mois 2\u00a0: 3 × 12'] },
+      {
+        place: 'Circuit corps entier',
+        months: [1, 2],
+        doses: ['Mois 1\u00a0: 2 tours × 10', 'Mois 2\u00a0: 3 tours × 12'],
+      },
     ])
   })
 
-  it('knows the routines and the month 1 intervals', () => {
+  it('knows the routines', () => {
     expect(appearancesOf('menton')).toEqual([{ place: 'Posture', months: [1, 2, 3], doses: ['10 × 5 s'] }])
-    expect(appearancesOf('mountain')[0]).toMatchObject({ place: 'Fractionné', months: [1] })
   })
 })
 
 describe('exercisesByGroup', () => {
-  it('puts each of the 34 exercises in exactly one group', () => {
+  it('puts each of the 37 exercises in exactly one group', () => {
     const all = exercisesByGroup().flatMap((group) => group.ids)
-    expect(all).toHaveLength(34)
-    expect(new Set(all).size).toBe(34)
+    expect(all).toHaveLength(37)
+    expect(new Set(all).size).toBe(37)
   })
 
-  it('keeps the harder versions that left the sessions in a last group', () => {
-    const later = exercisesByGroup().find((group) => group.group === 'Pour plus tard')
-    expect(later?.ids).toEqual(['pont_1j', 'bulgares', 'pompes', 'planche_touches', 'dips_tendues'])
+  it('keeps the exercises that left the sessions in a last group', () => {
+    const others = exercisesByGroup().find((group) => group.group === 'Autres exercices')
+    expect(others?.ids).toEqual([
+      'pont_1j',
+      'bulgares',
+      'pompes',
+      'planche_touches',
+      'sdt_1j',
+      'montees',
+      'dips_tendues',
+      'y',
+      'mountain',
+    ])
   })
 })
 

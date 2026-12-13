@@ -15,7 +15,7 @@ export function WaitingScreen({ startDate, daysUntilStart }: WaitingScreenProps)
       <ScreenHeader
         eyebrow="Bientôt"
         title={daysUntilStart === 1 ? 'Demain, on commence' : `Encore ${daysUntilStart} jours`}
-        subtitle={`Ton programme démarre le ${formatLongDate(startDate)} avec la séance A.`}
+        subtitle={`Ton programme démarre le ${formatLongDate(startDate)} avec le renfo bas du corps.`}
       />
 
       <div className={cocon.sheet}>

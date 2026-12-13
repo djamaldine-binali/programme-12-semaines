@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { TabBar } from './components/TabBar'
+import { program } from './data/program'
+import type { SessionId } from './data/types'
 import { useCycleBackgroundSync } from './lib/cycleSync'
 import { screenEnter, type ScreenEnter } from './lib/navigation'
 import { useRoute } from './lib/router'
@@ -7,7 +9,6 @@ import { useWaterStatusSync } from './lib/useWater'
 import { CheckIn } from './screens/CheckIn'
 import { History } from './screens/History'
 import { ExerciseSheet } from './screens/ExerciseSheet'
-import { Intervals } from './screens/Intervals'
 import { Library } from './screens/Library'
 import { LongWalk } from './screens/LongWalk'
 import { Meals } from './screens/Meals'
@@ -28,15 +29,16 @@ import styles from './App.module.css'
 function sessionFor(route: string): ReactNode | null {
   const reminder = route.match(/^\/eau\/rappel\/(\d+)$/)
   if (reminder) return <WaterReminder sipMl={Number(reminder[1])} />
+  const workout = route.match(/^\/seance\/(\w+)$/)
+  if (workout && Object.hasOwn(program.sessions, workout[1])) {
+    const sessionId = workout[1] as SessionId
+    return <Workout key={sessionId} sessionId={sessionId} />
+  }
   switch (route) {
-    case '/seance/A':
-      return <Workout key="A" sessionId="A" />
-    case '/seance/B':
-      return <Workout key="B" sessionId="B" />
     case '/course':
-      return <Run />
-    case '/fractionne':
-      return <Intervals />
+      return <Run key="course" />
+    case '/course/facile':
+      return <Run key="facile" easy />
     case '/marche':
       return <LongWalk />
     case '/routine/posture':

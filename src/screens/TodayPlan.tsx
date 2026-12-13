@@ -32,7 +32,6 @@ export function TodayPlan({ day, today }: TodayPlanProps) {
   const { state } = useAppState()
   const info = activityInfo(day.activity, day.week, state.runShift)
   const doneToday = state.log.some((entry) => entry.day === today && entry.kind === info.kind)
-  const isPostureOrRest = day.activity === 'posture_ou_repos'
   const todayMeals = meals.days[weekdayOf(today)].meals
   const checkInDue = day.weekday >= 5 && !state.checkIns.some((checkIn) => checkIn.week === day.week)
   const now = useNow()
@@ -68,7 +67,7 @@ export function TodayPlan({ day, today }: TodayPlanProps) {
             </p>
           ) : (
             <a href={`#${info.path}`} className={`${cocon.button} ${cocon.primary} ${cocon.block}`}>
-              {isPostureOrRest ? 'Faire la routine posture' : 'Commencer'}
+              Commencer
             </a>
           )}
         </section>

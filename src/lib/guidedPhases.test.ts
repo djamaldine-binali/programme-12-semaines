@@ -1,9 +1,8 @@
 import { describe, expect, it } from 'vitest'
 import { program } from '../data/program'
-import { intervalPhases, runPhases, totalDurationMs } from './guidedPhases'
+import { runPhases, totalDurationMs } from './guidedPhases'
 
 const runs = program.running.tuesday_runs
-const intervals = program.running.saturday_intervals
 
 describe('runPhases', () => {
   it('wraps the run/walk repetitions in a 5 min warm-up and cool-down', () => {
@@ -20,28 +19,5 @@ describe('runPhases', () => {
     const phases = runPhases(runs[10])
     expect(phases).toHaveLength(3)
     expect(phases[1]).toMatchObject({ label: 'Course', durationMs: 1_200_000, markMs: 900_000 })
-  })
-})
-
-describe('intervalPhases', () => {
-  it('rotates the four home moves in month 1, without warm-up', () => {
-    const phases = intervalPhases(intervals[0])
-    const moves = phases.filter((phase) => phase.tone === 'course').map((phase) => phase.label)
-    expect(moves).toEqual([
-      'montées de genoux',
-      'jumping jacks',
-      'squats rapides',
-      'mountain climbers',
-      'montées de genoux',
-      'jumping jacks',
-    ])
-    expect(totalDurationMs(phases)).toBe(6 * (20 + 90) * 1000)
-  })
-
-  it('runs with walking recovery and a warm-up in months 2 and 3', () => {
-    const month3 = intervalPhases(intervals[2])
-    expect(month3).toHaveLength(1 + 8 * 2 + 1)
-    expect(month3[1]).toMatchObject({ label: 'Vite', durationMs: 30_000 })
-    expect(month3[2]).toMatchObject({ label: 'Marche', durationMs: 75_000 })
   })
 })

@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { addDays } from './schedule'
+import { activityInfo } from './activities'
+import { addDays, weekPlan } from './schedule'
 import { describeCompleteWeeks, plannedDaysDone, startedWeeks, weekProgress } from './progress'
 import type { LogEntry, SessionKind } from './storage'
 
@@ -10,33 +11,43 @@ function entry(dayOffset: number, kind: SessionKind): LogEntry {
 }
 
 const fullWeek = [
-  entry(0, 'renfo_A'),
+  entry(0, 'renfo_bas'),
   entry(1, 'course'),
-  entry(2, 'renfo_B'),
+  entry(2, 'renfo_haut'),
   entry(3, 'posture'),
-  entry(4, 'renfo_A'),
-  entry(5, 'fractionne'),
+  entry(4, 'circuit'),
+  entry(5, 'course_facile'),
+  entry(6, 'marche_longue'),
 ]
 
 describe('weekProgress', () => {
-  it('counts a week complete with three strength sessions, the run and the Saturday session', () => {
+  it('counts a week complete with the three strength sessions and the two runs', () => {
     expect(weekProgress(START, 1, fullWeek)).toMatchObject({ mainSessionsDone: 5, complete: true })
   })
 
-  it('does not count posture, stretching or extra sessions towards the five', () => {
+  it('does not count walks, posture, stretching or extra sessions towards the five', () => {
     const log = [
-      ...fullWeek.slice(0, 2),
-      entry(2, 'renfo_A'),
-      entry(3, 'renfo_B'),
-      entry(4, 'renfo_A'),
+      entry(0, 'renfo_bas'),
+      entry(1, 'course'),
+      entry(2, 'course'),
+      entry(3, 'course_facile'),
+      entry(3, 'posture'),
+      entry(4, 'circuit'),
+      entry(6, 'marche_longue'),
       entry(6, 'etirements'),
     ]
     expect(weekProgress(START, 1, log)).toMatchObject({ mainSessionsDone: 4, complete: false })
   })
 
-  it('accepts the long walk on deload weeks', () => {
-    const log = [...fullWeek.slice(0, 5), entry(5, 'marche_longue')]
-    expect(weekProgress(START, 1, log).complete).toBe(true)
+  it('waits for both runs, the easy Saturday run included', () => {
+    const withoutSaturday = fullWeek.filter((done) => done.kind !== 'course_facile')
+    expect(weekProgress(START, 1, withoutSaturday)).toMatchObject({ mainSessionsDone: 4, complete: false })
+  })
+
+  it('waits for the three strength sessions, whatever days they were done', () => {
+    const weekend = [entry(1, 'course'), entry(5, 'course_facile'), entry(6, 'renfo_bas'), entry(6, 'renfo_haut')]
+    expect(weekProgress(START, 1, weekend).complete).toBe(false)
+    expect(weekProgress(START, 1, [...weekend, entry(6, 'circuit')]).complete).toBe(true)
   })
 
   it('only looks at the days of that week', () => {
@@ -56,16 +67,29 @@ describe('startedWeeks', () => {
 })
 
 describe('plannedDaysDone', () => {
-  const week1: SessionKind[] = ['renfo_A', 'course', 'renfo_B', 'posture', 'renfo_A', 'fractionne', 'posture']
+  const week1: SessionKind[] = [
+    'renfo_bas',
+    'course',
+    'renfo_haut',
+    'posture',
+    'circuit',
+    'course_facile',
+    'marche_longue',
+  ]
 
   it("ticks Saturday when Saturday's session was done on Monday", () => {
-    const done = plannedDaysDone(START, 1, week1, [entry(0, 'fractionne')])
+    const done = plannedDaysDone(START, 1, week1, [entry(0, 'course_facile')])
     expect(done).toEqual([false, false, false, false, false, true, false])
   })
 
   it('gives a repeated session to the first planned day first', () => {
-    const done = plannedDaysDone(START, 1, week1, [entry(3, 'renfo_A')])
-    expect(done).toEqual([true, false, false, false, false, false, false])
+    const done = plannedDaysDone(START, 1, [...week1.slice(0, 6), 'course'], [entry(3, 'course')])
+    expect(done).toEqual([false, true, false, false, false, false, false])
+  })
+
+  it('ticks every day of the week plan once each session of the week was done', () => {
+    const planned = weekPlan().map((activity) => activityInfo(activity, 1, 0).kind)
+    expect(plannedDaysDone(START, 1, planned, fullWeek)).toEqual(Array(7).fill(true))
   })
 
   it('ignores sessions from another week', () => {

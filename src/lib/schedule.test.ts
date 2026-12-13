@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import {
-  activityFor,
   addDays,
+  easyRunStep,
   elapsedWeek,
   programDay,
   runStepFor,
@@ -21,13 +21,13 @@ function dayOf(week: number, weekday: number) {
 }
 
 describe('programDay', () => {
-  it('starts on week 1, month 1, Monday, session A', () => {
+  it('starts on week 1, month 1, Monday, lower body session', () => {
     expect(programDay(START, START)).toEqual({
       phase: 'during',
       week: 1,
       month: 1,
       weekday: 0,
-      activity: 'renfo_A',
+      activity: 'renfo_bas',
       deload: false,
     })
   })
@@ -64,42 +64,25 @@ describe('deload weeks', () => {
     expect(deloads.flatMap((deload, index) => (deload ? [index + 1] : []))).toEqual([4, 8])
   })
 
-  it('replaces Saturday intervals with a long walk', () => {
-    expect(activityFor(3, 5)).toBe('fractionne')
-    expect(activityFor(4, 5)).toBe('marche_longue')
-    expect(activityFor(8, 5)).toBe('marche_longue')
-    expect(activityFor(9, 5)).toBe('fractionne')
+  it('keeps the same week plan, deload or not', () => {
+    const saturday = (week: number) => {
+      const day = dayOf(week, 5)
+      return day.phase === 'during' ? day.activity : null
+    }
+    expect([saturday(3), saturday(4), saturday(8)]).toEqual(['course_facile', 'course_facile', 'course_facile'])
   })
 })
 
-describe('Friday session', () => {
-  it('is A on odd weeks and B on even weeks', () => {
-    const fridays = Array.from({ length: 12 }, (_, index) => activityFor(index + 1, 4))
-    expect(fridays).toEqual([
-      'renfo_A',
-      'renfo_B',
-      'renfo_A',
-      'renfo_B',
-      'renfo_A',
-      'renfo_B',
-      'renfo_A',
-      'renfo_B',
-      'renfo_A',
-      'renfo_B',
-      'renfo_A',
-      'renfo_B',
-    ])
-  })
-
-  it('appears in the full week plan', () => {
-    expect(weekPlan(2)).toEqual([
-      'renfo_A',
+describe('weekPlan', () => {
+  it('has three strength sessions, two runs and two walks', () => {
+    expect(weekPlan()).toEqual([
+      'renfo_bas',
       'course',
-      'renfo_B',
-      'marche_posture',
-      'renfo_B',
-      'fractionne',
-      'posture_ou_repos',
+      'renfo_haut',
+      'marche_mobilite',
+      'circuit',
+      'course_facile',
+      'marche_longue',
     ])
   })
 })
@@ -146,6 +129,14 @@ describe('runStepFor', () => {
   it('lets a lagging run plan continue after week 12', () => {
     expect(runStepFor(elapsedWeek(START, addDays(START, 7 * 13)), 2)).toBe(12)
     expect(runStepFor(elapsedWeek(START, addDays(START, 7 * 12)), 2)).toBe(11)
+  })
+})
+
+describe('easyRunStep', () => {
+  it("repeats the step before Tuesday's, and step 1 in week 1", () => {
+    expect(easyRunStep(1)).toBe(1)
+    expect(easyRunStep(2)).toBe(1)
+    expect(easyRunStep(runStepFor(7, 1))).toBe(5)
   })
 })
 

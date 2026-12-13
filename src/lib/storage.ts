@@ -1,6 +1,7 @@
 import { isDayKey, isValidStartDate, type DayKey } from './schedule'
 
-export type SessionKind = 'renfo_A' | 'renfo_B' | 'course' | 'fractionne' | 'marche_longue' | 'posture' | 'etirements'
+export type SessionKind =
+  'renfo_bas' | 'renfo_haut' | 'circuit' | 'course' | 'course_facile' | 'marche_longue' | 'posture' | 'etirements'
 
 export type Feeling = 'facile' | 'ok' | 'dur'
 
@@ -48,7 +49,7 @@ export interface CycleData {
 }
 
 export interface SavedState {
-  version: 1
+  version: 2
   startDate: DayKey | null
   settings: Settings
   log: LogEntry[]
@@ -62,7 +63,7 @@ export interface SavedState {
 const STORAGE_KEY = 'p12'
 
 export const defaultState: SavedState = {
-  version: 1,
+  version: 2,
   startDate: null,
   settings: { restSeconds: 75, sound: true, vibration: true, theme: 'auto', servings: 1 },
   log: [],
@@ -72,10 +73,11 @@ export const defaultState: SavedState = {
 }
 
 const sessionKinds: SessionKind[] = [
-  'renfo_A',
-  'renfo_B',
+  'renfo_bas',
+  'renfo_haut',
+  'circuit',
   'course',
-  'fractionne',
+  'course_facile',
   'marche_longue',
   'posture',
   'etirements',
@@ -152,7 +154,13 @@ export function parseState(raw: string): SavedState | null {
   } catch {
     return null
   }
-  if (!isRecord(data) || data.version !== 1) return null
+  if (!isRecord(data)) return null
+  // Version 1 followed the old week (sessions A and B, intervals): the 7-day program starts over,
+  // keeping only the settings and the cycle.
+  if (data.version === 1) {
+    return { ...defaultState, settings: parseSettings(data.settings), cycle: parseCycle(data.cycle) }
+  }
+  if (data.version !== 2) return null
 
   const startDate = typeof data.startDate === 'string' && isValidStartDate(data.startDate) ? data.startDate : null
   const log = Array.isArray(data.log) ? data.log.filter(isLogEntry) : []
@@ -161,13 +169,23 @@ export function parseState(raw: string): SavedState | null {
   const checkIns = Array.isArray(data.checkIns) ? data.checkIns.filter(isCheckIn) : []
 
   return {
-    version: 1,
+    version: 2,
     startDate,
     settings: parseSettings(data.settings),
     log,
     runShift,
     checkIns,
     cycle: parseCycle(data.cycle),
+  }
+}
+
+/** A version 1 file follows the old week: importing it starts the program over. */
+export function isOldProgramFile(raw: string): boolean {
+  try {
+    const data: unknown = JSON.parse(raw)
+    return isRecord(data) && data.version === 1
+  } catch {
+    return false
   }
 }
 

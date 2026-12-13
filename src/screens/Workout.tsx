@@ -4,6 +4,8 @@ import { HoldTimer } from '../components/HoldTimer'
 import { RestTimer } from '../components/RestTimer'
 import { SessionHeader } from '../components/SessionHeader'
 import { program } from '../data/program'
+import type { SessionId } from '../data/types'
+import { sessionKindOf } from '../lib/activities'
 import { holdSteps } from '../lib/holdSteps'
 import { parseTarget, setsFor } from '../lib/dose'
 import { sessionContext } from '../lib/schedule'
@@ -13,12 +15,19 @@ import { useToday } from '../lib/useToday'
 import { useWakeLock } from '../lib/useWakeLock'
 import { useAppState } from '../state/appStateContext'
 import { useLogSession } from '../state/useLogSession'
+import { CircuitWorkout } from './CircuitWorkout'
 import { ExerciseStep } from './ExerciseStep'
 import layout from '../components/sessionLayout.module.css'
 
 type Stage = 'ready' | 'holding' | 'resting' | 'finished'
 
-export function Workout({ sessionId }: { sessionId: 'A' | 'B' }) {
+export function Workout({ sessionId }: { sessionId: SessionId }) {
+  if (program.sessions[sessionId].circuit) return <CircuitWorkout sessionId={sessionId} />
+  return <SetsWorkout sessionId={sessionId} />
+}
+
+/** All the sets of an exercise, with a rest between them, before the next exercise. */
+function SetsWorkout({ sessionId }: { sessionId: SessionId }) {
   const { state } = useAppState()
   const logSession = useLogSession()
   const today = useToday()
@@ -44,7 +53,7 @@ export function Workout({ sessionId }: { sessionId: 'A' | 'B' }) {
       navigate('/', { replace: true })
       return
     }
-    setFinishedAt(logSession(`renfo_${sessionId}`))
+    setFinishedAt(logSession(sessionKindOf[sessionId]))
     setStage('finished')
   }
 
@@ -65,7 +74,7 @@ export function Workout({ sessionId }: { sessionId: 'A' | 'B' }) {
   }
 
   if (stage === 'finished' && finishedAt) {
-    return <FinishPanel title={`${session.title} terminée`} finishedAt={finishedAt} offerStretch />
+    return <FinishPanel title="Séance terminée" finishedAt={finishedAt} offerStretch />
   }
 
   return (

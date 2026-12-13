@@ -4,15 +4,12 @@ import type { TemplateActivity } from '../data/types'
 /** A calendar day in local time, written YYYY-MM-DD. */
 export type DayKey = string
 
-/** The Friday session is resolved to A or B, and deload weeks swap the intervals for a long walk. */
-export type Activity = Exclude<TemplateActivity, 'renfo_A_ou_B'> | 'marche_longue'
-
 export const TOTAL_WEEKS = 12
 
 export type ProgramDay =
   | { phase: 'before'; daysUntilStart: number }
   | { phase: 'after' }
-  | { phase: 'during'; week: number; month: number; weekday: number; activity: Activity; deload: boolean }
+  | { phase: 'during'; week: number; month: number; weekday: number; activity: TemplateActivity; deload: boolean }
 
 export function toDayKey(date: Date): DayKey {
   const month = String(date.getMonth() + 1).padStart(2, '0')
@@ -69,15 +66,8 @@ export function isDeloadWeek(week: number): boolean {
   return program.rules.deload_weeks.includes(week)
 }
 
-export function activityFor(week: number, weekday: number): Activity {
-  const planned = program.week_template[weekday].activity
-  if (planned === 'renfo_A_ou_B') return week % 2 === 1 ? 'renfo_A' : 'renfo_B'
-  if (planned === 'fractionne' && isDeloadWeek(week)) return 'marche_longue'
-  return planned
-}
-
-export function weekPlan(week: number): Activity[] {
-  return program.week_template.map((_, weekday) => activityFor(week, weekday))
+export function weekPlan(): TemplateActivity[] {
+  return program.week_template.map((day) => day.activity)
 }
 
 export function stepsGoal(month: number): number {
@@ -102,7 +92,7 @@ export function programDay(startDate: DayKey, today: DayKey): ProgramDay {
     week,
     month: monthOfWeek(week),
     weekday,
-    activity: activityFor(week, weekday),
+    activity: weekPlan()[weekday],
     deload: isDeloadWeek(week),
   }
 }
@@ -129,6 +119,11 @@ export function sessionContext(startDate: DayKey | null, today: DayKey): Session
 /** The Tuesday run step for a week, once repeated or stepped-back weeks are taken into account. */
 export function runStepFor(week: number, runShift: number): number {
   return Math.min(TOTAL_WEEKS, Math.max(1, week - runShift))
+}
+
+/** Saturday's easy run is the step before Tuesday's, and step 1 in week 1. */
+export function easyRunStep(tuesdayStep: number): number {
+  return Math.max(1, tuesdayStep - 1)
 }
 
 /** Run step to do today; it keeps progressing after week 12 when steps were repeated. */

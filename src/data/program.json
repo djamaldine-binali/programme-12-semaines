@@ -5,10 +5,11 @@
     "audience": "Une femme de 22 ans, débutante, qui s'entraîne à la maison avec une chaise et court dehors.",
     "goals": {
       "affiner": "Ventre, haut du dos, bras, mollets. Le corps choisit seul d'où part le gras : il part partout à la fois, petit à petit. Ce qui affine, c'est la course, les pas, l'assiette et le sommeil. Les exercices du haut du corps tonifient sans faire grossir les bras, et aucun exercice ne cible les mollets.",
-      "muscler": "Fessiers et cuisses. Ils sont au cœur des deux séances, avec des doses qui montent chaque mois."
+      "muscler": "Fessiers et cuisses. Ils ont leur séance à eux et reviennent dans le circuit, avec des doses qui montent chaque mois."
     },
     "equipment": [
-      "une chaise solide (calée contre un mur pour les dips et les montées)",
+      "une chaise solide (calée contre un mur pour les pompes et les dips)",
+      "un sac à dos (avec des livres ou des bouteilles d'eau)",
       "des baskets de course"
     ],
     "never_show": [
@@ -23,7 +24,7 @@
   "week_template": [
     {
       "day": "lundi",
-      "activity": "renfo_A"
+      "activity": "renfo_bas"
     },
     {
       "day": "mardi",
@@ -31,25 +32,24 @@
     },
     {
       "day": "mercredi",
-      "activity": "renfo_B"
+      "activity": "renfo_haut"
     },
     {
       "day": "jeudi",
-      "activity": "marche_posture",
-      "detail": "Marche rapide + routine posture (10 min)"
+      "activity": "marche_mobilite",
+      "detail": "Marche rapide puis routine posture (10 min)"
     },
     {
       "day": "vendredi",
-      "activity": "renfo_A_ou_B",
-      "detail": "A les semaines impaires, B les semaines paires"
+      "activity": "circuit"
     },
     {
       "day": "samedi",
-      "activity": "fractionne"
+      "activity": "course_facile"
     },
     {
       "day": "dimanche",
-      "activity": "posture_ou_repos"
+      "activity": "marche_longue"
     }
   ],
   "rules": {
@@ -61,9 +61,9 @@
       4,
       8
     ],
-    "deload_rule": "Semaines 4 et 8 : 2 séries seulement en renfo, course identique à la semaine précédente, marche de 30 min à la place du fractionné.",
+    "deload_rule": "Semaines 4 et 8 : 2 séries seulement en renfo (2 tours pour le circuit), course identique à la semaine précédente.",
     "progression_rule": "Passer à la version suivante seulement quand la précédente est propre.",
-    "stretch_after": "5 à 8 min d'étirements après chaque séance de renfo et chaque course.",
+    "stretch_after": "5 à 8 min d'étirements après chaque renfo, chaque course et la marche longue.",
     "steps_per_day_by_month": [
       8000,
       10000,
@@ -241,6 +241,30 @@
       "youtube_url": "https://www.youtube.com/watch?v=wwZzaiYQ4xU",
       "diagram_svg": "<svg viewBox=\"0 0 185.4 20.8\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" preserveAspectRatio=\"xMidYMid meet\"><line x1=\"3.4\" y1=\"18.8\" x2=\"182.0\" y2=\"18.8\" stroke=\"#d9cfc4\" stroke-width=\"0.80\" stroke-linecap=\"round\"/><line x1=\"48.6\" y1=\"13.8\" x2=\"65.6\" y2=\"14.3\" stroke=\"#d9d0c7\" stroke-width=\"2.50\" stroke-linecap=\"round\"/><line x1=\"65.6\" y1=\"14.3\" x2=\"82.6\" y2=\"14.8\" stroke=\"#d9d0c7\" stroke-width=\"2.50\" stroke-linecap=\"round\"/><line x1=\"82.6\" y1=\"14.8\" x2=\"87.1\" y2=\"14.8\" stroke=\"#d9d0c7\" stroke-width=\"2.50\" stroke-linecap=\"round\"/><line x1=\"26.6\" y1=\"13.8\" x2=\"16.1\" y2=\"13.8\" stroke=\"#d9d0c7\" stroke-width=\"2.50\" stroke-linecap=\"round\"/><line x1=\"16.1\" y1=\"13.8\" x2=\"6.7\" y2=\"13.8\" stroke=\"#d9d0c7\" stroke-width=\"2.50\" stroke-linecap=\"round\"/><line x1=\"48.6\" y1=\"13.8\" x2=\"26.6\" y2=\"13.8\" stroke=\"#a69a90\" stroke-width=\"3.12\" stroke-linecap=\"round\"/><circle cx=\"18.6\" cy=\"13.8\" r=\"4.60\" fill=\"#a69a90\"/><line x1=\"48.6\" y1=\"13.8\" x2=\"65.6\" y2=\"14.3\" stroke=\"#a69a90\" stroke-width=\"2.50\" stroke-linecap=\"round\"/><line x1=\"65.6\" y1=\"14.3\" x2=\"82.6\" y2=\"14.8\" stroke=\"#a69a90\" stroke-width=\"2.50\" stroke-linecap=\"round\"/><line x1=\"82.6\" y1=\"14.8\" x2=\"87.1\" y2=\"14.8\" stroke=\"#a69a90\" stroke-width=\"2.50\" stroke-linecap=\"round\"/><line x1=\"26.6\" y1=\"13.8\" x2=\"16.1\" y2=\"13.8\" stroke=\"#a69a90\" stroke-width=\"2.50\" stroke-linecap=\"round\"/><line x1=\"16.1\" y1=\"13.8\" x2=\"6.7\" y2=\"13.8\" stroke=\"#a69a90\" stroke-width=\"2.50\" stroke-linecap=\"round\"/><line x1=\"140.2\" y1=\"13.8\" x2=\"157.2\" y2=\"14.3\" stroke=\"#a69a90\" stroke-width=\"2.50\" stroke-linecap=\"round\"/><line x1=\"157.2\" y1=\"14.3\" x2=\"174.2\" y2=\"14.8\" stroke=\"#a69a90\" stroke-width=\"2.50\" stroke-linecap=\"round\"/><line x1=\"174.2\" y1=\"14.8\" x2=\"178.7\" y2=\"14.8\" stroke=\"#a69a90\" stroke-width=\"2.50\" stroke-linecap=\"round\"/><line x1=\"118.4\" y1=\"11.2\" x2=\"108.5\" y2=\"7.5\" stroke=\"#a69a90\" stroke-width=\"2.50\" stroke-linecap=\"round\"/><line x1=\"108.5\" y1=\"7.5\" x2=\"99.6\" y2=\"4.2\" stroke=\"#a69a90\" stroke-width=\"2.50\" stroke-linecap=\"round\"/><line x1=\"140.2\" y1=\"13.8\" x2=\"118.4\" y2=\"11.2\" stroke=\"#2b2622\" stroke-width=\"3.12\" stroke-linecap=\"round\"/><circle cx=\"110.6\" cy=\"9.5\" r=\"4.60\" fill=\"#2b2622\"/><line x1=\"140.2\" y1=\"13.8\" x2=\"157.2\" y2=\"14.3\" stroke=\"#2b2622\" stroke-width=\"2.50\" stroke-linecap=\"round\"/><line x1=\"157.2\" y1=\"14.3\" x2=\"174.2\" y2=\"14.8\" stroke=\"#2b2622\" stroke-width=\"2.50\" stroke-linecap=\"round\"/><line x1=\"174.2\" y1=\"14.8\" x2=\"178.7\" y2=\"14.8\" stroke=\"#2b2622\" stroke-width=\"2.50\" stroke-linecap=\"round\"/><line x1=\"118.4\" y1=\"11.2\" x2=\"108.5\" y2=\"7.5\" stroke=\"#2b2622\" stroke-width=\"2.50\" stroke-linecap=\"round\"/><line x1=\"108.5\" y1=\"7.5\" x2=\"99.6\" y2=\"4.2\" stroke=\"#2b2622\" stroke-width=\"2.50\" stroke-linecap=\"round\"/><path d=\"M89.9,9.4 H94.9\" stroke=\"#b4583a\" stroke-width=\"0.9\" stroke-linecap=\"round\"/><path d=\"M96.9,9.4 L94.2,7.4 L94.2,11.4 Z\" fill=\"#b4583a\"/></svg>"
     },
+    "rowing_sac": {
+      "id": "rowing_sac",
+      "name": "Rowing avec sac à dos",
+      "cue": "Sac à dos chargé (livres, bouteilles) tenu par les bretelles. Buste penché, dos plat, genoux fléchis : on tire le sac vers le ventre en serrant les omoplates.",
+      "youtube_id": "7IuDKr3FVgo",
+      "youtube_url": "https://www.youtube.com/watch?v=7IuDKr3FVgo",
+      "diagram_svg": "<svg viewBox=\"0 0 76.7 61.0\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" preserveAspectRatio=\"xMidYMid meet\"><line x1=\"3.4\" y1=\"59.0\" x2=\"73.3\" y2=\"59.0\" stroke=\"#d9cfc4\" stroke-width=\"0.80\" stroke-linecap=\"round\"/><line x1=\"3.7\" y1=\"25.9\" x2=\"12.2\" y2=\"40.6\" stroke=\"#d9d0c7\" stroke-width=\"2.50\" stroke-linecap=\"round\"/><line x1=\"12.2\" y1=\"40.6\" x2=\"7.8\" y2=\"57.0\" stroke=\"#d9d0c7\" stroke-width=\"2.50\" stroke-linecap=\"round\"/><line x1=\"7.8\" y1=\"57.0\" x2=\"12.3\" y2=\"57.0\" stroke=\"#d9d0c7\" stroke-width=\"2.50\" stroke-linecap=\"round\"/><line x1=\"20.6\" y1=\"11.8\" x2=\"21.1\" y2=\"22.3\" stroke=\"#d9d0c7\" stroke-width=\"2.50\" stroke-linecap=\"round\"/><line x1=\"21.1\" y1=\"22.3\" x2=\"21.4\" y2=\"32.3\" stroke=\"#d9d0c7\" stroke-width=\"2.50\" stroke-linecap=\"round\"/><rect x=\"18.4\" y=\"31.3\" width=\"8.0\" height=\"8.0\" rx=\"1.5\" fill=\"#d8ccbf\" stroke=\"#bfaf9f\" stroke-width=\"0.3\"/><line x1=\"4.7\" y1=\"25.9\" x2=\"21.6\" y2=\"11.8\" stroke=\"#a69a90\" stroke-width=\"3.12\" stroke-linecap=\"round\"/><circle cx=\"27.7\" cy=\"6.6\" r=\"4.60\" fill=\"#a69a90\"/><line x1=\"4.7\" y1=\"25.9\" x2=\"13.2\" y2=\"40.6\" stroke=\"#a69a90\" stroke-width=\"2.50\" stroke-linecap=\"round\"/><line x1=\"13.2\" y1=\"40.6\" x2=\"8.8\" y2=\"57.0\" stroke=\"#a69a90\" stroke-width=\"2.50\" stroke-linecap=\"round\"/><line x1=\"8.8\" y1=\"57.0\" x2=\"13.3\" y2=\"57.0\" stroke=\"#a69a90\" stroke-width=\"2.50\" stroke-linecap=\"round\"/><line x1=\"21.6\" y1=\"11.8\" x2=\"22.1\" y2=\"22.3\" stroke=\"#a69a90\" stroke-width=\"2.50\" stroke-linecap=\"round\"/><line x1=\"22.1\" y1=\"22.3\" x2=\"22.4\" y2=\"32.3\" stroke=\"#a69a90\" stroke-width=\"2.50\" stroke-linecap=\"round\"/><line x1=\"44.7\" y1=\"25.9\" x2=\"53.2\" y2=\"40.6\" stroke=\"#a69a90\" stroke-width=\"2.50\" stroke-linecap=\"round\"/><line x1=\"53.2\" y1=\"40.6\" x2=\"48.8\" y2=\"57.0\" stroke=\"#a69a90\" stroke-width=\"2.50\" stroke-linecap=\"round\"/><line x1=\"48.8\" y1=\"57.0\" x2=\"53.3\" y2=\"57.0\" stroke=\"#a69a90\" stroke-width=\"2.50\" stroke-linecap=\"round\"/><line x1=\"61.5\" y1=\"11.8\" x2=\"51.8\" y2=\"14.2\" stroke=\"#a69a90\" stroke-width=\"2.50\" stroke-linecap=\"round\"/><line x1=\"51.8\" y1=\"14.2\" x2=\"53.3\" y2=\"24.2\" stroke=\"#a69a90\" stroke-width=\"2.50\" stroke-linecap=\"round\"/><rect x=\"50.3\" y=\"23.2\" width=\"8.0\" height=\"8.0\" rx=\"1.5\" fill=\"#d8ccbf\" stroke=\"#bfaf9f\" stroke-width=\"0.3\"/><line x1=\"45.7\" y1=\"25.9\" x2=\"62.5\" y2=\"11.8\" stroke=\"#2b2622\" stroke-width=\"3.12\" stroke-linecap=\"round\"/><circle cx=\"68.7\" cy=\"6.6\" r=\"4.60\" fill=\"#2b2622\"/><line x1=\"45.7\" y1=\"25.9\" x2=\"54.2\" y2=\"40.6\" stroke=\"#2b2622\" stroke-width=\"2.50\" stroke-linecap=\"round\"/><line x1=\"54.2\" y1=\"40.6\" x2=\"49.8\" y2=\"57.0\" stroke=\"#2b2622\" stroke-width=\"2.50\" stroke-linecap=\"round\"/><line x1=\"49.8\" y1=\"57.0\" x2=\"54.3\" y2=\"57.0\" stroke=\"#2b2622\" stroke-width=\"2.50\" stroke-linecap=\"round\"/><line x1=\"62.5\" y1=\"11.8\" x2=\"52.8\" y2=\"14.2\" stroke=\"#2b2622\" stroke-width=\"2.50\" stroke-linecap=\"round\"/><line x1=\"52.8\" y1=\"14.2\" x2=\"54.3\" y2=\"24.2\" stroke=\"#2b2622\" stroke-width=\"2.50\" stroke-linecap=\"round\"/><path d=\"M36.2,30.0 H41.2\" stroke=\"#b4583a\" stroke-width=\"0.9\" stroke-linecap=\"round\"/><path d=\"M43.2,30.0 L40.5,28.0 L40.5,32.0 Z\" fill=\"#b4583a\"/></svg>"
+    },
+    "ytw": {
+      "id": "ytw",
+      "name": "Y-T-W au sol",
+      "cue": "Sur le ventre, front posé. Bras en Y, puis en T, puis en W : à chaque lettre, on décolle les bras en serrant les omoplates.",
+      "youtube_id": "-4GjZTwYFc4",
+      "youtube_url": "https://www.youtube.com/watch?v=-4GjZTwYFc4",
+      "diagram_svg": "<svg viewBox=\"0 0 130.0 83.0\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" preserveAspectRatio=\"xMidYMid meet\"><line x1=\"17.0\" y1=\"43.0\" x2=\"17.0\" y2=\"21.0\" stroke=\"#a69a90\" stroke-width=\"3.12\" stroke-linecap=\"round\"/><circle cx=\"17.0\" cy=\"13.0\" r=\"4.60\" fill=\"#a69a90\"/><line x1=\"17.0\" y1=\"43.0\" x2=\"14.5\" y2=\"60.0\" stroke=\"#a69a90\" stroke-width=\"2.50\" stroke-linecap=\"round\"/><line x1=\"14.5\" y1=\"60.0\" x2=\"14.0\" y2=\"77.0\" stroke=\"#a69a90\" stroke-width=\"2.50\" stroke-linecap=\"round\"/><line x1=\"14.0\" y1=\"77.0\" x2=\"14.0\" y2=\"79.5\" stroke=\"#a69a90\" stroke-width=\"2.50\" stroke-linecap=\"round\"/><line x1=\"17.0\" y1=\"43.0\" x2=\"19.5\" y2=\"60.0\" stroke=\"#a69a90\" stroke-width=\"2.50\" stroke-linecap=\"round\"/><line x1=\"19.5\" y1=\"60.0\" x2=\"20.0\" y2=\"77.0\" stroke=\"#a69a90\" stroke-width=\"2.50\" stroke-linecap=\"round\"/><line x1=\"20.0\" y1=\"77.0\" x2=\"20.0\" y2=\"79.5\" stroke=\"#a69a90\" stroke-width=\"2.50\" stroke-linecap=\"round\"/><line x1=\"17.0\" y1=\"21.0\" x2=\"11.3\" y2=\"12.8\" stroke=\"#2b2622\" stroke-width=\"2.50\" stroke-linecap=\"round\"/><line x1=\"11.3\" y1=\"12.8\" x2=\"5.5\" y2=\"4.6\" stroke=\"#2b2622\" stroke-width=\"2.50\" stroke-linecap=\"round\"/><line x1=\"17.0\" y1=\"21.0\" x2=\"22.7\" y2=\"12.8\" stroke=\"#2b2622\" stroke-width=\"2.50\" stroke-linecap=\"round\"/><line x1=\"22.7\" y1=\"12.8\" x2=\"28.5\" y2=\"4.6\" stroke=\"#2b2622\" stroke-width=\"2.50\" stroke-linecap=\"round\"/><path d=\"M32.0,30.0 H37.0\" stroke=\"#b4583a\" stroke-width=\"0.9\" stroke-linecap=\"round\"/><path d=\"M39.0,30.0 L36.3,28.0 L36.3,32.0 Z\" fill=\"#b4583a\"/><line x1=\"63.0\" y1=\"43.0\" x2=\"63.0\" y2=\"21.0\" stroke=\"#a69a90\" stroke-width=\"3.12\" stroke-linecap=\"round\"/><circle cx=\"63.0\" cy=\"13.0\" r=\"4.60\" fill=\"#a69a90\"/><line x1=\"63.0\" y1=\"43.0\" x2=\"60.5\" y2=\"60.0\" stroke=\"#a69a90\" stroke-width=\"2.50\" stroke-linecap=\"round\"/><line x1=\"60.5\" y1=\"60.0\" x2=\"60.0\" y2=\"77.0\" stroke=\"#a69a90\" stroke-width=\"2.50\" stroke-linecap=\"round\"/><line x1=\"60.0\" y1=\"77.0\" x2=\"60.0\" y2=\"79.5\" stroke=\"#a69a90\" stroke-width=\"2.50\" stroke-linecap=\"round\"/><line x1=\"63.0\" y1=\"43.0\" x2=\"65.5\" y2=\"60.0\" stroke=\"#a69a90\" stroke-width=\"2.50\" stroke-linecap=\"round\"/><line x1=\"65.5\" y1=\"60.0\" x2=\"66.0\" y2=\"77.0\" stroke=\"#a69a90\" stroke-width=\"2.50\" stroke-linecap=\"round\"/><line x1=\"66.0\" y1=\"77.0\" x2=\"66.0\" y2=\"79.5\" stroke=\"#a69a90\" stroke-width=\"2.50\" stroke-linecap=\"round\"/><line x1=\"63.0\" y1=\"21.0\" x2=\"52.5\" y2=\"21.0\" stroke=\"#2b2622\" stroke-width=\"2.50\" stroke-linecap=\"round\"/><line x1=\"52.5\" y1=\"21.0\" x2=\"43.0\" y2=\"21.0\" stroke=\"#2b2622\" stroke-width=\"2.50\" stroke-linecap=\"round\"/><line x1=\"63.0\" y1=\"21.0\" x2=\"73.5\" y2=\"21.0\" stroke=\"#2b2622\" stroke-width=\"2.50\" stroke-linecap=\"round\"/><line x1=\"73.5\" y1=\"21.0\" x2=\"83.0\" y2=\"21.0\" stroke=\"#2b2622\" stroke-width=\"2.50\" stroke-linecap=\"round\"/><path d=\"M87.0,30.0 H92.0\" stroke=\"#b4583a\" stroke-width=\"0.9\" stroke-linecap=\"round\"/><path d=\"M94.0,30.0 L91.3,28.0 L91.3,32.0 Z\" fill=\"#b4583a\"/><line x1=\"111.8\" y1=\"43.0\" x2=\"111.8\" y2=\"21.0\" stroke=\"#a69a90\" stroke-width=\"3.12\" stroke-linecap=\"round\"/><circle cx=\"111.8\" cy=\"13.0\" r=\"4.60\" fill=\"#a69a90\"/><line x1=\"111.8\" y1=\"43.0\" x2=\"109.3\" y2=\"60.0\" stroke=\"#a69a90\" stroke-width=\"2.50\" stroke-linecap=\"round\"/><line x1=\"109.3\" y1=\"60.0\" x2=\"108.8\" y2=\"77.0\" stroke=\"#a69a90\" stroke-width=\"2.50\" stroke-linecap=\"round\"/><line x1=\"108.8\" y1=\"77.0\" x2=\"108.8\" y2=\"79.5\" stroke=\"#a69a90\" stroke-width=\"2.50\" stroke-linecap=\"round\"/><line x1=\"111.8\" y1=\"43.0\" x2=\"114.3\" y2=\"60.0\" stroke=\"#a69a90\" stroke-width=\"2.50\" stroke-linecap=\"round\"/><line x1=\"114.3\" y1=\"60.0\" x2=\"114.8\" y2=\"77.0\" stroke=\"#a69a90\" stroke-width=\"2.50\" stroke-linecap=\"round\"/><line x1=\"114.8\" y1=\"77.0\" x2=\"114.8\" y2=\"79.5\" stroke=\"#a69a90\" stroke-width=\"2.50\" stroke-linecap=\"round\"/><line x1=\"111.8\" y1=\"21.0\" x2=\"102.8\" y2=\"26.5\" stroke=\"#2b2622\" stroke-width=\"2.50\" stroke-linecap=\"round\"/><line x1=\"102.8\" y1=\"26.5\" x2=\"98.3\" y2=\"17.5\" stroke=\"#2b2622\" stroke-width=\"2.50\" stroke-linecap=\"round\"/><line x1=\"111.8\" y1=\"21.0\" x2=\"120.8\" y2=\"26.5\" stroke=\"#2b2622\" stroke-width=\"2.50\" stroke-linecap=\"round\"/><line x1=\"120.8\" y1=\"26.5\" x2=\"125.3\" y2=\"17.5\" stroke=\"#2b2622\" stroke-width=\"2.50\" stroke-linecap=\"round\"/></svg>"
+    },
+    "superman": {
+      "id": "superman",
+      "name": "Superman",
+      "cue": "Sur le ventre, bras devant : on décolle bras et jambes 2 s, regard vers le sol.",
+      "youtube_id": "dmaDOON5JBU",
+      "youtube_url": "https://www.youtube.com/watch?v=dmaDOON5JBU",
+      "diagram_svg": "<svg viewBox=\"0 0 185.4 23.8\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" preserveAspectRatio=\"xMidYMid meet\"><line x1=\"3.4\" y1=\"21.8\" x2=\"182.0\" y2=\"21.8\" stroke=\"#d9cfc4\" stroke-width=\"0.80\" stroke-linecap=\"round\"/><line x1=\"48.6\" y1=\"16.8\" x2=\"65.6\" y2=\"17.3\" stroke=\"#d9d0c7\" stroke-width=\"2.50\" stroke-linecap=\"round\"/><line x1=\"65.6\" y1=\"17.3\" x2=\"82.6\" y2=\"17.8\" stroke=\"#d9d0c7\" stroke-width=\"2.50\" stroke-linecap=\"round\"/><line x1=\"82.6\" y1=\"17.8\" x2=\"87.1\" y2=\"17.8\" stroke=\"#d9d0c7\" stroke-width=\"2.50\" stroke-linecap=\"round\"/><line x1=\"26.6\" y1=\"16.8\" x2=\"16.1\" y2=\"16.8\" stroke=\"#d9d0c7\" stroke-width=\"2.50\" stroke-linecap=\"round\"/><line x1=\"16.1\" y1=\"16.8\" x2=\"6.7\" y2=\"16.8\" stroke=\"#d9d0c7\" stroke-width=\"2.50\" stroke-linecap=\"round\"/><line x1=\"48.6\" y1=\"16.8\" x2=\"26.6\" y2=\"16.8\" stroke=\"#a69a90\" stroke-width=\"3.12\" stroke-linecap=\"round\"/><circle cx=\"18.6\" cy=\"16.8\" r=\"4.60\" fill=\"#a69a90\"/><line x1=\"48.6\" y1=\"16.8\" x2=\"65.6\" y2=\"17.3\" stroke=\"#a69a90\" stroke-width=\"2.50\" stroke-linecap=\"round\"/><line x1=\"65.6\" y1=\"17.3\" x2=\"82.6\" y2=\"17.8\" stroke=\"#a69a90\" stroke-width=\"2.50\" stroke-linecap=\"round\"/><line x1=\"82.6\" y1=\"17.8\" x2=\"87.1\" y2=\"17.8\" stroke=\"#a69a90\" stroke-width=\"2.50\" stroke-linecap=\"round\"/><line x1=\"26.6\" y1=\"16.8\" x2=\"16.1\" y2=\"16.8\" stroke=\"#a69a90\" stroke-width=\"2.50\" stroke-linecap=\"round\"/><line x1=\"16.1\" y1=\"16.8\" x2=\"6.7\" y2=\"16.8\" stroke=\"#a69a90\" stroke-width=\"2.50\" stroke-linecap=\"round\"/><line x1=\"140.2\" y1=\"16.8\" x2=\"157.0\" y2=\"14.4\" stroke=\"#a69a90\" stroke-width=\"2.50\" stroke-linecap=\"round\"/><line x1=\"157.0\" y1=\"14.4\" x2=\"173.8\" y2=\"11.5\" stroke=\"#a69a90\" stroke-width=\"2.50\" stroke-linecap=\"round\"/><line x1=\"173.8\" y1=\"11.5\" x2=\"178.3\" y2=\"11.5\" stroke=\"#a69a90\" stroke-width=\"2.50\" stroke-linecap=\"round\"/><line x1=\"118.4\" y1=\"13.7\" x2=\"108.2\" y2=\"11.2\" stroke=\"#a69a90\" stroke-width=\"2.50\" stroke-linecap=\"round\"/><line x1=\"108.2\" y1=\"11.2\" x2=\"99.0\" y2=\"8.9\" stroke=\"#a69a90\" stroke-width=\"2.50\" stroke-linecap=\"round\"/><line x1=\"140.2\" y1=\"16.8\" x2=\"118.4\" y2=\"13.7\" stroke=\"#2b2622\" stroke-width=\"3.12\" stroke-linecap=\"round\"/><circle cx=\"110.5\" cy=\"12.6\" r=\"4.60\" fill=\"#2b2622\"/><line x1=\"140.2\" y1=\"16.8\" x2=\"157.0\" y2=\"14.4\" stroke=\"#2b2622\" stroke-width=\"2.50\" stroke-linecap=\"round\"/><line x1=\"157.0\" y1=\"14.4\" x2=\"173.8\" y2=\"11.5\" stroke=\"#2b2622\" stroke-width=\"2.50\" stroke-linecap=\"round\"/><line x1=\"173.8\" y1=\"11.5\" x2=\"178.3\" y2=\"11.5\" stroke=\"#2b2622\" stroke-width=\"2.50\" stroke-linecap=\"round\"/><line x1=\"118.4\" y1=\"13.7\" x2=\"108.2\" y2=\"11.2\" stroke=\"#2b2622\" stroke-width=\"2.50\" stroke-linecap=\"round\"/><line x1=\"108.2\" y1=\"11.2\" x2=\"99.0\" y2=\"8.9\" stroke=\"#2b2622\" stroke-width=\"2.50\" stroke-linecap=\"round\"/><path d=\"M89.9,12.4 H94.9\" stroke=\"#b4583a\" stroke-width=\"0.9\" stroke-linecap=\"round\"/><path d=\"M96.9,12.4 L94.2,10.4 L94.2,14.4 Z\" fill=\"#b4583a\"/></svg>"
+    },
     "gainage_lat": {
       "id": "gainage_lat",
       "name": "Gainage latéral",
@@ -347,12 +371,12 @@
     }
   },
   "sessions": {
-    "A": {
-      "title": "Séance A",
-      "focus": "Fessiers, cuisses, gainage",
+    "bas": {
+      "title": "Renfo bas du corps",
+      "focus": "Fessiers et cuisses",
       "duration_min": [
         25,
-        40
+        35
       ],
       "items": [
         {
@@ -519,216 +543,6 @@
           "months": [
             {
               "month": 1,
-              "exercise": "pompes_chaise",
-              "dose": {
-                "text": "2 × 6–10",
-                "sets": 2,
-                "target": "6–10",
-                "unit": "reps",
-                "per_side": false,
-                "note": null
-              }
-            },
-            {
-              "month": 2,
-              "exercise": "pompes_chaise",
-              "dose": {
-                "text": "3 × 10–12",
-                "sets": 3,
-                "target": "10–12",
-                "unit": "reps",
-                "per_side": false,
-                "note": null
-              }
-            },
-            {
-              "month": 3,
-              "exercise": "pompes_genoux",
-              "dose": {
-                "text": "3 × 5–8",
-                "sets": 3,
-                "target": "5–8",
-                "unit": "reps",
-                "per_side": false,
-                "note": null
-              }
-            }
-          ]
-        },
-        {
-          "months": [
-            {
-              "month": 1,
-              "exercise": "planche",
-              "dose": {
-                "text": "2 × 15–20 s",
-                "sets": 2,
-                "target": "15–20",
-                "unit": "seconds",
-                "per_side": false,
-                "note": null
-              }
-            },
-            {
-              "month": 2,
-              "exercise": "planche",
-              "dose": {
-                "text": "3 × 20–30 s",
-                "sets": 3,
-                "target": "20–30",
-                "unit": "seconds",
-                "per_side": false,
-                "note": null
-              }
-            },
-            {
-              "month": 3,
-              "exercise": "planche",
-              "dose": {
-                "text": "3 × 30–45 s",
-                "sets": 3,
-                "target": "30–45",
-                "unit": "seconds",
-                "per_side": false,
-                "note": null
-              }
-            }
-          ]
-        },
-        {
-          "months": [
-            {
-              "month": 1,
-              "exercise": "dead_bug",
-              "dose": {
-                "text": "2 × 8 / côté",
-                "sets": 2,
-                "target": "8",
-                "unit": "reps",
-                "per_side": true,
-                "note": null
-              }
-            },
-            {
-              "month": 2,
-              "exercise": "dead_bug",
-              "dose": {
-                "text": "3 × 10 / côté",
-                "sets": 3,
-                "target": "10",
-                "unit": "reps",
-                "per_side": true,
-                "note": null
-              }
-            },
-            {
-              "month": 3,
-              "exercise": "dead_bug",
-              "dose": {
-                "text": "3 × 12 / côté",
-                "sets": 3,
-                "target": "12",
-                "unit": "reps",
-                "per_side": true,
-                "note": null
-              }
-            }
-          ]
-        }
-      ]
-    },
-    "B": {
-      "title": "Séance B",
-      "focus": "Fessiers, cuisses, bras, dos",
-      "duration_min": [
-        25,
-        40
-      ],
-      "items": [
-        {
-          "months": [
-            {
-              "month": 1,
-              "exercise": "sdt_1j",
-              "dose": {
-                "text": "2 × 8 / jambe",
-                "sets": 2,
-                "target": "8",
-                "unit": "reps",
-                "per_side": true,
-                "note": null
-              }
-            },
-            {
-              "month": 2,
-              "exercise": "sdt_1j",
-              "dose": {
-                "text": "3 × 8 / jambe",
-                "sets": 3,
-                "target": "8",
-                "unit": "reps",
-                "per_side": true,
-                "note": null
-              }
-            },
-            {
-              "month": 3,
-              "exercise": "sdt_1j",
-              "dose": {
-                "text": "3 × 10 / jambe",
-                "sets": 3,
-                "target": "10",
-                "unit": "reps",
-                "per_side": true,
-                "note": null
-              }
-            }
-          ]
-        },
-        {
-          "months": [
-            {
-              "month": 1,
-              "exercise": "montees",
-              "dose": {
-                "text": "2 × 8 / jambe",
-                "sets": 2,
-                "target": "8",
-                "unit": "reps",
-                "per_side": true,
-                "note": null
-              }
-            },
-            {
-              "month": 2,
-              "exercise": "montees",
-              "dose": {
-                "text": "3 × 10 / jambe",
-                "sets": 3,
-                "target": "10",
-                "unit": "reps",
-                "per_side": true,
-                "note": null
-              }
-            },
-            {
-              "month": 3,
-              "exercise": "montees",
-              "dose": {
-                "text": "3 × 12 / jambe",
-                "sets": 3,
-                "target": "12",
-                "unit": "reps",
-                "per_side": true,
-                "note": null
-              }
-            }
-          ]
-        },
-        {
-          "months": [
-            {
-              "month": 1,
               "exercise": "kickback",
               "dose": {
                 "text": "2 × 12 / côté",
@@ -804,6 +618,96 @@
               }
             }
           ]
+        }
+      ]
+    },
+    "haut": {
+      "title": "Renfo haut du corps et dos",
+      "focus": "Dos, bras, gainage",
+      "duration_min": [
+        20,
+        30
+      ],
+      "items": [
+        {
+          "months": [
+            {
+              "month": 1,
+              "exercise": "pompes_chaise",
+              "dose": {
+                "text": "2 × 6–10",
+                "sets": 2,
+                "target": "6–10",
+                "unit": "reps",
+                "per_side": false,
+                "note": null
+              }
+            },
+            {
+              "month": 2,
+              "exercise": "pompes_chaise",
+              "dose": {
+                "text": "3 × 10–12",
+                "sets": 3,
+                "target": "10–12",
+                "unit": "reps",
+                "per_side": false,
+                "note": null
+              }
+            },
+            {
+              "month": 3,
+              "exercise": "pompes_genoux",
+              "dose": {
+                "text": "3 × 5–8",
+                "sets": 3,
+                "target": "5–8",
+                "unit": "reps",
+                "per_side": false,
+                "note": null
+              }
+            }
+          ]
+        },
+        {
+          "months": [
+            {
+              "month": 1,
+              "exercise": "rowing_sac",
+              "dose": {
+                "text": "2 × 10",
+                "sets": 2,
+                "target": "10",
+                "unit": "reps",
+                "per_side": false,
+                "note": null
+              }
+            },
+            {
+              "month": 2,
+              "exercise": "rowing_sac",
+              "dose": {
+                "text": "3 × 12",
+                "sets": 3,
+                "target": "12",
+                "unit": "reps",
+                "per_side": false,
+                "note": null
+              }
+            },
+            {
+              "month": 3,
+              "exercise": "rowing_sac",
+              "dose": {
+                "text": "3 × 15",
+                "sets": 3,
+                "target": "15",
+                "unit": "reps",
+                "per_side": false,
+                "note": null
+              }
+            }
+          ]
         },
         {
           "months": [
@@ -849,11 +753,51 @@
           "months": [
             {
               "month": 1,
-              "exercise": "y",
+              "exercise": "ytw",
               "dose": {
-                "text": "2 × 10",
+                "text": "2 × 5 par lettre",
                 "sets": 2,
-                "target": "10",
+                "target": "5",
+                "unit": "reps",
+                "per_side": false,
+                "note": "par lettre"
+              }
+            },
+            {
+              "month": 2,
+              "exercise": "ytw",
+              "dose": {
+                "text": "3 × 6 par lettre",
+                "sets": 3,
+                "target": "6",
+                "unit": "reps",
+                "per_side": false,
+                "note": "par lettre"
+              }
+            },
+            {
+              "month": 3,
+              "exercise": "ytw",
+              "dose": {
+                "text": "3 × 8 par lettre",
+                "sets": 3,
+                "target": "8",
+                "unit": "reps",
+                "per_side": false,
+                "note": "par lettre"
+              }
+            }
+          ]
+        },
+        {
+          "months": [
+            {
+              "month": 1,
+              "exercise": "superman",
+              "dose": {
+                "text": "2 × 8",
+                "sets": 2,
+                "target": "8",
                 "unit": "reps",
                 "per_side": false,
                 "note": null
@@ -861,11 +805,11 @@
             },
             {
               "month": 2,
-              "exercise": "y",
+              "exercise": "superman",
               "dose": {
-                "text": "3 × 12",
+                "text": "3 × 10",
                 "sets": 3,
-                "target": "12",
+                "target": "10",
                 "unit": "reps",
                 "per_side": false,
                 "note": null
@@ -873,11 +817,11 @@
             },
             {
               "month": 3,
-              "exercise": "y",
+              "exercise": "superman",
               "dose": {
-                "text": "3 × 14",
+                "text": "3 × 12",
                 "sets": 3,
-                "target": "14",
+                "target": "12",
                 "unit": "reps",
                 "per_side": false,
                 "note": null
@@ -889,9 +833,260 @@
           "months": [
             {
               "month": 1,
+              "exercise": "planche",
+              "dose": {
+                "text": "2 × 15–20 s",
+                "sets": 2,
+                "target": "15–20",
+                "unit": "seconds",
+                "per_side": false,
+                "note": null
+              }
+            },
+            {
+              "month": 2,
+              "exercise": "planche",
+              "dose": {
+                "text": "3 × 20–30 s",
+                "sets": 3,
+                "target": "20–30",
+                "unit": "seconds",
+                "per_side": false,
+                "note": null
+              }
+            },
+            {
+              "month": 3,
+              "exercise": "planche",
+              "dose": {
+                "text": "3 × 30–45 s",
+                "sets": 3,
+                "target": "30–45",
+                "unit": "seconds",
+                "per_side": false,
+                "note": null
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "circuit": {
+      "title": "Circuit corps entier",
+      "focus": "Tout le corps, tour par tour",
+      "duration_min": [
+        20,
+        30
+      ],
+      "circuit": true,
+      "items": [
+        {
+          "months": [
+            {
+              "month": 1,
+              "exercise": "squat_chaise",
+              "dose": {
+                "text": "2 tours × 10",
+                "sets": 2,
+                "target": "10",
+                "unit": "reps",
+                "per_side": false,
+                "note": null
+              }
+            },
+            {
+              "month": 2,
+              "exercise": "squat_chaise",
+              "dose": {
+                "text": "3 tours × 12",
+                "sets": 3,
+                "target": "12",
+                "unit": "reps",
+                "per_side": false,
+                "note": null
+              }
+            },
+            {
+              "month": 3,
+              "exercise": "squat",
+              "dose": {
+                "text": "3 tours × 12",
+                "sets": 3,
+                "target": "12",
+                "unit": "reps",
+                "per_side": false,
+                "note": null
+              }
+            }
+          ]
+        },
+        {
+          "months": [
+            {
+              "month": 1,
+              "exercise": "pompes_chaise",
+              "dose": {
+                "text": "2 tours × 8",
+                "sets": 2,
+                "target": "8",
+                "unit": "reps",
+                "per_side": false,
+                "note": null
+              }
+            },
+            {
+              "month": 2,
+              "exercise": "pompes_chaise",
+              "dose": {
+                "text": "3 tours × 10",
+                "sets": 3,
+                "target": "10",
+                "unit": "reps",
+                "per_side": false,
+                "note": null
+              }
+            },
+            {
+              "month": 3,
+              "exercise": "pompes_genoux",
+              "dose": {
+                "text": "3 tours × 6",
+                "sets": 3,
+                "target": "6",
+                "unit": "reps",
+                "per_side": false,
+                "note": null
+              }
+            }
+          ]
+        },
+        {
+          "months": [
+            {
+              "month": 1,
+              "exercise": "pont",
+              "dose": {
+                "text": "2 tours × 12",
+                "sets": 2,
+                "target": "12",
+                "unit": "reps",
+                "per_side": false,
+                "note": null
+              }
+            },
+            {
+              "month": 2,
+              "exercise": "pont",
+              "dose": {
+                "text": "3 tours × 15",
+                "sets": 3,
+                "target": "15",
+                "unit": "reps",
+                "per_side": false,
+                "note": null
+              }
+            },
+            {
+              "month": 3,
+              "exercise": "pont_chaise",
+              "dose": {
+                "text": "3 tours × 12",
+                "sets": 3,
+                "target": "12",
+                "unit": "reps",
+                "per_side": false,
+                "note": null
+              }
+            }
+          ]
+        },
+        {
+          "months": [
+            {
+              "month": 1,
+              "exercise": "rowing_sac",
+              "dose": {
+                "text": "2 tours × 10",
+                "sets": 2,
+                "target": "10",
+                "unit": "reps",
+                "per_side": false,
+                "note": null
+              }
+            },
+            {
+              "month": 2,
+              "exercise": "rowing_sac",
+              "dose": {
+                "text": "3 tours × 12",
+                "sets": 3,
+                "target": "12",
+                "unit": "reps",
+                "per_side": false,
+                "note": null
+              }
+            },
+            {
+              "month": 3,
+              "exercise": "rowing_sac",
+              "dose": {
+                "text": "3 tours × 15",
+                "sets": 3,
+                "target": "15",
+                "unit": "reps",
+                "per_side": false,
+                "note": null
+              }
+            }
+          ]
+        },
+        {
+          "months": [
+            {
+              "month": 1,
+              "exercise": "dead_bug",
+              "dose": {
+                "text": "2 tours × 8 / côté",
+                "sets": 2,
+                "target": "8",
+                "unit": "reps",
+                "per_side": true,
+                "note": null
+              }
+            },
+            {
+              "month": 2,
+              "exercise": "dead_bug",
+              "dose": {
+                "text": "3 tours × 10 / côté",
+                "sets": 3,
+                "target": "10",
+                "unit": "reps",
+                "per_side": true,
+                "note": null
+              }
+            },
+            {
+              "month": 3,
+              "exercise": "dead_bug",
+              "dose": {
+                "text": "3 tours × 12 / côté",
+                "sets": 3,
+                "target": "12",
+                "unit": "reps",
+                "per_side": true,
+                "note": null
+              }
+            }
+          ]
+        },
+        {
+          "months": [
+            {
+              "month": 1,
               "exercise": "gainage_lat",
               "dose": {
-                "text": "2 × 10–20 s / côté, genoux au sol",
+                "text": "2 tours × 10–20 s / côté, genoux au sol",
                 "sets": 2,
                 "target": "10–20",
                 "unit": "seconds",
@@ -903,7 +1098,7 @@
               "month": 2,
               "exercise": "gainage_lat",
               "dose": {
-                "text": "3 × 20–30 s / côté",
+                "text": "3 tours × 20–30 s / côté",
                 "sets": 3,
                 "target": "20–30",
                 "unit": "seconds",
@@ -915,7 +1110,7 @@
               "month": 3,
               "exercise": "gainage_lat",
               "dose": {
-                "text": "3 × 30–40 s / côté",
+                "text": "3 tours × 30–40 s / côté",
                 "sets": 3,
                 "target": "30–40",
                 "unit": "seconds",
@@ -929,7 +1124,7 @@
     }
   },
   "posture_routine": {
-    "when": "jeudi (après la marche) et dimanche",
+    "when": "jeudi, après la marche",
     "duration_min": 10,
     "items": [
       {
@@ -955,7 +1150,7 @@
     ]
   },
   "stretch_routine": {
-    "when": "après chaque séance de renfo et chaque course",
+    "when": "après chaque renfo, chaque course et la marche longue",
     "duration_min": [
       5,
       8
@@ -991,6 +1186,7 @@
   "running": {
     "warmup_walk_s": 300,
     "cooldown_walk_s": 300,
+    "long_walk_s": 1800,
     "pace_note": "Allure où l'on peut parler.",
     "tuesday_runs": [
       {
@@ -1080,38 +1276,6 @@
         "run_s_max": 1500,
         "continuous": true,
         "deload": false
-      }
-    ],
-    "saturday_intervals": [
-      {
-        "month": 1,
-        "mode": "maison",
-        "reps": 6,
-        "work_s": 20,
-        "rest_s": 90,
-        "moves": [
-          "montées de genoux",
-          "jumping jacks",
-          "squats rapides",
-          "mountain climbers"
-        ],
-        "demo_exercise": "mountain"
-      },
-      {
-        "month": 2,
-        "mode": "course",
-        "reps": 6,
-        "work_s": 30,
-        "rest_s": 90,
-        "rest_mode": "marche"
-      },
-      {
-        "month": 3,
-        "mode": "course",
-        "reps": 8,
-        "work_s": 30,
-        "rest_s": 75,
-        "rest_mode": "marche"
       }
     ]
   },

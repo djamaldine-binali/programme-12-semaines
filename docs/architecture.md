@@ -25,14 +25,34 @@ Aucune nouvelle fonctionnalité : on réorganise et on restyle l'existant.
 
 ## Lot 3 : programme sur 7 jours sans élastique (`programme-7-jours`)
 
-1. Semaine de 7 jours actifs : renfo bas du corps, course, renfo haut du corps et dos, marche et mobilité, circuit corps entier, course facile, marche longue et étirements.
-2. Exercices du dos sans élastique : rowing avec sac à dos lesté, Y-T-W et superman au sol, en plus des pompes inclinées et dips sur chaise.
-3. Schéma et vidéo vérifiée pour chaque nouvel exercice. Doses de débutante.
+Demandé le 2026-12-13 pour repartir de zéro le lundi 14 décembre. Doses de débutante : on part des doses actuelles des séances A et B. Les semaines 4 et 8 restent allégées (2 séries ou 2 tours, course identique à la semaine d'avant).
+
+1. [x] Semaine type dans `program.json` :
+   - lundi `renfo_bas` : Renfo bas du corps (fessiers et cuisses, 25 à 35 min)
+   - mardi `course` : la progression actuelle (`tuesday_runs`)
+   - mercredi `renfo_haut` : Renfo haut du corps et dos (dos, bras, gainage, 20 à 30 min)
+   - jeudi `marche_mobilite` : Marche et mobilité (marche rapide puis routine posture de 10 min, comme l'actuel `marche_posture`)
+   - vendredi `circuit` : Circuit corps entier (20 à 30 min)
+   - samedi `course_facile` : Course facile, l'étape juste avant celle du mardi (l'étape 1 en semaine 1), sans proposition de refaire ou reculer une étape
+   - dimanche `marche_longue` : Marche longue de 30 min puis étirements
+   Le fractionné disparaît (activité, `saturday_intervals`, écran, textes). Plus de `renfo_A_ou_B` ni de remplacement du samedi en semaine allégée.
+2. [x] Séances (doses mois 1 / 2 / 3) :
+   - `bas` : squat_chaise 2×10, 3×12, puis squat 3×12 ; pont 2×12, 3×15, puis pont_chaise 3×12 ; fentes 2×8, 3×10, 3×12 / jambe ; abduction 2×12, 3×15, 3×20 / côté ; kickback 2×12, 3×15, 3×20 / côté ; chaise_mur 2×20–30 s, 3×30–40 s, 3×45–60 s.
+   - `haut` : pompes_chaise 2×6–10, 3×10–12, puis pompes_genoux 3×5–8 ; rowing_sac 2×10, 3×12, 3×15 ; dips 2×5–8, 3×8, 3×10 ; ytw 2×5, 3×6, 3×8 (chaque lettre) ; superman 2×8, 3×10, 3×12 ; planche 2×15–20 s, 3×20–30 s, 3×30–45 s.
+   - `circuit` (une série de chaque exercice à la suite, puis repos, et on recommence ; 2 tours au mois 1, 3 ensuite) : squat_chaise 10, 12, puis squat 12 ; pompes_chaise 8, 10, puis pompes_genoux 6 ; pont 12, 15, puis pont_chaise 12 ; rowing_sac 10, 12, 15 ; dead_bug 8, 10, 12 / côté ; gainage_lat 10–20 s genoux au sol, 20–30 s, 30–40 s / côté.
+3. [x] Trois exercices nouveaux, sans élastique, avec schéma SVG dans le style des autres et vidéo YouTube vérifiée (titre et chaîne lus, le mouvement montré est bien celui-là) :
+   - `rowing_sac`, « Rowing avec sac à dos » : sac à dos chargé (livres, bouteilles), tenu par les bretelles ; buste penché, dos plat, genoux fléchis ; on tire le sac vers le ventre en serrant les omoplates.
+   - `ytw`, « Y-T-W au sol » : sur le ventre, front posé ; bras en Y, puis en T, puis en W, on décolle les bras en serrant les omoplates.
+   - `superman`, « Superman » : sur le ventre, bras devant ; on décolle bras et jambes 2 s, regard vers le sol.
+   Ajouter « un sac à dos (avec des livres ou des bouteilles d'eau) » au matériel.
+4. [x] Code : types de séance (`renfo_bas`, `renfo_haut`, `circuit`, `course`, `course_facile`, `marche_longue`, `posture`, `etirements`), planning, écran de séance pour toute séance de `program.sessions` (routes `/seance/bas`, `/seance/haut`, `/seance/circuit`), mode circuit (tour par tour, compteur « Tour 1 sur 2 »), course facile (`/course/facile`), semaine complète = 3 renfos et 2 courses, écrans Aujourd'hui et Séances, bibliothèque.
+5. [x] Repartir de zéro : état version 2. Un état version 1 (téléphone ou fichier importé) garde réglages et cycle, et repart sans date de début, séances, bilans ni décalage de course ; l'eau (IndexedDB) et le code du raccourci Santé ne bougent pas. L'app montre alors l'écran de départ, qui propose le lundi qui vient.
+6. [x] Fiche `docs/decisions/2026-12-13-programme-7-jours.md` ; brief et CLAUDE.md mis à jour là où ils décrivent l'ancienne semaine.
 
 ## Lot 4 : cuisine en deux modes (`cuisine-panier`)
 
 1. Propositions matin, midi, soir ; choix par jour ou pour la semaine, ou à partir des aliments qu'elle a.
-2. Panier chiffré avec les prix du Leclerc Drive choisi (relevés à la main, datés), total en direct.
+2. Panier chiffré avec les prix du Leclerc Drive de Cabriès, Plan de Campagne (relevés à la main, datés), total en direct.
 3. Liste pour le drive : un lien de recherche par produit, case « ajouté ».
 4. Une vidéo par recette, lue dans l'app.
 5. Portions calculées en coulisse selon le type de jour (séance ou jour léger) et une collation de plus dans les 10 jours avant les règles. Aucun chiffre affiché, et les cibles ne sont pas versionnées.
