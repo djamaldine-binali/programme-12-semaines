@@ -449,3 +449,9 @@ verify_jwt = false
 
 [functions.revision-progress]
 verify_jwt = false
+
+[functions.reward-alerts]
+verify_jwt = false
+
+[functions.reward-used]
+verify_jwt = false
