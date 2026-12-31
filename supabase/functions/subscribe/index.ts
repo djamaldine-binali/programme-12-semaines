@@ -1,24 +1,13 @@
 import { z } from 'npm:zod@4.6.7'
 import { corsHeaders, db } from '../_shared/db.ts'
-
-// Push services of Apple, Google, Mozilla and Microsoft: nothing else may be stored as an endpoint.
-const pushHosts = ['web.push.apple.com', 'fcm.googleapis.com', 'updates.push.services.mozilla.com']
-
-function isPushService(endpoint: string): boolean {
-  const url = URL.parse(endpoint)
-  if (!url || url.protocol !== 'https:') return false
-  return pushHosts.includes(url.hostname) || url.hostname.endsWith('.notify.windows.com')
-}
+import { subscriptionSchema } from '../_shared/subscription.ts'
 
 // One person uses the app: a handful of phones and browsers at most. The cap keeps a script from
 // filling the table and slowing down the send every 15 minutes.
 const MAX_SUBSCRIPTIONS = 5
 
 const body = z.object({
-  subscription: z.object({
-    endpoint: z.string().max(1000).refine(isPushService),
-    keys: z.object({ p256dh: z.string().max(200), auth: z.string().max(100) }),
-  }),
+  subscription: subscriptionSchema,
   timezone: z
     .string()
     .max(64)
