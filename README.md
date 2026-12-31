@@ -74,6 +74,6 @@ Les rappels passent par un projet Supabase (`supabase/`). Sans les variables `VI
 
 Un raccourci iOS lit les jours de règles dans Apple Santé et les envoie au même projet Supabase (fonction `cycle-save`), l'app les relit (fonction `cycle-days`). Les deux demandent le code `CYCLE_TOKEN`, secret des fonctions, que l'on colle aussi dans Moi, Mon cycle. Mise en place et raccourci : `docs/decisions/2026-12-07-cycle-sante.md`.
 
-## Tickets de récompense (appli de révision)
+## Admin de l'appli de révision
 
-Le même projet Supabase sert à l'appli `revisions-s5` : `reward-alerts` inscrit un téléphone depuis sa page `tickets.html`, `reward-used` lui envoie une notification quand un ticket est utilisé. Un téléphone inscrit ne reçoit rien tant que sa ligne de `reward_alerts` n'est pas passée à `approved = true`.
+Le même projet Supabase sert à l'appli `revisions-s5`. Sa page `admin.html` lit et écrit directement les tables `revision_messages`, `revision_rewards`, `revision_devices`, `reward_uses` et `reward_alerts`, réservées au compte dont `app_metadata` contient `{ "role": "admin" }`. `revision-device` donne à un appareil accepté ses messages et ses récompenses ; `reward-used` envoie une notification quand un ticket est utilisé.

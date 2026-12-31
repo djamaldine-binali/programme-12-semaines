@@ -56,3 +56,11 @@ begin
     );
   end loop;
 end $$;
+
+-- Photos of the rewards, under random names: only the address given with a reached reward leads to one.
+insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
+values ('revision-rewards', 'revision-rewards', true, 2097152, array['image/png', 'image/jpeg']);
+
+create policy "admin adds reward photos" on storage.objects
+for insert to authenticated
+with check (bucket_id = 'revision-rewards' and (select public.is_admin()));
