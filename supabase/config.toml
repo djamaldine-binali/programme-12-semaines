@@ -455,3 +455,6 @@ verify_jwt = false
 
 [functions.reward-used]
 verify_jwt = false
+
+[functions.revision-device]
+verify_jwt = false
